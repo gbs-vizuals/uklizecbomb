@@ -150,8 +150,8 @@
         }
 
         .desktop-icon {
-            width: 112px;
-            padding: 10px 6px;
+            width: 116px;
+            padding: 12px 8px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-main);
@@ -177,7 +177,7 @@
         }
 
         .desktop-icon-glyph {
-            font-size: 32px;
+            font-size: 34px;
             line-height: 1;
         }
 
@@ -454,6 +454,16 @@
         .btn-danger:hover:not(:disabled) {
             background: var(--accent-red);
             color: #fff;
+        }
+
+        .btn-success {
+            border-color: var(--accent-green);
+            background: #123320;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: var(--accent-green);
+            color: #000;
         }
 
         footer {
@@ -736,10 +746,10 @@
     </div>
 </div>
 
-<!-- ================= POČÍTAČOVÁ PLOCHA ================= -->
+<!-- ================= POČÍTAČOVÁ PLOCHA (JEN MEYER.net) ================= -->
 <div class="desktop-bar">
     <span><strong>KOPIS OS v2.4</strong> • PLOCHA STANICE (MEYER Adámek • ID 000404)</span>
-    <span style="color: var(--text-dim);">Kliknutím na soubor/složku otevřeš okno</span>
+    <span style="color: var(--text-dim);">Kliknutím otevřeš MEYER.net</span>
 </div>
 
 <div class="desktop-workspace">
@@ -747,26 +757,6 @@
         <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
             <span class="desktop-icon-glyph">🌐</span>
             <span class="desktop-icon-label">MEYER.net</span>
-        </button>
-        <button type="button" class="desktop-icon" onclick="openAppWindow('zpravodaj')">
-            <span class="desktop-icon-glyph">📁</span>
-            <span class="desktop-icon-label">Zpravodaj</span>
-        </button>
-        <button type="button" class="desktop-icon" onclick="openAppWindow('stanice')">
-            <span class="desktop-icon-glyph">📁</span>
-            <span class="desktop-icon-label">Stanice & Spisy</span>
-        </button>
-        <button type="button" class="desktop-icon" onclick="openAppWindow('videa')">
-            <span class="desktop-icon-glyph">📁</span>
-            <span class="desktop-icon-label">Fotky a Videa</span>
-        </button>
-        <button type="button" class="desktop-icon" onclick="openAppWindow('manualy')">
-            <span class="desktop-icon-glyph">📁</span>
-            <span class="desktop-icon-label">Manuály</span>
-        </button>
-        <button type="button" class="desktop-icon" onclick="openAppWindow('hra')">
-            <span class="desktop-icon-glyph">💣</span>
-            <span class="desktop-icon-label">Tréninková bomba</span>
         </button>
     </div>
 </div>
@@ -805,21 +795,46 @@
                 <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
-                <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuály</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuál</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
             </div>
         </nav>
 
         <main>
+            <!-- PŘEHLED INTRANETU -->
             <div class="panel">
                 <div class="panel-header">
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol libovolnou sekci v horním menu nebo na ploše. Každá sekce se otevře ve vlastním okně s tlačítky <code>←</code>, <code>→</code>, <code>-</code>, <code>□</code> a <code>✕</code> — můžeš jimi hýbat, měnit jejich velikost i skládat na dolní lištu.</p>
+                <p>Zvol záložku v horním menu nebo využij rychlé akce níže pro instalaci aplikace <strong>Tréninková bomba</strong> a stažení <strong>Manuálu</strong>.</p>
+            </div>
+
+            <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA -->
+            <div class="panel" id="treninkova-bomba">
+                <div class="panel-header">
+                    <h2>Tréninková bomba</h2>
+                    <span class="tag tag-red">Aplikace • Levely a hra</span>
+                </div>
+                <p>
+                    Nainstalujte si aplikaci <strong>Tréninková bomba</strong> na plochu. Po spuštění se vám rovnou zobrazí jednotlivé levely a samotná hra s bombou.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+                    <button type="button" class="btn-retro btn-success" onclick="installBombShortcutToDesktop()">⬇ Nainstalovat na plochu</button>
+                    <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít levely a hru</button>
+                    <a href="hra.html" target="_blank" class="btn-retro">↗ Spustit samostatně (hra.html)</a>
+                </div>
+            </div>
+
+            <!-- SEKCE: MANUÁL -->
+            <div class="panel" id="sekce-manual">
+                <div class="panel-header">
+                    <h2>Manuál</h2>
+                    <span class="tag tag-amber">Dokumentace</span>
+                </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button type="button" class="btn-retro" onclick="openAppWindow('manualy')">📖 Otevřít Manuály</button>
-                    <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít Tréninkovou bombu</button>
+                    <a href="manual.pdf" download="manual.pdf" class="btn-retro">⬇ Stáhnout manuál</a>
+                    <button type="button" class="btn-retro" onclick="installManualShortcutToDesktop()">📌 Ikona manuálu na plochu</button>
                 </div>
             </div>
         </main>
@@ -983,14 +998,14 @@
     </div>
 </div>
 
-<!-- ================= OKNO 4: MANUÁLY ================= -->
+<!-- ================= OKNO 4: MANUÁL ================= -->
 <div class="app-window" id="win-manualy" onmousedown="focusWindowElement('win-manualy')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-manualy')" ondblclick="maximizeAppWindow('win-manualy')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-manualy" onclick="winBack('manualy')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-manualy" onclick="winForward('manualy')" disabled>→</button>
         </div>
-        <div class="win-url" id="url-manualy">kopis://intranet/manualy</div>
+        <div class="win-url" id="url-manualy">kopis://intranet/manual</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('manualy')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('manualy')">□</button>
@@ -999,85 +1014,13 @@
     </div>
     <div class="win-body">
         <div class="panel-header">
-            <h2>Oficiální pyrotechnický manuál (Verze pro KOPIS)</h2>
-            <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+            <h2>Manuál</h2>
+            <span class="tag tag-amber">Dokumentace</span>
         </div>
-        <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
-        <div style="margin: 16px 0;">
-            <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
-        </div>
-        <div id="manual-text" class="grid-3" style="margin-top: 20px;">
-            <div class="dossier-card">
-                <h3>MODUL A: DRÁTY (4 vodiče)</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-- Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-- Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-- Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-- Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL B: TLAČÍTKO</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-- Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-- Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-- Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-- V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-                    Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
-                    <strong>1. ☢ (Radioaktivita)<br>
-2. ⚡ (Blesk)<br>
-3. ☣ (Biohazard)<br>
-4. ⚙ (Ozubené kolo)<br>
-5. ☠ (Lebka)<br>
-6. ★ (Hvězda)</strong>
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-                    Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
-- <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-- Ostatní kombinace <strong>NESTŘÍHAT</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-                    Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
-- <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
-- <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
-- <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
-- <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
-- <strong>BUM</strong> → <strong>3.580 MHz</strong>
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-                    Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
-- <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
-- <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
-- <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
-- <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
-                <p style="font-size: 14px; line-height: 1.5;">
-                    Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
-                    <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
-                    <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
-                </p>
-            </div>
+        <p>Stáhněte si aktuální manuál nebo si vytvořte ikonu manuálu na plochu.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+            <a href="manual.pdf" download="manual.pdf" class="btn-retro">⬇ Stáhnout manuál</a>
+            <button type="button" class="btn-retro" onclick="installManualShortcutToDesktop()">📌 Ikona manuálu na plochu</button>
         </div>
     </div>
 </div>
@@ -1104,7 +1047,10 @@
 
         <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <span style="font-size: 13px; color: var(--text-dim);">Okno můžeš přetahovat, zmenšovat nebo shodit na lištu — čas běží dál.</span>
-            <a href="hra.html" target="_blank" class="btn-retro">↗ Samostatná záložka (hra.html)</a>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-retro btn-success" onclick="installBombShortcutToDesktop()">⬇ Nainstalovat na plochu</button>
+                <a href="hra.html" target="_blank" class="btn-retro">↗ Samostatná záložka (hra.html)</a>
+            </div>
         </div>
 
         <div id="level-menu-view">
@@ -1174,11 +1120,51 @@
     <button type="button" class="taskbar-pill" id="pill-zpravodaj" onclick="restoreOrFocusWindow('zpravodaj')">📁 Zpravodaj</button>
     <button type="button" class="taskbar-pill" id="pill-stanice" onclick="restoreOrFocusWindow('stanice')">📁 Stanice</button>
     <button type="button" class="taskbar-pill" id="pill-videa" onclick="restoreOrFocusWindow('videa')">📁 Fotky a Videa</button>
-    <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📁 Manuály</button>
+    <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📁 Manuál</button>
     <button type="button" class="taskbar-pill" id="pill-hra" onclick="restoreOrFocusWindow('hra')">💣 Bomba <span id="pill-hra-clock"></span></button>
 </div>
 
 <script>
+    /* ================= ZÁSTUPCI NA PLOCHU ================= */
+    function downloadTextFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function getBasePageUrl() {
+        const u = new URL(window.location.href);
+        u.hash = '';
+        return u.toString();
+    }
+
+    function installBombShortcutToDesktop() {
+        const targetUrl = `${getBasePageUrl()}#treninkova-bomba`;
+        const shortcutContent = `[InternetShortcut]\r\nURL=${targetUrl}\r\n`;
+        downloadTextFile('Treninkova-bomba.url', shortcutContent);
+        openAppWindow('hra');
+    }
+
+    function installManualShortcutToDesktop() {
+        const base = new URL('.', window.location.href).toString();
+        const manualUrl = `${base}manual.pdf`;
+        const shortcutContent = `[InternetShortcut]\r\nURL=${manualUrl}\r\n`;
+        downloadTextFile('Manual.url', shortcutContent);
+    }
+
+    function handleHashTarget() {
+        if (window.location.hash === '#treninkova-bomba') {
+            openIntranetWindow();
+            openAppWindow('hra');
+        }
+    }
+
     /* ================= INTRO ================= */
     function playIntro(customMessage) {
         const overlay = document.getElementById('intro-overlay');
@@ -1611,7 +1597,10 @@
         playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
         renderLevelButtons();
         syncTaskbarAndNav();
+        handleHashTarget();
     });
+
+    window.addEventListener('hashchange', handleHashTarget);
 
     function formatClock(sec) {
         const s = Math.max(0, sec);
