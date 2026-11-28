@@ -24,11 +24,55 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: var(--font-sans);
-            padding: 20px;
+            padding: 20px 20px 68px 20px;
+            min-height: 100vh;
         }
-        .wrap { max-width: 960px; margin: 0 auto; }
-        .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .wrap { max-width: 960px; margin: 0 auto; transition: max-width 0.2s ease; }
+        body.fullscreen-bomb .wrap { max-width: 100%; }
+        body.fullscreen-bomb { padding: 10px 10px 64px 10px; }
+
         .panel { background: var(--bg-panel); border: 2px solid var(--border-color); padding: 20px; box-shadow: 4px 4px 0 #030608; }
+
+        /* Horní okenní lišta jako na PC (- □ ✕) */
+        .window-titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #101b24;
+            border: 2px solid var(--border-color);
+            border-bottom: none;
+            padding: 8px 12px;
+            font-family: var(--font-mono);
+            gap: 10px;
+        }
+        .window-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .win-controls { display: flex; gap: 6px; }
+        .win-btn {
+            width: 30px;
+            height: 26px;
+            background: #1c3244;
+            border: 1px solid var(--accent-blue);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .win-btn:hover { background: var(--accent-blue); color: #000; }
+        .win-btn.close-btn { border-color: var(--accent-red); background: #381414; }
+        .win-btn.close-btn:hover { background: var(--accent-red); color: #fff; }
+
         .panel-header { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .panel-header h1 { margin: 0; font-size: 18px; font-family: var(--font-mono); color: var(--accent-blue); text-transform: uppercase; }
         .tag { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border: 1px solid var(--accent-red); color: var(--accent-red); background: rgba(239,68,68,0.1); }
@@ -48,6 +92,7 @@
         .level-btn-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
 
         .bomb-casing { background: #1b2228; border: 4px solid #475569; padding: 20px; border-radius: 4px; margin-top: 16px; }
+        body.fullscreen-bomb .bomb-casing { max-width: 100%; }
         .bomb-top-bar { display: flex; justify-content: space-between; align-items: center; background: #090d10; border: 2px solid #334155; padding: 12px 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
         .bomb-timer { font-family: var(--font-mono); font-size: 32px; font-weight: bold; color: var(--accent-red); background: #1a0505; padding: 6px 14px; border: 2px solid #7f1d1d; letter-spacing: 3px; }
         .bomb-serial { font-family: var(--font-mono); font-size: 13px; color: var(--accent-amber); }
@@ -93,6 +138,51 @@
 
         .game-msg { margin-top: 16px; padding: 12px; font-family: var(--font-mono); font-size: 14px; text-align: center; background: #090d10; border: 1px solid var(--border-color); }
 
+        .minimized-box {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed var(--accent-amber);
+            background: #0b131a;
+            font-family: var(--font-mono);
+        }
+        .minimized-box.visible { display: block; }
+
+        /* Dolní lišta počítače */
+        .pc-taskbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 48px;
+            background: #090e13;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            z-index: 9970;
+            font-family: var(--font-mono);
+        }
+        .taskbar-item {
+            background: #131f29;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 6px 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .taskbar-item.active {
+            border-color: var(--accent-blue);
+            background: #1c3244;
+            color: #fff;
+        }
+
         #explosion-overlay { position: fixed; inset: 0; z-index: 10000; pointer-events: none; display: none; justify-content: center; align-items: center; background: #000; }
         #explosion-overlay.active { display: flex; pointer-events: all; animation: explosionSequence 3.6s forwards; }
         .shockwave { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #fef08a 25%, #f97316 55%, #dc2626 80%, transparent 100%); transform: scale(0); opacity: 0; }
@@ -117,76 +207,103 @@
     </div>
 </div>
 
-<div class="wrap">
-    <div class="top-row">
-        <a href="index.html" class="btn-retro">← Zpět na intranet</a>
+<div class="wrap" id="game-window-wrap">
+    <div class="window-titlebar">
+        <div class="window-title">
+            <span>💣 TRÉNINKOVÁ BOMBA.EXE</span>
+            <span id="titlebar-timer" style="color: var(--accent-amber);"></span>
+        </div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeWindow()">-</button>
+            <button type="button" class="win-btn" title="Celá obrazovka / obnovit" onclick="toggleMaximizeWindow()">□</button>
+            <button type="button" class="win-btn close-btn" title="Vypnout hru a vrátit se do intranetu" onclick="closeGameToIntranet()">✕</button>
+        </div>
     </div>
 
-    <div class="panel">
-        <div class="panel-header">
-            <h1>Simulátor zneškodnění nástražného systému</h1>
-            <span class="tag" id="level-progress-tag">LEVEL 1 / 10</span>
-        </div>
-        <p>Vyber odemčený level. Jakmile ho zapneš, objeví se bomba a hned běží čas. Postup se ukládá v prohlížeči.</p>
-
-        <div id="level-menu-view">
-            <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
-            <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-                <button class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+    <div class="panel" id="game-window-body">
+        <div class="minimized-box" id="minimized-notice">
+            <div>OKNO HRY JE MINIMALIZOVÁNO NA LIŠTĚ — ČASOVAČ BĚŽÍ DÁL</div>
+            <div style="margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn-retro" onclick="restoreWindow()">□ Otevřít okno hry</button>
+                <a href="index.html" target="_blank" class="btn-retro">↗ Otevřít intranet v nové kartě</a>
             </div>
         </div>
 
-        <div id="bomb-game-view" style="display: none;">
-            <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <button class="btn-retro" onclick="backToLevelMenu()">← Výběr levelů</button>
-                <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
+        <div id="window-content">
+            <div class="panel-header">
+                <h1>Simulátor zneškodnění nástražného systému</h1>
+                <span class="tag" id="level-progress-tag">LEVEL 1 / 10</span>
+            </div>
+            <p>Vyber odemčený level. Jakmile ho zapneš, časovač běží nepřetržitě. Tlačítky nahoře můžeš okno hodit na lištu (<code>-</code>), roztáhnout (<code>□</code>) nebo vypnout hru do intranetu (<code>✕</code>).</p>
+
+            <div id="level-menu-view">
+                <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
+                <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                    <button class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+                </div>
             </div>
 
-            <div class="bomb-casing">
-                <div class="bomb-top-bar">
-                    <div class="bomb-timer" id="timer-display">03:00</div>
-                    <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
-                    <div class="strikes-box">
-                        <span>CHYBY:</span>
-                        <div class="strike-light" id="strike-1">X</div>
-                        <div class="strike-light" id="strike-2">X</div>
-                    </div>
+            <div id="bomb-game-view" style="display: none;">
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn-retro" onclick="backToLevelMenu()">← Výběr levelů</button>
+                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
                 </div>
 
-                <div class="modules-grid">
-                    <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
-                    <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
-                    <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
-                    <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
-                    <div class="module-box" id="box-module-radio">
-                        <div class="module-led" id="led-radio"></div>
-                        <div class="module-title">Modul E • Vysílačka</div>
-                        <div class="radio-word" id="radio-word-display">KOPIS</div>
-                        <div class="radio-controls">
-                            <button class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
-                            <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
-                            <button class="mini-btn" onclick="changeRadioFreq(1)">+</button>
+                <div class="bomb-casing">
+                    <div class="bomb-top-bar">
+                        <div class="bomb-timer" id="timer-display">03:00</div>
+                        <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
+                        <div class="strikes-box">
+                            <span>CHYBY:</span>
+                            <div class="strike-light" id="strike-1">X</div>
+                            <div class="strike-light" id="strike-2">X</div>
                         </div>
-                        <button class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
                     </div>
-                    <div class="module-box" id="box-module-memory">
-                        <div class="module-led" id="led-memory"></div>
-                        <div class="module-title">Modul F • Paměť</div>
-                        <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
-                        <div class="mem-keys" id="mem-keys-container"></div>
-                    </div>
-                    <div class="module-box" id="box-module-lock">
-                        <div class="module-led" id="led-lock"></div>
-                        <div class="module-title">Modul G • Kódový zámek</div>
-                        <div class="lock-dials" id="lock-dials-container"></div>
-                        <button class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
-                    </div>
-                </div>
 
-                <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+                    <div class="modules-grid">
+                        <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
+                        <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
+                        <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
+                        <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
+                        <div class="module-box" id="box-module-radio">
+                            <div class="module-led" id="led-radio"></div>
+                            <div class="module-title">Modul E • Vysílačka</div>
+                            <div class="radio-word" id="radio-word-display">KOPIS</div>
+                            <div class="radio-controls">
+                                <button class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
+                                <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
+                                <button class="mini-btn" onclick="changeRadioFreq(1)">+</button>
+                            </div>
+                            <button class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
+                        </div>
+                        <div class="module-box" id="box-module-memory">
+                            <div class="module-led" id="led-memory"></div>
+                            <div class="module-title">Modul F • Paměť</div>
+                            <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
+                            <div class="mem-keys" id="mem-keys-container"></div>
+                        </div>
+                        <div class="module-box" id="box-module-lock">
+                            <div class="module-led" id="led-lock"></div>
+                            <div class="module-title">Modul G • Kódový zámek</div>
+                            <div class="lock-dials" id="lock-dials-container"></div>
+                            <button class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
+                        </div>
+                    </div>
+
+                    <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+                </div>
             </div>
         </div>
     </div>
+</div>
+
+<div class="pc-taskbar">
+    <button type="button" class="taskbar-item active" id="taskbar-game-btn" onclick="restoreWindow()">
+        💣 Bomba <span id="taskbar-timer"></span>
+    </button>
+    <a href="index.html" target="_blank" class="taskbar-item">
+        🏛 Intranet (nová karta)
+    </a>
 </div>
 
 <script>
@@ -230,13 +347,48 @@ let radioTargetWord = "KOPIS", radioFreqIdx = 0;
 let memTarget = 1, memStage = 1, memDigits = [1, 2, 3, 4], memHistory = [];
 const LOCK_WORDS = ["BOMB", "KOPI", "DRAT", "ZNAK", "KLID", "STOP", "ZONA", "TAJN"];
 let lockTargetWord = "BOMB", lockWheels = [];
+let isMinimized = false;
 
-window.addEventListener('DOMContentLoaded', renderLevelButtons);
+window.addEventListener('DOMContentLoaded', () => {
+    renderLevelButtons();
+    syncTimersUI();
+});
 
 function formatClock(sec) {
     const s = Math.max(0, sec);
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
+function syncTimersUI() {
+    const txt = formatClock(timeLeft);
+    document.getElementById('timer-display').textContent = txt;
+    const activeBadge = (isBombActive && !gameOver) ? `[${txt}]` : '';
+    document.getElementById('titlebar-timer').textContent = activeBadge;
+    document.getElementById('taskbar-timer').textContent = activeBadge;
+}
+
+/* Okenní ovládání (- □ ✕) — časovač se nikdy nezastavuje */
+function minimizeWindow() {
+    isMinimized = true;
+    document.body.classList.remove('fullscreen-bomb');
+    document.getElementById('window-content').style.display = 'none';
+    document.getElementById('minimized-notice').classList.add('visible');
+    document.getElementById('taskbar-game-btn').classList.remove('active');
+}
+function restoreWindow() {
+    isMinimized = false;
+    document.getElementById('window-content').style.display = 'block';
+    document.getElementById('minimized-notice').classList.remove('visible');
+    document.getElementById('taskbar-game-btn').classList.add('active');
+}
+function toggleMaximizeWindow() {
+    if (isMinimized) restoreWindow();
+    document.body.classList.toggle('fullscreen-bomb');
+}
+function closeGameToIntranet() {
+    clearInterval(timerInterval);
+    window.location.href = 'index.html';
+}
+
 function renderLevelButtons() {
     document.getElementById('level-progress-tag').textContent = `ODEMČENO: LEVEL ${unlockedLevel} / 10`;
     const grid = document.getElementById('levels-buttons-grid');
@@ -250,21 +402,23 @@ function renderLevelButtons() {
         grid.appendChild(card);
     });
 }
-function pauseBombTimer() { clearInterval(timerInterval); timerInterval = null; }
 function startBombTimer() {
-    if (gameOver || timerInterval || !isBombActive) return;
-    document.getElementById('timer-display').textContent = formatClock(timeLeft);
+    clearInterval(timerInterval);
+    timerInterval = null;
+    if (gameOver || !isBombActive) return;
+    syncTimersUI();
     timerInterval = setInterval(() => {
         if (gameOver) return;
         timeLeft--;
-        document.getElementById('timer-display').textContent = formatClock(timeLeft);
+        syncTimersUI();
         if (timeLeft <= 0) { setGameMessage("ČAS VYPRŠEL! VÝBUCH.", "#ef4444"); triggerExplosionSequence(); }
     }, 1000);
 }
 function backToLevelMenu() {
-    pauseBombTimer(); isBombActive = false; gameOver = true;
+    clearInterval(timerInterval); timerInterval = null; isBombActive = false; gameOver = true;
     document.getElementById('bomb-game-view').style.display = 'none';
     document.getElementById('level-menu-view').style.display = 'block';
+    syncTimersUI();
     renderLevelButtons();
 }
 function playExplosionSound() {
@@ -280,13 +434,15 @@ function playExplosionSound() {
     } catch (e) {}
 }
 function triggerExplosionSequence() {
-    gameOver = true; isBombActive = false; pauseBombTimer();
+    gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
+    restoreWindow();
     const el = document.getElementById('explosion-overlay');
     playExplosionSound();
     el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
     setTimeout(() => { backToLevelMenu(); window.location.href = 'index.html'; }, 3100);
 }
 function playDefuseAnimation(nextLevelNum) {
+    restoreWindow();
     const el = document.getElementById('defuse-overlay');
     document.getElementById('defuse-sub-text').textContent = nextLevelNum <= LEVELS.length ? `OTEVÍRÁ SE LEVEL ${nextLevelNum}...` : "VŠECHNY LEVELY SPLNĚNY!";
     el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
@@ -297,7 +453,10 @@ function setGameMessage(text, color) { const el = document.getElementById('game-
 function launchLevel(levelNum) {
     if (levelNum > unlockedLevel) return;
     activeLevel = LEVELS.find(l => l.level === levelNum) || LEVELS[0];
-    pauseBombTimer(); timeLeft = activeLevel.seconds; strikes = 0; gameOver = false; isBombActive = true;
+    clearInterval(timerInterval); timerInterval = null;
+    timeLeft = activeLevel.seconds; strikes = 0; gameOver = false; isBombActive = true;
+    restoreWindow();
+
     const mods = activeLevel.modules;
     solvedModules = {};
     ALL_MODULE_KEYS.forEach(k => {
@@ -325,7 +484,8 @@ function addStrike(reason) {
 }
 function checkWin() {
     if (ALL_MODULE_KEYS.every(k => solvedModules[k])) {
-        gameOver = true; isBombActive = false; pauseBombTimer();
+        gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
+        syncTimersUI();
         let nextLvl = unlockedLevel;
         if (activeLevel.level === unlockedLevel && unlockedLevel < LEVELS.length) { unlockedLevel++; saveUnlockedLevel(unlockedLevel); nextLvl = unlockedLevel; }
         else if (activeLevel.level < LEVELS.length) { nextLvl = activeLevel.level + 1; }
