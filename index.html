@@ -969,7 +969,7 @@
 <!-- ================= HLAVNÍ OKNO INTRANETU (MEYER.net) ================= -->
 <div id="intranet-main-window" onmousedown="focusWindowElement('intranet-main-window')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'intranet-main-window')" ondblclick="maximizeIntranetWindow()">
-        <div class="win-url">kopis://meyer.net/intranet</div>
+        <div class="win-url">kopis://meyer.net/hlavni-stranka</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeIntranetWindow()">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeIntranetWindow()">□</button>
@@ -997,7 +997,7 @@
 
         <nav>
             <div class="nav-inner">
-                <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
                 <button type="button" class="nav-btn" onclick="openIntranetManualWindow(this)">Manuál</button>
@@ -1008,10 +1008,38 @@
         <main>
             <div class="panel">
                 <div class="panel-header">
-                    <h2>Vítejte v síti MEYER.net</h2>
+                    <h2>Hlavní stránka • MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol záložku v horním menu. Aplikaci a manuál si můžeš stáhnout na virtuální plochu a spustit je až tam.</p>
+                <p>Vítej na hlavní stránce interní sítě stanice KOPIS. Z horního menu si můžeš otevřít jednotlivé sekce do samostatných oken nebo si stáhnout manuál a tréninkovou aplikaci přímo na virtuální plochu.</p>
+
+                <div class="grid-3" style="margin-top: 18px;">
+                    <div class="dossier-card">
+                        <div class="meta-line">SEKCE • INTRANET</div>
+                        <h3>Zpravodaj, Stanice & Archiv</h3>
+                        <p style="font-size: 13px; line-height: 1.5;">Přehled tiskových zpráv, spisy pracovníků i hledaného pachatele a archiv fotek a videí ze stanice.</p>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+                            <button type="button" class="btn-retro" onclick="openAppWindow('zpravodaj')">Zpravodaj</button>
+                            <button type="button" class="btn-retro" onclick="openAppWindow('stanice')">Stanice</button>
+                        </div>
+                    </div>
+                    <div class="dossier-card">
+                        <div class="meta-line">DOKUMENT • PRO OPERÁTORY</div>
+                        <h3>Manuál (Moduly A–G)</h3>
+                        <p style="font-size: 13px; line-height: 1.5;">Návod pro komunikaci operátora s uklízečem u bomby. Stáhni si dokument na plochu a otevři ho tam.</p>
+                        <div style="margin-top: 12px;">
+                            <button type="button" class="btn-retro" onclick="openIntranetManualWindow()">Stáhnout manuál</button>
+                        </div>
+                    </div>
+                    <div class="dossier-card">
+                        <div class="meta-line">APLIKACE • VÝCVIKOVÝ POLYGON</div>
+                        <h3>Tréninková bomba</h3>
+                        <p style="font-size: 13px; line-height: 1.5;">Deset úrovní zneškodňování modulů pod časovým tlakem. Aplikaci stáhneš na plochu přes záložku v menu.</p>
+                        <div style="margin-top: 12px;">
+                            <button type="button" class="btn-retro btn-success" onclick="openIntranetBombWindow()">Stáhnout aplikaci</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
 
@@ -1431,8 +1459,8 @@
     const DESKTOP_ITEMS_KEY = "meyer_kopis_desktop_items";
     const DESKTOP_POS_KEY = "meyer_kopis_desktop_positions";
     let isDownloadingToDesktop = false;
-    let hraMode = 'installer'; // 'installer' (z intranetu) nebo 'app' (ze stažené ikony na ploše)
-    let manualMode = 'installer'; // 'installer' (z intranetu) nebo 'doc' (ze stažené ikony na ploše)
+    let hraMode = 'installer';
+    let manualMode = 'installer';
 
     const DEFAULT_POSITIONS = {
         net:    { left: 22, top: 22 },
@@ -1610,7 +1638,6 @@
         const items = loadDesktopItems();
         container.innerHTML = '';
 
-        // 1. MEYER.net
         const netBtn = document.createElement('button');
         netBtn.type = 'button';
         netBtn.className = 'desktop-icon featured';
@@ -1624,7 +1651,6 @@
         attachDesktopDrag(netBtn, 'net', () => openIntranetWindow());
         container.appendChild(netBtn);
 
-        // 2. Stažená aplikace Tréninková bomba na ploše -> otevírá hru a levely
         if (items.includes('bomb')) {
             const bombBtn = document.createElement('button');
             bombBtn.type = 'button';
@@ -1640,7 +1666,6 @@
             container.appendChild(bombBtn);
         }
 
-        // 3. Stažený dokument Manuál na ploše -> otevírá samotný manuál (Moduly A–G)
         if (items.includes('manual')) {
             const manualBtn = document.createElement('button');
             manualBtn.type = 'button';
@@ -1656,7 +1681,6 @@
             container.appendChild(manualBtn);
         }
 
-        // 4. Koš na ploše
         const trashBtn = document.createElement('button');
         trashBtn.type = 'button';
         trashBtn.id = 'desktop-trash-icon';
@@ -2070,7 +2094,6 @@
     function openAppWindow(key, navBtn) {
         if (navBtn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            navBtn.classList.add('active');
         }
         const el = document.getElementById(`win-${key}`);
         if (!el) return;
