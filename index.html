@@ -143,7 +143,6 @@
             width: 220px;
             height: 220px;
             object-fit: contain;
-            /* Otočí se 3x (1080 deg) a plynule zpomalí přesně na 0 deg */
             animation: spinAndSettle 1.9s cubic-bezier(0.12, 0.88, 0.22, 1) forwards;
         }
 
@@ -409,9 +408,14 @@
             text-transform: uppercase;
         }
 
-        .btn-retro:hover {
+        .btn-retro:hover:not(:disabled) {
             background-color: var(--accent-blue);
             color: #000;
+        }
+
+        .btn-retro:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .btn-danger {
@@ -419,19 +423,79 @@
             background-color: #381414;
         }
 
-        .btn-danger:hover {
+        .btn-danger:hover:not(:disabled) {
             background-color: var(--accent-red);
             color: #fff;
         }
 
-        /* ================= BOMB DEFUSAL MINI-GAME ================= */
+        /* ================= LEVEL SELECTOR & BOMB DEFUSAL MINI-GAME ================= */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .level-card {
+            background: #0c141b;
+            border: 2px solid var(--border-color);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .level-card.unlocked {
+            border-color: var(--accent-blue);
+        }
+
+        .level-card.completed {
+            border-color: var(--accent-green);
+            background: #0b1913;
+        }
+
+        .level-card.locked {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        .level-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        .level-name {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .level-specs {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
         .bomb-casing {
             background: #1b2228;
             border: 4px solid #475569;
             padding: 20px;
             border-radius: 4px;
-            max-width: 780px;
-            margin: 0 auto;
+            max-width: 820px;
+            margin: 18px auto 0 auto;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.14);
+            animation: bombAppear 0.35s ease;
+        }
+
+        @keyframes bombAppear {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .bomb-top-bar {
@@ -444,6 +508,23 @@
             margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 12px;
+        }
+
+        .light-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: #fde047;
+        }
+
+        .lamp-bulb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #facc15;
+            box-shadow: 0 0 12px #facc15, 0 0 22px #f59e0b;
         }
 
         .bomb-timer {
@@ -780,10 +861,9 @@
                 <h2>Oficiální pyrotechnický manuál (Verze pro KOPIS)</h2>
                 <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
             </div>
-            <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte všechny 3 moduly dřív, než vyprší čas.</p>
+            <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
 
             <div style="margin: 16px 0;">
-                <!-- Až nahrajete PDF manuál z filmu, změníme odkaz href="manual_bomba.pdf" -->
                 <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
             </div>
 
@@ -824,424 +904,30 @@
         </div>
     </section>
 
-    <!-- ================= 5. SIMULÁTOR BOMBY (HRA) ================= -->
+    <!-- ================= 5. SIMULÁTOR BOMBY (10 LEVELŮ) ================= -->
     <section id="hra" class="tab-section">
         <div class="panel">
             <div class="panel-header">
-                <h2>Simulátor zneškodnění nástražného systému</h2>
-                <span class="tag tag-red">Hráč 1: Uklízeč u bomby</span>
+                <h2>Výcvikový polygon • 10 úrovní zneškodnění</h2>
+                <span class="tag tag-red" id="unlocked-counter-tag">ODEMČENO: LEVEL 1 / 10</span>
             </div>
-            <p><strong>Pravidla:</strong> Ty jsi u bomby a nevidíš manuál. Tvůj parťák má otevřenou záložku <strong>Manuály</strong> (na svém mobilu nebo v druhém okně) a nesmí vidět tvoji obrazovku. Máš <strong>3 minuty</strong> a maximálně <strong>2 chyby</strong>!</p>
+            <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile level zapneš, rozsvítí se světlo na stanovišti, objeví se bomba a začne běžet čas. Splněním levelu odemkneš další — při výbuchu se vrátíš zpět k výběru levelů a musíš to zkusit znovu.</p>
 
-            <div class="bomb-casing">
-                <div class="bomb-top-bar">
-                    <div class="bomb-timer" id="timer-display">03:00</div>
-                    <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
-                    <div class="strikes-box">
-                        <span>CHYBY:</span>
-                        <div class="strike-light" id="strike-1">X</div>
-                        <div class="strike-light" id="strike-2">X</div>
-                    </div>
-                </div>
-
-                <div class="modules-grid">
-                    <!-- Modul 1: Dráty -->
-                    <div class="module-box">
-                        <div class="module-led" id="led-wires"></div>
-                        <div class="module-title">Modul A • Vodiče</div>
-                        <div id="wires-container"></div>
-                    </div>
-
-                    <!-- Modul 2: Tlačítko -->
-                    <div class="module-box">
-                        <div class="module-led" id="led-button"></div>
-                        <div class="module-title">Modul B • Spínač</div>
-                        <button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button>
-                        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 8px; text-align: center;">
-                            (Klikni nebo podrž a pusť ve správný čas)
-                        </div>
-                    </div>
-
-                    <!-- Modul 3: Symboly -->
-                    <div class="module-box">
-                        <div class="module-led" id="led-keypad"></div>
-                        <div class="module-title">Modul C • Kódové znaky</div>
-                        <div class="keypad-grid" id="keypad-container"></div>
-                    </div>
-                </div>
-
-                <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
-
-                <div style="text-align: center; margin-top: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <button class="btn-retro" onclick="initBombGame(true)">↻ Vygenerovat novou bombu</button>
-                    <button class="btn-retro btn-danger" onclick="triggerExplosionSequence()">[!] Otestovat výbuch</button>
+            <div id="level-select-screen">
+                <div class="levels-grid" id="levels-grid"></div>
+                <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                    <button class="btn-retro btn-danger" onclick="resetLevelProgress()">↺ Resetovat postup levelů</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-</main>
+            <div id="active-bomb-screen" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                    <button class="btn-retro" onclick="abortToLevelSelect()">← Zpět na výběr levelů</button>
+                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="active-level-banner"></div>
+                </div>
 
-<footer>
-    REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
-</footer>
-
-<script>
-    /* ================= INTRO ANIMACE LOGIKA ================= */
-    function playIntro(customMessage) {
-        const overlay = document.getElementById('intro-overlay');
-        const loaderStep = document.getElementById('loader-step');
-        const loaderText = document.getElementById('loader-status-text');
-        const logoBox = document.getElementById('intro-logo-box');
-        const logoImg = document.getElementById('intro-logo');
-
-        if (customMessage) {
-            loaderText.textContent = customMessage;
-        }
-
-        // Reset stavu
-        overlay.classList.remove('hidden');
-        loaderStep.style.display = 'flex';
-        logoBox.style.display = 'none';
-
-        // Restart CSS animace
-        logoImg.style.animation = 'none';
-        logoImg.offsetHeight; /* trigger reflow */
-        logoImg.style.animation = null;
-
-        // Po 1 vteřině skryj spinner a roztoč logo
-        setTimeout(() => {
-            loaderStep.style.display = 'none';
-            logoBox.style.display = 'flex';
-        }, 1000);
-
-        // Po dalších 2.4 vteřinách (celkem 3.4s) skryj intro a ukaž web
-        setTimeout(() => {
-            overlay.classList.add('hidden');
-        }, 3400);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
-        prepareBombBoard();
-    });
-
-    /* ================= ZVUKOVÝ EFEKT VÝBUCHU ================= */
-    function playExplosionSound() {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            const ctx = new AudioCtx();
-
-            const bufferSize = ctx.sampleRate * 1.6;
-            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.4));
-            }
-
-            const noise = ctx.createBufferSource();
-            noise.buffer = buffer;
-
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(900, ctx.currentTime);
-            filter.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.5);
-
-            const gain = ctx.createGain();
-            gain.gain.setValueAtTime(0.9, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.6);
-
-            noise.connect(filter);
-            filter.connect(gain);
-            gain.connect(ctx.destination);
-            noise.start();
-        } catch (e) {
-            // Ignorováno, pokud prohlížeč zablokuje audio
-        }
-    }
-
-    /* ================= VÝBUCH -> ČERNO -> LOADING ================= */
-    function triggerExplosionSequence() {
-        gameOver = true;
-        pauseBombTimer();
-
-        const explosionOverlay = document.getElementById('explosion-overlay');
-
-        // 1. Výbuch přes celou obrazovku + zvuk
-        playExplosionSound();
-        explosionOverlay.classList.remove('active');
-        void explosionOverlay.offsetWidth;
-        explosionOverlay.classList.add('active');
-
-        // 2. Po výbuchu je tma (#000000) a pak naskočí znovu loading obrazovka
-        setTimeout(() => {
-            prepareBombBoard();
-            playIntro('OBNOVOVÁNÍ SPOJENÍ S INTRANETEM...');
-        }, 3100);
-
-        // 3. Odstranění černé vrstvy výbuchu, jakmile ji zakryje loading
-        setTimeout(() => {
-            explosionOverlay.classList.remove('active');
-        }, 3450);
-    }
-
-    /* ================= PŘEPÍNÁNÍ ZÁLOŽEK ================= */
-    function openTab(tabId, btnElement) {
-        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
-        document.getElementById(tabId).classList.add('active');
-        btnElement.classList.add('active');
-
-        if (tabId === 'hra') {
-            startBombTimer();
-        } else {
-            pauseBombTimer();
-        }
-    }
-
-    /* ================= SIMULÁTOR BOMBY LOGIKA ================= */
-    let timeLeft = 180;
-    let timerInterval = null;
-    let strikes = 0;
-    let gameOver = false;
-    let solvedModules = { wires: false, button: false, keypad: false };
-
-    let serialNumber = "";
-    let lastDigitOdd = false;
-
-    // Modul 1 data
-    let wires = [];
-    let correctWireIndex = 0;
-
-    // Modul 2 data
-    let btnConfig = {};
-    let btnHoldStart = 0;
-
-    // Modul 3 data
-    const masterSymbols = ['☢', '⚡', '☣', '⚙', '☠', '★'];
-    let currentSymbols = [];
-    let expectedSymbolOrder = [];
-    let keypadStep = 0;
-
-    function pauseBombTimer() {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-
-    function startBombTimer() {
-        if (gameOver || timerInterval) return;
-        updateTimerDisplay();
-        timerInterval = setInterval(() => {
-            if (gameOver) return;
-            timeLeft--;
-            updateTimerDisplay();
-            if (timeLeft <= 0) {
-                setGameMessage("ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.", "#ef4444");
-                triggerExplosionSequence();
-            }
-        }, 1000);
-    }
-
-    function prepareBombBoard() {
-        pauseBombTimer();
-        timeLeft = 180;
-        strikes = 0;
-        gameOver = false;
-        solvedModules = { wires: false, button: false, keypad: false };
-
-        document.getElementById('strike-1').classList.remove('active');
-        document.getElementById('strike-2').classList.remove('active');
-        document.getElementById('led-wires').classList.remove('solved');
-        document.getElementById('led-button').classList.remove('solved');
-        document.getElementById('led-keypad').classList.remove('solved');
-        setGameMessage("Systém aktivní. Popiš moduly operátorovi!", "#d1e0ec");
-
-        // Generování sériového čísla
-        const randNum = Math.floor(100 + Math.random() * 900);
-        serialNumber = "KOPIS-" + randNum;
-        lastDigitOdd = (randNum % 2) === 1;
-        document.getElementById('serial-display').textContent = serialNumber;
-
-        setupWiresModule();
-        setupButtonModule();
-        setupKeypadModule();
-        updateTimerDisplay();
-    }
-
-    function initBombGame(shouldStartTimer = true) {
-        prepareBombBoard();
-        if (shouldStartTimer) {
-            startBombTimer();
-        }
-    }
-
-    function updateTimerDisplay() {
-        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-        const secs = String(timeLeft % 60).padStart(2, '0');
-        document.getElementById('timer-display').textContent = `${mins}:${secs}`;
-    }
-
-    function addStrike(reason) {
-        if (gameOver) return;
-        strikes++;
-        if (strikes === 1) {
-            document.getElementById('strike-1').classList.add('active');
-            setGameMessage("CHYBA! " + reason + " (1/2 chyby)", "#f59e0b");
-        } else {
-            document.getElementById('strike-2').classList.add('active');
-            setGameMessage("PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.", "#ef4444");
-            triggerExplosionSequence();
-        }
-    }
-
-    function checkWin() {
-        if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
-            gameOver = true;
-            pauseBombTimer();
-            setGameMessage("VŠECHNY MODULY ZNEŠKODNĚNY! DOBRÁ PRÁCE, UKLÍZEČI.", "#22c55e");
-        }
-    }
-
-    function setGameMessage(text, color) {
-        const el = document.getElementById('game-status-msg');
-        el.textContent = text;
-        el.style.color = color;
-    }
-
-    /* --- MODUL 1: DRÁTY --- */
-    function setupWiresModule() {
-        const colors = [
-            { name: 'red', hex: '#ef4444' },
-            { name: 'blue', hex: '#3b82f6' },
-            { name: 'yellow', hex: '#eab308' },
-            { name: 'white', hex: '#e2e8f0' }
-        ];
-        wires = [];
-        for (let i = 0; i < 4; i++) {
-            wires.push(colors[Math.floor(Math.random() * colors.length)]);
-        }
-
-        const redCount = wires.filter(w => w.name === 'red').length;
-        const blueCount = wires.filter(w => w.name === 'blue').length;
-
-        if (redCount > 2 && lastDigitOdd) {
-            correctWireIndex = wires.map(w => w.name).lastIndexOf('red');
-        } else if (wires[3].name === 'yellow' && redCount === 0) {
-            correctWireIndex = 0;
-        } else if (blueCount === 1) {
-            correctWireIndex = 0;
-        } else {
-            correctWireIndex = 1;
-        }
-
-        const container = document.getElementById('wires-container');
-        container.innerHTML = '';
-        wires.forEach((w, idx) => {
-            const btn = document.createElement('button');
-            btn.className = 'wire-btn';
-            btn.style.backgroundColor = w.hex;
-            btn.style.color = w.hex;
-            btn.onclick = () => {
-                if (gameOver || solvedModules.wires || btn.classList.contains('cut')) return;
-                btn.classList.add('cut');
-                if (idx === correctWireIndex) {
-                    solvedModules.wires = true;
-                    document.getElementById('led-wires').classList.add('solved');
-                    setGameMessage("Modul A (Vodiče) úspěšně odpojen!", "#22c55e");
-                    checkWin();
-                } else {
-                    addStrike("Přestřižen špatný vodič!");
-                }
-            };
-            container.appendChild(btn);
-        });
-    }
-
-    /* --- MODUL 2: TLAČÍTKO --- */
-    function setupButtonModule() {
-        const variants = [
-            { color: 'blue', hex: '#2563eb', textColor: '#fff', label: 'ZRUŠIT', action: 'hold', digit: '4' },
-            { color: 'red', hex: '#dc2626', textColor: '#fff', label: 'ODPÁLIT', action: 'tap', digit: null },
-            { color: 'yellow', hex: '#eab308', textColor: '#000', label: 'POZOR', action: 'hold', digit: '5' },
-            { color: 'white', hex: '#e2e8f0', textColor: '#000', label: 'POTVRDIT', action: 'hold', digit: '1' }
-        ];
-        btnConfig = variants[Math.floor(Math.random() * variants.length)];
-
-        const btn = document.getElementById('bomb-big-btn');
-        btn.style.backgroundColor = btnConfig.hex;
-        btn.style.color = btnConfig.textColor;
-        btn.textContent = btnConfig.label;
-
-        btn.onmousedown = () => {
-            if (gameOver || solvedModules.button) return;
-            btnHoldStart = Date.now();
-            setGameMessage("Tlačítko stisknuto...", "#38bdf8");
-        };
-
-        btn.onmouseup = () => {
-            if (gameOver || solvedModules.button || !btnHoldStart) return;
-            const heldDuration = Date.now() - btnHoldStart;
-            btnHoldStart = 0;
-            const currentTimerText = document.getElementById('timer-display').textContent;
-
-            if (btnConfig.action === 'tap') {
-                if (heldDuration < 450) {
-                    solvedModules.button = true;
-                    document.getElementById('led-button').classList.add('solved');
-                    setGameMessage("Modul B (Spínač) zneškodněn!", "#22c55e");
-                    checkWin();
-                } else {
-                    addStrike("Tlačítko mělo být jen krátce stisknuto, ne drženo!");
-                }
-            } else {
-                if (heldDuration >= 450 && currentTimerText.includes(btnConfig.digit)) {
-                    solvedModules.button = true;
-                    document.getElementById('led-button').classList.add('solved');
-                    setGameMessage("Modul B (Spínač) uvolněn ve správný čas!", "#22c55e");
-                    checkWin();
-                } else {
-                    addStrike("Špatné načasování uvolnění spínače!");
-                }
-            }
-        };
-    }
-
-    /* --- MODUL 3: SYMBOLY --- */
-    function setupKeypadModule() {
-        keypadStep = 0;
-        const shuffled = [...masterSymbols].sort(() => 0.5 - Math.random());
-        currentSymbols = shuffled.slice(0, 4);
-        expectedSymbolOrder = masterSymbols.filter(sym => currentSymbols.includes(sym));
-
-        const container = document.getElementById('keypad-container');
-        container.innerHTML = '';
-        currentSymbols.forEach(sym => {
-            const btn = document.createElement('button');
-            btn.className = 'key-btn';
-            btn.textContent = sym;
-            btn.onclick = () => {
-                if (gameOver || solvedModules.keypad || btn.classList.contains('pressed')) return;
-                if (sym === expectedSymbolOrder[keypadStep]) {
-                    btn.classList.add('pressed');
-                    keypadStep++;
-                    if (keypadStep === 4) {
-                        solvedModules.keypad = true;
-                        document.getElementById('led-keypad').classList.add('solved');
-                        setGameMessage("Modul C (Kódové znaky) odblokován!", "#22c55e");
-                        checkWin();
-                    }
-                } else {
-                    // Reset pořadí klávesnice při chybě
-                    keypadStep = 0;
-                    container.querySelectorAll('.key-btn').forEach(b => b.classList.remove('pressed'));
-                    addStrike("Špatné pořadí symbolů! Klávesnice se resetovala.");
-                }
-            };
-            container.appendChild(btn);
-        });
-    }
-</script>
-
-</body>
-</html>
+                <div class="bomb-casing">
+                    <div class="bomb-top-bar">
+                        <div class="light-indicator">
+                            <span class="lamp-bulb"></span>
+                            <span>SVĚTLO ZAPN
