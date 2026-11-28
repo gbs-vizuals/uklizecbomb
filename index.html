@@ -251,6 +251,29 @@
             font-size: 12px;
         }
 
+        .desktop-bar-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .staff-counter-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #060a0d;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            color: var(--text-dim);
+        }
+
+        .staff-counter-num {
+            color: var(--accent-green);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
         .desktop-workspace {
             flex: 1;
             position: relative;
@@ -930,10 +953,13 @@
 <!-- ================= VIRTUÁLNÍ PLOCHA ================= -->
 <div class="desktop-bar">
     <span><strong>KOPIS OS v2.4</strong> • VIRTUÁLNÍ PLOCHA STANICE (MEYER Adámek • ID 000404)</span>
-    <span style="color: var(--text-dim);">Otevři ikony kliknutím myši • Přesouvej ikony myší • Hozením na Koš odinstaluješ</span>
-     <a href='https://www.versicherungen.at/photovoltaik-versicherung-rechner/'>Versicherung Photovoltaik</a> <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=75bdaf9a85b95388855b42af9717e1dcce2856bc'></script>
-<script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1716767/t/3"></script>
-    <span>zaměstnanců</span>
+    <div class="desktop-bar-right">
+        <span style="color: var(--text-dim);">Otevři ikony kliknutím myši • Přesouvej ikony myší • Hozením na Koš odinstaluješ</span>
+        <span class="staff-counter-box" title="Sdílený počet návštěvníků">
+            <span class="staff-counter-num" id="staff-counter-value">...</span>
+            <span>zaměstnanců</span>
+        </span>
+    </div>
 </div>
 
 <div class="desktop-workspace" id="desktop-workspace">
@@ -1371,6 +1397,36 @@
 </div>
 
 <script>
+    /* ================= SDÍLENÉ POČÍTADLO ZAMĚSTNANCŮ ================= */
+    const COUNTER_NAMESPACE = "policie-meyer-kopis-os";
+    const COUNTER_KEY = "zamestnanci-pripojeni";
+    const COUNTER_SESSION_FLAG = "meyer_kopis_counted_session";
+
+    async function initSharedStaffCounter() {
+        const el = document.getElementById('staff-counter-value');
+        if (!el) return;
+
+        const alreadyCounted = sessionStorage.getItem(COUNTER_SESSION_FLAG) === "1";
+        const action = alreadyCounted ? "get" : "hit";
+        const url = `https://abacus.jasoncameron.dev/${action}/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}`;
+
+        try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error("Counter HTTP error");
+            const data = await res.json();
+            if (typeof data.value === "number") {
+                el.textContent = String(data.value);
+                if (!alreadyCounted) {
+                    sessionStorage.setItem(COUNTER_SESSION_FLAG, "1");
+                }
+            } else {
+                el.textContent = "—";
+            }
+        } catch (e) {
+            el.textContent = "—";
+        }
+    }
+
     /* ================= VIRTUÁLNÍ PLOCHA: IKONY, PŘESOUVÁNÍ MYŠÍ A KOŠ ================= */
     const DESKTOP_ITEMS_KEY = "meyer_kopis_desktop_items";
     const DESKTOP_POS_KEY = "meyer_kopis_desktop_positions";
@@ -2185,6 +2241,7 @@
     let lockTargetWord = "BOMB", lockWheels = [];
 
     window.addEventListener('DOMContentLoaded', () => {
+        initSharedStaffCounter();
         attachResizeHandles();
         renderDesktopIcons();
         playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
