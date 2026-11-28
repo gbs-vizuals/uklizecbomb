@@ -39,24 +39,6 @@
             overflow-x: hidden;
         }
 
-        /* Otřes celé obrazovky při výbuchu */
-        body.screen-shake {
-            animation: violentShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
-        }
-
-        @keyframes violentShake {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            10% { transform: translate(-18px, -14px) rotate(-1.5deg); }
-            20% { transform: translate(16px, 12px) rotate(1.5deg); }
-            30% { transform: translate(-20px, 10px) rotate(-1deg); }
-            40% { transform: translate(18px, -16px) rotate(1deg); }
-            50% { transform: translate(-12px, 14px) rotate(-0.8deg); }
-            60% { transform: translate(14px, -10px) rotate(0.8deg); }
-            70% { transform: translate(-10px, -8px) rotate(-0.5deg); }
-            80% { transform: translate(8px, 6px) rotate(0.5deg); }
-            90% { transform: translate(-4px, 4px) rotate(0deg); }
-        }
-
         /* ================= EXPLOSION & BLACKOUT OVERLAY ================= */
         #explosion-overlay {
             position: fixed;
@@ -891,7 +873,7 @@
                 <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
 
                 <div style="text-align: center; margin-top: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <button class="btn-retro" onclick="initBombGame()">↻ Vygenerovat novou bombu</button>
+                    <button class="btn-retro" onclick="initBombGame(true)">↻ Vygenerovat novou bombu</button>
                     <button class="btn-retro btn-danger" onclick="triggerExplosionSequence()">[!] Otestovat výbuch</button>
                 </div>
             </div>
@@ -941,7 +923,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
-        initBombGame();
+        prepareBombBoard();
     });
 
     /* ================= ZVUKOVÝ EFEKT VÝBUCHU ================= */
@@ -981,24 +963,19 @@
     /* ================= VÝBUCH -> ČERNO -> LOADING ================= */
     function triggerExplosionSequence() {
         gameOver = true;
-        clearInterval(timerInterval);
+        pauseBombTimer();
 
         const explosionOverlay = document.getElementById('explosion-overlay');
 
-        // 1. Výbuch přes celou obrazovku + otřes + zvuk
+        // 1. Výbuch přes celou obrazovku + zvuk
         playExplosionSound();
-        document.body.classList.add('screen-shake');
         explosionOverlay.classList.remove('active');
         void explosionOverlay.offsetWidth;
         explosionOverlay.classList.add('active');
 
-        setTimeout(() => {
-            document.body.classList.remove('screen-shake');
-        }, 700);
-
         // 2. Po výbuchu je tma (#000000) a pak naskočí znovu loading obrazovka
         setTimeout(() => {
-            initBombGame();
+            prepareBombBoard();
             playIntro('OBNOVOVÁNÍ SPOJENÍ S INTRANETEM...');
         }, 3100);
 
@@ -1015,6 +992,12 @@
 
         document.getElementById(tabId).classList.add('active');
         btnElement.classList.add('active');
+
+        if (tabId === 'hra') {
+            startBombTimer();
+        } else {
+            pauseBombTimer();
+        }
     }
 
     /* ================= SIMULÁTOR BOMBY LOGIKA ================= */
@@ -1041,8 +1024,27 @@
     let expectedSymbolOrder = [];
     let keypadStep = 0;
 
-    function initBombGame() {
+    function pauseBombTimer() {
         clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function startBombTimer() {
+        if (gameOver || timerInterval) return;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (gameOver) return;
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                setGameMessage("ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.", "#ef4444");
+                triggerExplosionSequence();
+            }
+        }, 1000);
+    }
+
+    function prepareBombBoard() {
+        pauseBombTimer();
         timeLeft = 180;
         strikes = 0;
         gameOver = false;
@@ -1064,17 +1066,14 @@
         setupWiresModule();
         setupButtonModule();
         setupKeypadModule();
-
         updateTimerDisplay();
-        timerInterval = setInterval(() => {
-            if (gameOver) return;
-            timeLeft--;
-            updateTimerDisplay();
-            if (timeLeft <= 0) {
-                setGameMessage("ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.", "#ef4444");
-                triggerExplosionSequence();
-            }
-        }, 1000);
+    }
+
+    function initBombGame(shouldStartTimer = true) {
+        prepareBombBoard();
+        if (shouldStartTimer) {
+            startBombTimer();
+        }
     }
 
     function updateTimerDisplay() {
@@ -1099,7 +1098,7 @@
     function checkWin() {
         if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
             gameOver = true;
-            clearInterval(timerInterval);
+            pauseBombTimer();
             setGameMessage("VŠECHNY MODULY ZNEŠKODNĚNY! DOBRÁ PRÁCE, UKLÍZEČI.", "#22c55e");
         }
     }
