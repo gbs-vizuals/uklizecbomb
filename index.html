@@ -985,18 +985,17 @@
                 <p>Zvol záložku v horním menu nebo stáhni aplikaci a dokument manuálu na virtuální plochu. Věci na ploše můžeš přesouvat myší a vyhozením do Koše je odinstalovat.</p>
             </div>
 
-            <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA -->
+            <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA (POUZE POPIS A TLAČÍTKO KE STAŽENÍ NA PLOCHU) -->
             <div class="panel" id="treninkova-bomba">
                 <div class="panel-header">
                     <h2>Tréninková bomba</h2>
-                    <span class="tag tag-red">Aplikace • Levely a hra</span>
+                    <span class="tag tag-red">Aplikace ke stažení</span>
                 </div>
                 <p>
-                    Nainstalujte si aplikaci <strong>Tréninková bomba</strong> přímo na virtuální plochu. Po spuštění se vám hned otevřou jednotlivé levely a samotná hra s bombou.
+                    Toto je online aplikace pro výcvik operátoru a pyrotechniku ke zlepšení komunikace, stáhněte si ji jako aplikaci na plochu!
                 </p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+                <div style="margin-top: 14px;">
                     <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">⬇ Nainstalovat na plochu</button>
-                    <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít levely a hru</button>
                 </div>
             </div>
 
@@ -1196,19 +1195,19 @@
             <div class="dossier-card">
                 <h3>MODUL A: DRÁTY (4 vodiče)</h3>
                 <p style="font-size: 13px; line-height: 1.5;">
-                    • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-                    • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-                    • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-                    • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
+- Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
+- Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
+- Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
+- Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
                 </p>
             </div>
             <div class="dossier-card">
                 <h3>MODUL B: TLAČÍTKO</h3>
                 <p style="font-size: 13px; line-height: 1.5;">
-                    • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-                    • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-                    • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-                    • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
+- Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
+- Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
+- Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
+- V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
                 </p>
             </div>
             <div class="dossier-card">
@@ -1216,44 +1215,44 @@
                 <p style="font-size: 13px; line-height: 1.5;">
                     Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
                     <strong>1. ☢ (Radioaktivita)<br>
-                    2. ⚡ (Blesk)<br>
-                    3. ☣ (Biohazard)<br>
-                    4. ⚙ (Ozubené kolo)<br>
-                    5. ☠ (Lebka)<br>
-                    6. ★ (Hvězda)</strong>
+2. ⚡ (Blesk)<br>
+3. ☣ (Biohazard)<br>
+4. ⚙ (Ozubené kolo)<br>
+5. ☠ (Lebka)<br>
+6. ★ (Hvězda)</strong>
                 </p>
             </div>
             <div class="dossier-card">
                 <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
                 <p style="font-size: 13px; line-height: 1.5;">
                     Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
-                    • <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-                    • <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
-                    • <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
-                    • <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
-                    • <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-                    • Ostatní kombinace <strong>NESTŘÍHAT</strong>.
+- <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
+- <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
+- <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
+- <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
+- <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
+- Ostatní kombinace <strong>NESTŘÍHAT</strong>.
                 </p>
             </div>
             <div class="dossier-card">
                 <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
                 <p style="font-size: 13px; line-height: 1.5;">
                     Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
-                    • <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
-                    • <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
-                    • <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
-                    • <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
-                    • <strong>BUM</strong> → <strong>3.580 MHz</strong>
+- <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
+- <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
+- <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
+- <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
+- <strong>BUM</strong> → <strong>3.580 MHz</strong>
                 </p>
             </div>
             <div class="dossier-card">
                 <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
                 <p style="font-size: 13px; line-height: 1.5;">
                     Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
-                    • <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
-                    • <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
-                    • <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
-                    • <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
+- <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
+- <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
+- <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
+- <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
                 </p>
             </div>
             <div class="dossier-card">
