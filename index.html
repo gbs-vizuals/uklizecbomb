@@ -972,12 +972,12 @@
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuál</button>
-                <button type="button" class="nav-btn" onclick="openAppWindow('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
+                <button type="button" class="nav-btn" onclick="openIntranetBombSection(this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
             </div>
         </nav>
 
         <main>
-            <div class="panel">
+            <div class="panel" id="intranet-welcome-panel">
                 <div class="panel-header">
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
@@ -985,17 +985,17 @@
                 <p>Zvol záložku v horním menu nebo stáhni aplikaci a dokument manuálu na virtuální plochu. Věci na ploše můžeš přesouvat myší a vyhozením do Koše je odinstalovat.</p>
             </div>
 
-            <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA (POUZE POPIS A TLAČÍTKO KE STAŽENÍ NA PLOCHU) -->
+            <!-- SEKCE: TRÉNINKOVÁ BOMBA (POUZE TEXT A JEDNO TLAČÍTKO KE STAŽENÍ NA PLOCHU) -->
             <div class="panel" id="treninkova-bomba">
                 <div class="panel-header">
                     <h2>Tréninková bomba</h2>
-                    <span class="tag tag-red">Aplikace ke stažení</span>
+                    <span class="tag tag-red">Aplikace na plochu</span>
                 </div>
                 <p>
                     Toto je online aplikace pro výcvik operátoru a pyrotechniku ke zlepšení komunikace, stáhněte si ji jako aplikaci na plochu!
                 </p>
                 <div style="margin-top: 14px;">
-                    <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">⬇ Nainstalovat na plochu</button>
+                    <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">Stáhnout aplikaci</button>
                 </div>
             </div>
 
@@ -1267,14 +1267,14 @@
     </div>
 </div>
 
-<!-- ================= OKNO 5: TRÉNINKOVÁ BOMBA ================= -->
+<!-- ================= OKNO 5: APLIKACE Z PLOCHY – TRÉNINKOVÁ BOMBA ================= -->
 <div class="app-window" id="win-hra" onmousedown="focusWindowElement('win-hra')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-hra')" ondblclick="maximizeAppWindow('win-hra')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-hra" onclick="winBack('hra')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-hra" onclick="winForward('hra')" disabled>→</button>
         </div>
-        <div class="win-url" id="url-hra">kopis://treninkova-bomba/menu</div>
+        <div class="win-url" id="url-hra">kopis://plocha/treninkova-bomba.app</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('hra')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('hra')">□</button>
@@ -1285,11 +1285,6 @@
         <div class="panel-header">
             <h2>Výcvikový polygon • 10 úrovní</h2>
             <span class="tag tag-red" id="level-progress-tag">ODEMČENO: LEVEL 1 / 10</span>
-        </div>
-
-        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <span style="font-size: 13px; color: var(--text-dim);">Okno můžeš přetahovat, zmenšovat nebo shodit na lištu — čas běží dál.</span>
-            <button type="button" class="btn-retro btn-success" onclick="startDesktopDownload('bomb')">⬇ Nainstalovat na plochu</button>
         </div>
 
         <div id="level-menu-view">
@@ -1438,6 +1433,9 @@
         if (itemKey === 'manual') {
             closeAppWindow('manualy');
         }
+        if (itemKey === 'bomb') {
+            closeAppWindow('hra');
+        }
         renderDesktopIcons();
     }
 
@@ -1542,7 +1540,7 @@
         const items = loadDesktopItems();
         container.innerHTML = '';
 
-        // 1. MEYER.net (nelze vyhodit do koše - výhrůžka od šéfa Meyera)
+        // 1. MEYER.net
         const netBtn = document.createElement('button');
         netBtn.type = 'button';
         netBtn.className = 'desktop-icon featured';
@@ -1556,7 +1554,7 @@
         attachDesktopDrag(netBtn, 'net', () => openIntranetWindow());
         container.appendChild(netBtn);
 
-        // 2. Nainstalovaná Tréninková bomba
+        // 2. Stažená aplikace Tréninková bomba na ploše (teprve po rozkliknutí se spustí hra)
         if (items.includes('bomb')) {
             const bombBtn = document.createElement('button');
             bombBtn.type = 'button';
@@ -1605,7 +1603,7 @@
 
         const btnBomb = document.getElementById('btn-install-bomb');
         if (btnBomb) {
-            btnBomb.textContent = items.includes('bomb') ? '✓ Nainstalováno na ploše' : '⬇ Nainstalovat na plochu';
+            btnBomb.textContent = items.includes('bomb') ? '✓ Staženo na ploše' : 'Stáhnout aplikaci';
         }
 
         const btnManual = document.getElementById('btn-download-manual');
@@ -1614,12 +1612,22 @@
         }
     }
 
+    function openIntranetBombSection(navBtn) {
+        if (navBtn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            navBtn.classList.add('active');
+        }
+        const sec = document.getElementById('treninkova-bomba');
+        if (sec) {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
     function startDesktopDownload(type) {
         if (isDownloadingToDesktop) return;
         const items = loadDesktopItems();
 
         if (items.includes(type)) {
-            if (type === 'bomb') openAppWindow('hra');
             if (type === 'manual') openAppWindow('manualy');
             return;
         }
@@ -1635,9 +1643,9 @@
 
         const isBomb = type === 'bomb';
         glyph.textContent = isBomb ? '💣' : '📄';
-        title.textContent = isBomb ? 'STAHUJI TRÉNINKOVOU BOMBU...' : 'STAHUJI DOKUMENT MANUÁL...';
+        title.textContent = isBomb ? 'STAHUJI APLIKACI NA PLOCHU...' : 'STAHUJI DOKUMENT MANUÁL...';
         sub.textContent = isBomb
-            ? 'Instalace modulu levelů a hry na virtuální plochu...'
+            ? 'Stahuji aplikaci Tréninková bomba na virtuální plochu...'
             : 'Stahování dokumentu manuálu (Moduly A–G) na virtuální plochu...';
 
         fill.style.width = '0%';
@@ -1923,8 +1931,8 @@
                 if (k === 'hra') {
                     const page = st.history[st.idx];
                     urlEl.textContent = (page === 'game' && isBombActive && !gameOver)
-                        ? `kopis://treninkova-bomba/level-${activeLevel.level}`
-                        : 'kopis://treninkova-bomba/menu';
+                        ? `kopis://plocha/treninkova-bomba.app/level-${activeLevel.level}`
+                        : 'kopis://plocha/treninkova-bomba.app';
                 } else if (k === 'manualy') {
                     urlEl.textContent = 'kopis://plocha/manual.doc';
                 } else {
@@ -1935,6 +1943,9 @@
     }
 
     function openAppWindow(key, navBtn) {
+        if (key === 'hra' && !loadDesktopItems().includes('bomb')) {
+            return;
+        }
         if (navBtn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             navBtn.classList.add('active');
@@ -2057,7 +2068,7 @@
         }
     }
 
-    /* ================= LOGIKA BOMBY ================= */
+    /* ================= LOGIKA BOMBY (SPUŠTĚNÍ ZE STAŽENÉ APLIKACE NA PLOŠE) ================= */
     const ALL_MODULE_KEYS = ['wires', 'button', 'keypad', 'complex', 'radio', 'memory', 'lock'];
     const LEVELS = [
         { level: 1,  name: "Level 1",  seconds: 180, modules: ['wires', 'button'] },
