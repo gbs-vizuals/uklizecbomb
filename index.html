@@ -396,7 +396,7 @@
         .sketch-keypad { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 130px; margin: 0 auto; }
         .sketch-key { background: #1e293b; border: 1px solid #475569; color: #fff; font-family: var(--font-mono); font-size: 14px; text-align: center; padding: 7px; }
         .sketch-radio { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--font-mono); }
-        .sketch-radio-screen { background: #05090c; border: 1px solid var(--accent-blue); color: var(--accent-blue); padding: 4px 12px; font-size: 12px; font-weight: bold; }
+        .sketch-radio-screen { background: #05090c; border: 1px solid var(--accent-blue); color: var(--accent-blue); padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
         .sketch-radio-freq { color: var(--accent-amber); font-size: 12px; }
 
         /* ================= ORGANIZAČNÍ STROM & PROFILY ZAMĚSTNANCŮ ================= */
@@ -654,171 +654,35 @@
             box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
         }
 
-        /* Realistické drátky se svorkami */
-        .wire-row {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            margin: 11px 0;
-            height: 20px;
-        }
-        .wire-terminal {
-            width: 10px;
-            height: 16px;
-            background: linear-gradient(180deg, #cbd5e1, #64748b 50%, #334155);
-            border: 1px solid #1e293b;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        .wire-btn {
-            flex: 1;
-            height: 11px;
-            margin: 0;
-            border: none;
-            cursor: pointer;
-            border-radius: 6px;
-            position: relative;
-            transition: transform 0.1s, filter 0.1s;
-        }
-        .wire-btn:hover:not(.cut) {
-            filter: brightness(1.15);
-            transform: scaleY(1.12);
-        }
-        .wire-btn.cut {
-            background: transparent !important;
-            height: 14px;
-            cursor: default;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 4px;
-        }
-        .wire-btn.cut::before,
-        .wire-btn.cut::after {
-            content: "";
-            width: 34%;
-            height: 8px;
-            border-radius: 4px;
-            background: var(--wire-col, #94a3b8);
-            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 2px 3px rgba(0, 0, 0, 0.7);
-        }
+        /* Drátky */
+        .wire-row { display: flex; align-items: center; gap: 0; margin: 11px 0; height: 20px; }
+        .wire-terminal { width: 10px; height: 16px; background: linear-gradient(180deg, #cbd5e1, #64748b 50%, #334155); border: 1px solid #1e293b; border-radius: 2px; flex-shrink: 0; }
+        .wire-btn { flex: 1; height: 11px; margin: 0; border: none; cursor: pointer; border-radius: 6px; position: relative; transition: transform 0.1s, filter 0.1s; }
+        .wire-btn:hover:not(.cut) { filter: brightness(1.15); transform: scaleY(1.12); }
+        .wire-btn.cut { background: transparent !important; height: 14px; cursor: default; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+        .wire-btn.cut::before, .wire-btn.cut::after { content: ""; width: 34%; height: 8px; border-radius: 4px; background: var(--wire-col, #94a3b8); box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 2px 3px rgba(0, 0, 0, 0.7); }
 
-        /* Realistické fyzické tlačítko v objímce */
-        .button-housing {
-            background: linear-gradient(145deg, #1e293b, #0b1016);
-            border: 2px solid #475569;
-            border-radius: 8px;
-            padding: 12px;
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 3px 6px rgba(0, 0, 0, 0.6);
-        }
-        .big-bomb-btn {
-            width: 100%;
-            padding: 20px 10px;
-            font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: bold;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            border-radius: 6px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: transform 0.07s, box-shadow 0.07s;
-        }
-        .big-bomb-btn:active {
-            transform: translateY(3px);
-        }
+        /* Tlačítko */
+        .button-housing { background: linear-gradient(145deg, #1e293b, #0b1016); border: 2px solid #475569; border-radius: 8px; padding: 12px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 3px 6px rgba(0, 0, 0, 0.6); }
+        .big-bomb-btn { width: 100%; padding: 20px 10px; font-family: var(--font-mono); font-size: 16px; font-weight: bold; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 6px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: transform 0.07s, box-shadow 0.07s; }
+        .big-bomb-btn:active { transform: translateY(3px); }
 
-        /* Realistická klávesnice symbolů */
-        .keypad-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-            background: #090e13;
-            padding: 8px;
-            border-radius: 5px;
-            border: 1px solid #263544;
-        }
-        .key-btn {
-            background: linear-gradient(180deg, #334155 0%, #1e293b 85%, #0f172a 100%);
-            border: 1px solid #64748b;
-            border-bottom: 4px solid #090d12;
-            border-radius: 4px;
-            color: #f8fafc;
-            font-family: var(--font-mono);
-            font-size: 19px;
-            padding: 10px;
-            cursor: pointer;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
-            transition: transform 0.06s;
-        }
-        .key-btn:active {
-            transform: translateY(2px);
-            border-bottom-width: 2px;
-        }
-        .key-btn.pressed {
-            background: linear-gradient(180deg, #166534 0%, #14532d 100%);
-            border-color: #4ade80;
-            color: #bbf7d0;
-            box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
-        }
+        /* Symboly */
+        .keypad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; background: #090e13; padding: 8px; border-radius: 5px; border: 1px solid #263544; }
+        .key-btn { background: linear-gradient(180deg, #334155 0%, #1e293b 85%, #0f172a 100%); border: 1px solid #64748b; border-bottom: 4px solid #090d12; border-radius: 4px; color: #f8fafc; font-family: var(--font-mono); font-size: 19px; padding: 10px; cursor: pointer; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55); transition: transform 0.06s; }
+        .key-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .key-btn.pressed { background: linear-gradient(180deg, #166534 0%, #14532d 100%); border-color: #4ade80; color: #bbf7d0; box-shadow: 0 0 8px rgba(34, 197, 94, 0.45); }
 
-        /* Realistické LED + vodiče se svorkovnicí */
-        .complex-wires-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            text-align: center;
-            background: #080d12;
-            padding: 8px 6px;
-            border-radius: 4px;
-            border: 1px solid #263544;
-        }
-        .cwire-col {
-            background: linear-gradient(180deg, #131c24, #0b1015);
-            border: 1px solid #2b3d4f;
-            border-radius: 4px;
-            padding: 7px 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-        .cwire-led {
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #475569, #1e293b 75%);
-            border: 1px solid #64748b;
-        }
-        .cwire-led.on {
-            background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 60%, #ca8a04);
-            border-color: #fef08a;
-            box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
-        }
-        .cwire-cable {
-            width: 14px;
-            height: 54px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            cursor: pointer;
-            border-radius: 6px;
-            padding: 0;
-            box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.7);
-        }
-        .cwire-cable.cut {
-            opacity: 0.4;
-            cursor: default;
-            border: 2px dashed #94a3b8;
-            background: repeating-linear-gradient(180deg, #334155 0, #334155 16px, transparent 16px, transparent 22px) !important;
-            box-shadow: none;
-        }
-        .cwire-sym {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            color: #e2e8f0;
-            min-height: 18px;
-        }
+        /* LED & vodiče */
+        .complex-wires-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; background: #080d12; padding: 8px 6px; border-radius: 4px; border: 1px solid #263544; }
+        .cwire-col { background: linear-gradient(180deg, #131c24, #0b1015); border: 1px solid #2b3d4f; border-radius: 4px; padding: 7px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .cwire-led { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #475569, #1e293b 75%); border: 1px solid #64748b; }
+        .cwire-led.on { background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 60%, #ca8a04); border-color: #fef08a; box-shadow: 0 0 10px rgba(250, 204, 21, 0.9); }
+        .cwire-cable { width: 14px; height: 54px; border: 1px solid rgba(255, 255, 255, 0.25); cursor: pointer; border-radius: 6px; padding: 0; box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.7); }
+        .cwire-cable.cut { opacity: 0.4; cursor: default; border: 2px dashed #94a3b8; background: repeating-linear-gradient(180deg, #334155 0, #334155 16px, transparent 16px, transparent 22px) !important; box-shadow: none; }
+        .cwire-sym { font-family: var(--font-mono); font-size: 13px; color: #e2e8f0; min-height: 18px; }
 
-        /* Realistická vysílačka */
+        /* Těžší vysílačka */
         .radio-word {
             background: linear-gradient(180deg, #05111a 0%, #03090e 100%);
             border: 2px solid #1e3a52;
@@ -826,18 +690,29 @@
             color: #38bdf8;
             text-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
             font-family: var(--font-mono);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
             text-align: center;
-            padding: 8px;
-            margin-bottom: 10px;
+            padding: 8px 6px;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
             box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+        .radio-hint-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #94a3b8;
         }
         .radio-controls {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
             margin-bottom: 10px;
             background: #080d12;
             padding: 5px;
@@ -860,77 +735,25 @@
             color: #fff;
             font-family: var(--font-mono);
             font-weight: bold;
-            padding: 5px 9px;
+            padding: 5px 8px;
             cursor: pointer;
         }
         .mini-btn:active { transform: translateY(1px); }
 
-        /* Realistická paměť */
-        .mem-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(180deg, #05111a 0%, #03090e 100%);
-            border: 2px solid #1e3a52;
-            border-radius: 4px;
-            padding: 8px 10px;
-            margin-bottom: 10px;
-            font-family: var(--font-mono);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
-        }
+        /* Paměť */
+        .mem-top { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, #05111a 0%, #03090e 100%); border: 2px solid #1e3a52; border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; font-family: var(--font-mono); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9); }
         .mem-target { font-size: 20px; font-weight: bold; color: #fbbf24; text-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
         .mem-stage { font-size: 11px; color: #94a3b8; }
         .mem-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-        .mem-key-btn {
-            background: linear-gradient(180deg, #334155 0%, #1e293b 85%, #0f172a 100%);
-            border: 1px solid #64748b;
-            border-bottom: 3px solid #090d12;
-            border-radius: 4px;
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: bold;
-            padding: 10px 4px;
-            cursor: pointer;
-        }
+        .mem-key-btn { background: linear-gradient(180deg, #334155 0%, #1e293b 85%, #0f172a 100%); border: 1px solid #64748b; border-bottom: 3px solid #090d12; border-radius: 4px; color: #fff; font-family: var(--font-mono); font-size: 16px; font-weight: bold; padding: 10px 4px; cursor: pointer; }
         .mem-key-btn:active { transform: translateY(2px); }
 
-        /* Realistický kódový zámek */
-        .lock-dials {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 10px;
-            text-align: center;
-            background: #080d12;
-            padding: 7px 5px;
-            border-radius: 4px;
-            border: 1px solid #263544;
-        }
+        /* Kódový zámek */
+        .lock-dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; background: #080d12; padding: 7px 5px; border-radius: 4px; border: 1px solid #263544; }
         .lock-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .lock-letter {
-            background: linear-gradient(180deg, #1e293b 0%, #f1f5f9 18%, #ffffff 50%, #cbd5e1 82%, #0f172a 100%);
-            border: 1px solid #64748b;
-            border-radius: 3px;
-            color: #090d12;
-            font-family: var(--font-mono);
-            font-size: 17px;
-            font-weight: bold;
-            width: 100%;
-            padding: 6px 0;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
-        }
+        .lock-letter { background: linear-gradient(180deg, #1e293b 0%, #f1f5f9 18%, #ffffff 50%, #cbd5e1 82%, #0f172a 100%); border: 1px solid #64748b; border-radius: 3px; color: #090d12; font-family: var(--font-mono); font-size: 17px; font-weight: bold; width: 100%; padding: 6px 0; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45); }
 
-        .game-msg {
-            margin-top: 14px;
-            padding: 12px;
-            font-family: var(--font-mono);
-            font-size: 14px;
-            text-align: center;
-            background: #070b0e;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-        }
+        .game-msg { margin-top: 14px; padding: 12px; font-family: var(--font-mono); font-size: 14px; text-align: center; background: #070b0e; border: 1px solid var(--border-color); border-radius: 4px; }
 
         /* ================= DOLNÍ LIŠTA SYSTÉMU ================= */
         .system-taskbar {
@@ -1351,7 +1174,7 @@
             <span class="tag tag-red">Pouze pro hráče s návodem</span>
         </div>
         <p style="line-height: 1.6; margin-top: 0;">
-            Hráč u bomby ti popíše, jak jednotlivá moduly vypadají. Podle popisu najdi správnou část níže a řekni mu, co má udělat.
+            Hráč u bomby ti popíše, jak jednotlivá pole vypadají. Podle popisu najdi správnou část níže a řekni mu, co má udělat.
         </p>
 
         <div class="manual-grid">
@@ -1420,21 +1243,26 @@
                 </ul>
             </div>
 
+            <!-- VYSÍLAČKA – TĚŽŠÍ VERZE S PŘESMYČKOU A KOREKCÍ -->
             <div class="manual-card">
                 <h3 class="manual-card-title">Vysílačka</h3>
                 <div class="module-sketch">
                     <div class="sketch-radio">
-                        <div class="sketch-radio-screen">MEYER</div>
-                        <div class="sketch-radio-freq">◀ 3.520 MHz ▶</div>
+                        <div class="sketch-radio-screen">REMYE</div>
+                        <div class="sketch-radio-freq">◀ 3.525 MHz ▶</div>
                     </div>
-                    <div class="module-sketch-caption">Orientační vzhled: slovo na displeji a ladění MHz</div>
+                    <div class="module-sketch-caption">Přeházená písmena na displeji + ladění po 0.005 MHz</div>
                 </div>
                 <ul class="manual-rule-list">
+                    <li>Rozlušti přeházené slovo z displeje a vezmi jeho <strong>základ</strong>:</li>
                     <li><strong>MEYER</strong> → <strong>3.520 MHz</strong></li>
                     <li><strong>KOPIS</strong> → <strong>3.535 MHz</strong></li>
                     <li><strong>POPLACH</strong> → <strong>3.550 MHz</strong></li>
                     <li><strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong></li>
                     <li><strong>BUM</strong> → <strong>3.580 MHz</strong></li>
+                    <li><strong>Přičti korekci</strong> (ladí se po 0.005 MHz):</li>
+                    <li>Svítí <strong>1. pojistka</strong> → <strong>+0.010 MHz</strong></li>
+                    <li>Poslední cifra S/N je <strong>lichá</strong> → <strong>+0.005 MHz</strong></li>
                 </ul>
             </div>
 
@@ -1522,7 +1350,11 @@
                     <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="complex-wires-row" id="complex-wires-container"></div></div>
                     <div class="module-box" id="box-module-radio">
                         <div class="module-led" id="led-radio"></div>
-                        <div class="radio-word" id="radio-word-display">KOPIS</div>
+                        <div class="radio-word" id="radio-word-display">KSPIO</div>
+                        <div class="radio-hint-bar">
+                            <span>ANAGRAM</span>
+                            <button type="button" class="mini-btn" style="padding: 2px 6px; font-size: 10px;" onclick="reshuffleRadioAnagram()">↻</button>
+                        </div>
                         <div class="radio-controls">
                             <button type="button" class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
                             <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
@@ -1771,9 +1603,7 @@
             const data = await res.json();
             if (typeof data.value === "number") {
                 el.textContent = String(data.value);
-                if (!alreadyCounted) {
-                    sessionStorage.setItem(COUNTER_SESSION_FLAG, "1");
-                }
+                if (!alreadyCounted) sessionStorage.setItem(COUNTER_SESSION_FLAG, "1");
             } else {
                 el.textContent = "—";
             }
@@ -1803,9 +1633,7 @@
         }
     }
 
-    function saveDesktopItems(items) {
-        localStorage.setItem(DESKTOP_ITEMS_KEY, JSON.stringify(items));
-    }
+    function saveDesktopItems(items) { localStorage.setItem(DESKTOP_ITEMS_KEY, JSON.stringify(items)); }
 
     function loadDesktopPositions() {
         try {
@@ -1816,9 +1644,7 @@
         }
     }
 
-    function saveDesktopPositions(pos) {
-        localStorage.setItem(DESKTOP_POS_KEY, JSON.stringify(pos));
-    }
+    function saveDesktopPositions(pos) { localStorage.setItem(DESKTOP_POS_KEY, JSON.stringify(pos)); }
 
     function getIconPosition(key) {
         const saved = loadDesktopPositions();
@@ -2442,12 +2268,8 @@
         el.classList.remove('open', 'minimized', 'maximized');
 
         if (key === 'hra') {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            isBombActive = false;
-            gameOver = true;
-            winState.hra.history = ['menu'];
-            winState.hra.idx = 0;
+            clearInterval(timerInterval); timerInterval = null; isBombActive = false; gameOver = true;
+            winState.hra.history = ['menu']; winState.hra.idx = 0;
             document.getElementById('bomb-game-view').style.display = 'none';
             document.getElementById('level-menu-view').style.display = 'block';
         }
@@ -2515,9 +2337,7 @@
         const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
         return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
     }
-    function saveUnlockedLevel(lvl) {
-        localStorage.setItem(STORAGE_KEY, String(Math.min(Math.max(lvl, 1), LEVELS.length)));
-    }
+    function saveUnlockedLevel(lvl) { localStorage.setItem(STORAGE_KEY, String(Math.min(Math.max(lvl, 1), LEVELS.length))); }
     function resetSavedProgress() {
         localStorage.removeItem(STORAGE_KEY);
         unlockedLevel = 1;
@@ -2531,9 +2351,23 @@
     const masterSymbols = ['☢', '⚡', '☣', '⚙', '☠', '★'];
     let currentSymbols = [], expectedSymbolOrder = [], keypadStep = 0;
     let complexWires = [], complexCutIndices = [];
-    const RADIO_MAP = { "MEYER": 3.520, "KOPIS": 3.535, "POPLACH": 3.550, "ARCHITEKT": 3.565, "BUM": 3.580 };
-    const RADIO_FREQS = [3.520, 3.535, 3.550, 3.565, 3.580];
-    let radioTargetWord = "KOPIS", radioFreqIdx = 0;
+
+    // Těžší vysílačka: anagram + jemné ladění po 0.005 MHz + korekce podle pojistky a S/N
+    const RADIO_BASE_MAP = {
+        "MEYER": 3.520,
+        "KOPIS": 3.535,
+        "POPLACH": 3.550,
+        "ARCHITEKT": 3.565,
+        "BUM": 3.580
+    };
+    const RADIO_FREQS = [
+        3.515, 3.520, 3.525, 3.530, 3.535, 3.540, 3.545, 3.550,
+        3.555, 3.560, 3.565, 3.570, 3.575, 3.580, 3.585, 3.590
+    ];
+    let radioTargetWord = "KOPIS";
+    let radioScrambledWord = "KSPIO";
+    let radioFreqIdx = 1;
+
     let memTarget = 1, memStage = 1, memDigits = [1, 2, 3, 4], memHistory = [];
     const LOCK_WORDS = ["BOMB", "KOPI", "DRAT", "ZNAK", "KLID", "STOP", "ZONA", "TAJN"];
     let lockTargetWord = "BOMB", lockWheels = [];
@@ -2564,14 +2398,13 @@
             const card = document.createElement('div');
             card.className = `level-btn-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
             const badge = isCompleted ? '<span style="color:#22c55e;">SPLNĚNO</span>' : (isUnlocked ? '<span style="color:#38bdf8;">ODEMČENO</span>' : '<span>ZAMČENO</span>');
-            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Moduly: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
+            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Pole: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
             grid.appendChild(card);
         });
     }
 
     function startBombTimer() {
-        clearInterval(timerInterval);
-        timerInterval = null;
+        clearInterval(timerInterval); timerInterval = null;
         if (gameOver || !isBombActive) return;
         document.getElementById('timer-display').textContent = formatClock(timeLeft);
         syncTaskbarAndNav();
@@ -2606,10 +2439,7 @@
         const el = document.getElementById('explosion-overlay');
         playExplosionSound();
         el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
-        setTimeout(() => {
-            el.classList.remove('active');
-            hraNavigate('menu');
-        }, 2800);
+        setTimeout(() => { el.classList.remove('active'); hraNavigate('menu'); }, 2800);
     }
 
     function playDefuseAnimation(nextLevelNum) {
@@ -2617,10 +2447,7 @@
         const el = document.getElementById('defuse-overlay');
         document.getElementById('defuse-sub-text').textContent = nextLevelNum <= LEVELS.length ? `OTEVÍRÁ SE LEVEL ${nextLevelNum}...` : "VŠECHNY LEVELY SPLNĚNY!";
         el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
-        setTimeout(() => {
-            el.classList.remove('active');
-            hraNavigate('menu');
-        }, 1800);
+        setTimeout(() => { el.classList.remove('active'); hraNavigate('menu'); }, 1800);
     }
 
     function setGameMessage(text, color) {
@@ -2644,7 +2471,7 @@
         });
         document.getElementById('strike-1').classList.remove('active');
         document.getElementById('strike-2').classList.remove('active');
-        document.getElementById('current-level-label').textContent = `${activeLevel.name.toUpperCase()} • MODULY: ${mods.length}`;
+        document.getElementById('current-level-label').textContent = `${activeLevel.name.toUpperCase()} • POLE: ${mods.length}`;
         setGameMessage("Bomba aktivována! Čas běží!", "#d1e0ec");
 
         const randNum = Math.floor(100 + Math.random() * 900);
@@ -2702,30 +2529,17 @@
         const container = document.getElementById('wires-container');
         container.innerHTML = '';
         wires.forEach((w, idx) => {
-            const row = document.createElement('div');
-            row.className = 'wire-row';
-            const leftTerm = document.createElement('span');
-            leftTerm.className = 'wire-terminal';
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'wire-btn';
-            btn.style.background = w.grad;
-            btn.style.setProperty('--wire-col', w.hex);
-            btn.style.boxShadow = '0 3px 4px rgba(0, 0, 0, 0.75)';
-            const rightTerm = document.createElement('span');
-            rightTerm.className = 'wire-terminal';
+            const row = document.createElement('div'); row.className = 'wire-row';
+            const leftTerm = document.createElement('span'); leftTerm.className = 'wire-terminal';
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wire-btn';
+            btn.style.background = w.grad; btn.style.setProperty('--wire-col', w.hex); btn.style.boxShadow = '0 3px 4px rgba(0, 0, 0, 0.75)';
+            const rightTerm = document.createElement('span'); rightTerm.className = 'wire-terminal';
 
             btn.onclick = () => {
                 if (gameOver || solvedModules.wires || btn.classList.contains('cut')) return;
-                btn.classList.add('cut');
-                btn.style.boxShadow = 'none';
-                if (idx === correctWireIndex) {
-                    solvedModules.wires = true;
-                    document.getElementById('led-wires').classList.add('solved');
-                    checkWin();
-                } else {
-                    addStrike("Špatný vodič!");
-                }
+                btn.classList.add('cut'); btn.style.boxShadow = 'none';
+                if (idx === correctWireIndex) { solvedModules.wires = true; document.getElementById('led-wires').classList.add('solved'); checkWin(); }
+                else addStrike("Špatný vodič!");
             };
             row.append(leftTerm, btn, rightTerm);
             container.appendChild(row);
@@ -2741,10 +2555,7 @@
         ];
         btnConfig = variants[Math.floor(Math.random() * variants.length)];
         const btn = document.getElementById('bomb-big-btn');
-        btn.style.background = btnConfig.bg;
-        btn.style.boxShadow = btnConfig.shadow;
-        btn.style.color = btnConfig.textColor;
-        btn.textContent = btnConfig.label;
+        btn.style.background = btnConfig.bg; btn.style.boxShadow = btnConfig.shadow; btn.style.color = btnConfig.textColor; btn.textContent = btnConfig.label;
         btn.onmousedown = () => { if (!gameOver && !solvedModules.button) btnHoldStart = Date.now(); };
         btn.onmouseup = () => {
             if (gameOver || solvedModules.button || !btnHoldStart) return;
@@ -2819,21 +2630,59 @@
         });
     }
 
+    function scrambleWord(word) {
+        const chars = word.split('');
+        if (chars.length <= 1) return word;
+        let attempts = 0;
+        let candidate = word;
+        while (candidate === word && attempts < 25) {
+            candidate = [...chars].sort(() => Math.random() - 0.5).join('');
+            attempts++;
+        }
+        if (candidate === word) {
+            candidate = chars.slice(1).concat(chars[0]).join('');
+        }
+        return candidate;
+    }
+
     function setupRadioModule() {
-        const words = Object.keys(RADIO_MAP);
-        radioTargetWord = words[Math.floor(Math.random() * words.length)]; radioFreqIdx = 0;
-        document.getElementById('radio-word-display').textContent = radioTargetWord;
+        const words = Object.keys(RADIO_BASE_MAP);
+        radioTargetWord = words[Math.floor(Math.random() * words.length)];
+        radioScrambledWord = scrambleWord(radioTargetWord);
+        radioFreqIdx = Math.floor(Math.random() * RADIO_FREQS.length);
+        document.getElementById('radio-word-display').textContent = radioScrambledWord;
         document.getElementById('radio-freq-display').textContent = RADIO_FREQS[radioFreqIdx].toFixed(3) + " MHz";
     }
+
+    function reshuffleRadioAnagram() {
+        if (gameOver || solvedModules.radio) return;
+        radioScrambledWord = scrambleWord(radioTargetWord);
+        document.getElementById('radio-word-display').textContent = radioScrambledWord;
+    }
+
     function changeRadioFreq(step) {
         if (gameOver || solvedModules.radio) return;
         radioFreqIdx = (radioFreqIdx + step + RADIO_FREQS.length) % RADIO_FREQS.length;
         document.getElementById('radio-freq-display').textContent = RADIO_FREQS[radioFreqIdx].toFixed(3) + " MHz";
     }
+
+    function getExpectedRadioFreq() {
+        let freq = RADIO_BASE_MAP[radioTargetWord] || 3.520;
+        if (strikes >= 1) freq += 0.010;
+        if (lastDigitOdd) freq += 0.005;
+        return Number(freq.toFixed(3));
+    }
+
     function submitRadioFreq() {
         if (gameOver || solvedModules.radio) return;
-        if (RADIO_FREQS[radioFreqIdx] === RADIO_MAP[radioTargetWord]) { solvedModules.radio = true; document.getElementById('led-radio').classList.add('solved'); checkWin(); }
-        else addStrike("Špatná frekvence vysílačky!");
+        const expected = getExpectedRadioFreq();
+        if (RADIO_FREQS[radioFreqIdx] === expected) {
+            solvedModules.radio = true;
+            document.getElementById('led-radio').classList.add('solved');
+            checkWin();
+        } else {
+            addStrike(`Špatná frekvence (${RADIO_FREQS[radioFreqIdx].toFixed(3)} MHz)!`);
+        }
     }
 
     function setupMemoryModule() {
