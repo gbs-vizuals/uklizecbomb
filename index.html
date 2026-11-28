@@ -37,6 +37,7 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            padding-bottom: 54px;
         }
 
         /* ================= LOADING INTRO SCREEN ================= */
@@ -366,6 +367,121 @@
             font-size: 12px;
             color: var(--text-dim);
         }
+
+        /* ================= PLOVOUCÍ OKNO HRY & DOLNÍ LIŠTA ================= */
+        #bomb-float-window {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(980px, 94vw);
+            height: min(76vh, 680px);
+            background: var(--bg-panel);
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+            z-index: 9950;
+            flex-direction: column;
+        }
+        #bomb-float-window.open {
+            display: flex;
+        }
+        #bomb-float-window.minimized {
+            display: none;
+        }
+        #bomb-float-window.maximized {
+            top: 8px;
+            left: 8px;
+            transform: none;
+            width: calc(100vw - 16px);
+            height: calc(100vh - 64px);
+        }
+        .float-bar {
+            background: #101b24;
+            border-bottom: 2px solid var(--border-color);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        .float-controls {
+            display: flex;
+            gap: 6px;
+        }
+        .float-btn {
+            width: 30px;
+            height: 26px;
+            background: #1c3244;
+            border: 1px solid var(--accent-blue);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .float-btn:hover {
+            background: var(--accent-blue);
+            color: #000;
+        }
+        .float-btn.close {
+            border-color: var(--accent-red);
+            background: #381414;
+        }
+        .float-btn.close:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+        #bomb-iframe {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: var(--bg-dark);
+        }
+
+        .intranet-taskbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 44px;
+            background: #090e13;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            z-index: 9960;
+            font-family: var(--font-mono);
+        }
+        .intranet-task-btn {
+            background: #131f29;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 5px 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+        .intranet-task-btn.visible {
+            display: inline-flex;
+        }
+        .intranet-task-btn.active {
+            border-color: var(--accent-blue);
+            background: #1c3244;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -641,12 +757,36 @@
                 <h2>Výcvikový polygon • 10 úrovní</h2>
                 <span class="tag tag-red">Samostatný soubor</span>
             </div>
-            <p>Simulátor zneškodnění nástražného systému běží v samostatném souboru <code>hra.html</code>. Tvůj odemčený level se ukládá do prohlížeče.</p>
-            <a href="hra.html" class="btn-retro">▶ Otevřít hru s bombou</a>
+            <p>Simulátor zneškodnění nástražného systému běží v samostatném souboru <code>hra.html</code>. Můžeš ho otevřít přímo nebo v plovoucím okně nad intranetem (s tlačítky <code>-</code>, <code>□</code>, <code>✕</code>) a při minimalizaci si v klidu proklikávat intranet.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn-retro" onclick="openFloatingBomb()">▶ Spustit v okně nad intranetem</button>
+                <a href="hra.html" class="btn-retro">↗ Otevřít přímo hra.html</a>
+            </div>
         </div>
     </section>
 
 </main>
+
+<!-- Plovoucí okno s hra.html -->
+<div id="bomb-float-window">
+    <div class="float-bar">
+        <span>💣 TRÉNINKOVÁ BOMBA • HRA.HTML</span>
+        <div class="float-controls">
+            <button type="button" class="float-btn" title="Minimalizovat na lištu" onclick="minimizeFloatingBomb()">-</button>
+            <button type="button" class="float-btn" title="Celá obrazovka / obnovit" onclick="toggleMaximizeFloatingBomb()">□</button>
+            <button type="button" class="float-btn close" title="Zavřít okno hry" onclick="closeFloatingBomb()">✕</button>
+        </div>
+    </div>
+    <iframe id="bomb-iframe" src="about:blank" title="Tréninková bomba"></iframe>
+</div>
+
+<!-- Dolní lišta intranetu -->
+<div class="intranet-taskbar">
+    <button type="button" class="intranet-task-btn" id="intranet-bomb-task" onclick="restoreFloatingBomb()">
+        💣 Bomba.exe
+    </button>
+    <span style="font-size: 11px; color: var(--text-dim);">KOPIS DESKTOP • INTRANET AKTIVNÍ</span>
+</div>
 
 <footer>
     REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
@@ -692,6 +832,51 @@
 
         document.getElementById(tabId).classList.add('active');
         btnElement.classList.add('active');
+    }
+
+    function openFloatingBomb() {
+        const win = document.getElementById('bomb-float-window');
+        const iframe = document.getElementById('bomb-iframe');
+        const taskBtn = document.getElementById('intranet-bomb-task');
+
+        if (iframe.getAttribute('src') === 'about:blank') {
+            iframe.setAttribute('src', 'hra.html');
+        }
+        win.classList.remove('minimized');
+        win.classList.add('open');
+        taskBtn.classList.add('visible', 'active');
+    }
+
+    function minimizeFloatingBomb() {
+        const win = document.getElementById('bomb-float-window');
+        const taskBtn = document.getElementById('intranet-bomb-task');
+        win.classList.remove('maximized');
+        win.classList.add('minimized');
+        taskBtn.classList.remove('active');
+    }
+
+    function restoreFloatingBomb() {
+        const win = document.getElementById('bomb-float-window');
+        const taskBtn = document.getElementById('intranet-bomb-task');
+        win.classList.remove('minimized');
+        win.classList.add('open');
+        taskBtn.classList.add('visible', 'active');
+    }
+
+    function toggleMaximizeFloatingBomb() {
+        const win = document.getElementById('bomb-float-window');
+        win.classList.remove('minimized');
+        win.classList.add('open');
+        win.classList.toggle('maximized');
+    }
+
+    function closeFloatingBomb() {
+        const win = document.getElementById('bomb-float-window');
+        const iframe = document.getElementById('bomb-iframe');
+        const taskBtn = document.getElementById('intranet-bomb-task');
+        win.classList.remove('open', 'minimized', 'maximized');
+        taskBtn.classList.remove('visible', 'active');
+        iframe.setAttribute('src', 'about:blank');
     }
 </script>
 
