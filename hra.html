@@ -18,57 +18,6 @@
             --font-mono: 'Courier New', Courier, monospace;
             --font-sans: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
         }
-        body {
-    padding-bottom: 64px;
-}
-.desktop-taskbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 48px;
-    background: #090e13;
-    border-top: 2px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    z-index: 9980;
-    font-family: var(--font-mono);
-}
-.taskbar-btn {
-    background: #131f29;
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    padding: 6px 12px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-.taskbar-btn.active {
-    border-color: var(--accent-blue);
-    background: #1c3244;
-    color: #fff;
-}
-.taskbar-btn.paused {
-    border-color: var(--accent-amber);
-    color: var(--accent-amber);
-}
-.bomb-minimized-banner {
-    display: none;
-    background: #111b24;
-    border: 2px dashed var(--accent-amber);
-    padding: 16px;
-    margin-top: 16px;
-    text-align: center;
-    font-family: var(--font-mono);
-}
-.bomb-minimized-banner.visible {
-    display: block;
-}
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -549,25 +498,5 @@ function submitLockWord() {
     else addStrike(`Špatný kód zámku (${entered})!`);
 }
 </script>
-    <!-- V #bomb-game-view vedle tlačítka Výběr levelů: -->
-<button type="button" class="btn-retro" onclick="minimizeBombToBar()">🗕 Na lištu</button>
-
-<!-- Hned pod .bomb-casing uvnitř #bomb-game-view: -->
-<div class="bomb-minimized-banner" id="bomb-minimized-banner">
-    <div>BOMBA JE NA DOLNÍ LIŠTĚ • ČASOVAČ POZASTAVEN</div>
-    <div style="margin-top: 10px;">
-        <button type="button" class="btn-retro" onclick="restoreBombFromBar()">🗖 Obnovit bombu</button>
-    </div>
-</div>
-
-<!-- Úplně na konci před </body>: -->
-<div class="desktop-taskbar" id="desktop-taskbar">
-    <button type="button" class="taskbar-btn" id="taskbar-bomb-btn" style="display:none;" onclick="toggleBombTaskbar()">
-        💣 Bomba <span id="taskbar-timer-badge">03:00</span>
-    </button>
-    <button type="button" class="taskbar-btn" id="taskbar-manual-btn" onclick="toggleManualModal()">
-        📖 Manuál
-    </button>
-</div>
 </body>
 </html>
