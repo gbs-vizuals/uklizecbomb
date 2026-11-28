@@ -913,6 +913,7 @@
             </div>
             <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile level zapneš, rozsvítí se světlo na stanovišti, objeví se bomba a začne běžet čas. Splněním levelu odemkneš další — při výbuchu se vrátíš zpět k výběru levelů a musíš to zkusit znovu.</p>
 
+            <!-- Výběr levelů -->
             <div id="level-select-screen">
                 <div class="levels-grid" id="levels-grid"></div>
                 <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
@@ -920,6 +921,7 @@
                 </div>
             </div>
 
+            <!-- Aktivní bomba po zapnutí levelu -->
             <div id="active-bomb-screen" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
                     <button class="btn-retro" onclick="abortToLevelSelect()">← Zpět na výběr levelů</button>
@@ -930,4 +932,523 @@
                     <div class="bomb-top-bar">
                         <div class="light-indicator">
                             <span class="lamp-bulb"></span>
-                            <span>SVĚTLO ZAPN
+                            <span>SVĚTLO ZAPNUTO</span>
+                        </div>
+                        <div class="bomb-timer" id="timer-display">03:00</div>
+                        <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
+                        <div class="strikes-box">
+                            <span>CHYBY:</span>
+                            <div class="strike-light" id="strike-1">X</div>
+                            <div class="strike-light" id="strike-2">X</div>
+                        </div>
+                    </div>
+
+                    <div class="modules-grid" id="modules-grid">
+                        <!-- Modul 1: Dráty -->
+                        <div class="module-box" id="mod-wires-box">
+                            <div class="module-led" id="led-wires"></div>
+                            <div class="module-title">Modul A • Vodiče</div>
+                            <div id="wires-container"></div>
+                        </div>
+
+                        <!-- Modul 2: Tlačítko -->
+                        <div class="module-box" id="mod-button-box">
+                            <div class="module-led" id="led-button"></div>
+                            <div class="module-title">Modul B • Spínač</div>
+                            <button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button>
+                            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 8px; text-align: center;">
+                                (Klikni nebo podrž a pusť ve správný čas)
+                            </div>
+                        </div>
+
+                        <!-- Modul 3: Symboly -->
+                        <div class="module-box" id="mod-keypad-box">
+                            <div class="module-led" id="led-keypad"></div>
+                            <div class="module-title">Modul C • Kódové znaky</div>
+                            <div class="keypad-grid" id="keypad-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="game-msg" id="game-status-msg">Bomba aktivována. Popiš moduly operátorovi!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
+</footer>
+
+<script>
+    /* ================= INTRO ANIMACE LOGIKA ================= */
+    function playIntro(customMessage) {
+        const overlay = document.getElementById('intro-overlay');
+        const loaderStep = document.getElementById('loader-step');
+        const loaderText = document.getElementById('loader-status-text');
+        const logoBox = document.getElementById('intro-logo-box');
+        const logoImg = document.getElementById('intro-logo');
+
+        if (customMessage) {
+            loaderText.textContent = customMessage;
+        }
+
+        overlay.classList.remove('hidden');
+        loaderStep.style.display = 'flex';
+        logoBox.style.display = 'none';
+
+        logoImg.style.animation = 'none';
+        logoImg.offsetHeight;
+        logoImg.style.animation = null;
+
+        setTimeout(() => {
+            loaderStep.style.display = 'none';
+            logoBox.style.display = 'flex';
+        }, 1000);
+
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+        }, 3400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
+        renderLevelSelect();
+    });
+
+    /* ================= ZVUKOVÝ EFEKT VÝBUCHU ================= */
+    function playExplosionSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+
+            const bufferSize = ctx.sampleRate * 1.6;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.4));
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900, ctx.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.5);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.9, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.6);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start();
+        } catch (e) {}
+    }
+
+    /* ================= VÝBUCH -> ČERNO -> LOADING -> VÝBĚR LEVELŮ ================= */
+    function triggerExplosionSequence() {
+        gameOver = true;
+        pauseBombTimer();
+
+        const explosionOverlay = document.getElementById('explosion-overlay');
+
+        playExplosionSound();
+        explosionOverlay.classList.remove('active');
+        void explosionOverlay.offsetWidth;
+        explosionOverlay.classList.add('active');
+
+        setTimeout(() => {
+            returnToLevelSelectAfterRound();
+            playIntro('OBNOVOVÁNÍ SPOJENÍ S INTRANETEM...');
+        }, 3100);
+
+        setTimeout(() => {
+            explosionOverlay.classList.remove('active');
+        }, 3450);
+    }
+
+    /* ================= PŘEPÍNÁNÍ ZÁLOŽEK ================= */
+    function openTab(tabId, btnElement) {
+        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        btnElement.classList.add('active');
+
+        if (tabId === 'hra') {
+            if (isLevelRoundActive && !gameOver) {
+                startBombTimer();
+            }
+        } else {
+            pauseBombTimer();
+        }
+    }
+
+    /* ================= 10 LEVELŮ KONFIGURACE & POSTUP ================= */
+    const LEVELS = [
+        { level: 1, title: "Brigádník", seconds: 180, modules: ['wires', 'button'] },
+        { level: 2, title: "Zácvik na KOPIS", seconds: 150, modules: ['wires', 'keypad'] },
+        { level: 3, title: "Noční směna", seconds: 150, modules: ['wires', 'button', 'keypad'] },
+        { level: 4, title: "Horký drát", seconds: 125, modules: ['wires', 'button', 'keypad'] },
+        { level: 5, title: "Sériový poplach", seconds: 110, modules: ['wires', 'button', 'keypad'] },
+        { level: 6, title: "Rychlá ruka", seconds: 95, modules: ['wires', 'button', 'keypad'] },
+        { level: 7, title: "Pod tlakem", seconds: 80, modules: ['wires', 'button', 'keypad'] },
+        { level: 8, title: "Krizový režim", seconds: 65, modules: ['wires', 'button', 'keypad'] },
+        { level: 9, title: "Poslední šance", seconds: 50, modules: ['wires', 'button', 'keypad'] },
+        { level: 10, title: "Mistr demolice", seconds: 40, modules: ['wires', 'button', 'keypad'] }
+    ];
+
+    const STORAGE_KEY = "meyer_bomb_unlocked_level_v1";
+
+    function getUnlockedLevel() {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
+        return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
+    }
+
+    function setUnlockedLevel(lvl) {
+        const clamped = Math.min(Math.max(lvl, 1), LEVELS.length);
+        localStorage.setItem(STORAGE_KEY, String(clamped));
+    }
+
+    function resetLevelProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        returnToLevelSelectAfterRound();
+        renderLevelSelect();
+    }
+
+    function formatSecondsToClock(totalSecs) {
+        const safe = Math.max(0, totalSecs);
+        const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+        const secs = String(safe % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+    }
+
+    function renderLevelSelect() {
+        const unlocked = getUnlockedLevel();
+        document.getElementById('unlocked-counter-tag').textContent = `ODEMČENO: LEVEL ${unlocked} / ${LEVELS.length}`;
+
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+
+        LEVELS.forEach(cfg => {
+            const isUnlocked = cfg.level <= unlocked;
+            const isCompleted = cfg.level < unlocked;
+
+            const card = document.createElement('div');
+            card.className = `level-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+
+            const statusLabel = isCompleted
+                ? '<span style="color: var(--accent-green);">✓ SPLNĚNO</span>'
+                : (isUnlocked ? '<span style="color: var(--accent-blue);">● ODEMČENO</span>' : '<span style="color: var(--text-dim);">🔒 ZAMČENO</span>');
+
+            card.innerHTML = `
+                <div>
+                    <div class="level-top">
+                        <span>LEVEL ${cfg.level}</span>
+                        ${statusLabel}
+                    </div>
+                    <div class="level-name" style="margin-top: 6px;">${cfg.title}</div>
+                    <div class="level-specs" style="margin-top: 6px;">
+                        Čas: <strong>${formatSecondsToClock(cfg.seconds)}</strong><br>
+                        Moduly: <strong>${cfg.modules.length}</strong>
+                    </div>
+                </div>
+                <button class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="startLevel(${cfg.level})">
+                    ${isUnlocked ? 'Zapnout level' : 'Zamčeno'}
+                </button>
+            `;
+
+            grid.appendChild(card);
+        });
+    }
+
+    function returnToLevelSelectAfterRound() {
+        pauseBombTimer();
+        isLevelRoundActive = false;
+        gameOver = true;
+        document.getElementById('active-bomb-screen').style.display = 'none';
+        document.getElementById('level-select-screen').style.display = 'block';
+        renderLevelSelect();
+    }
+
+    function abortToLevelSelect() {
+        returnToLevelSelectAfterRound();
+    }
+
+    /* ================= SIMULÁTOR BOMBY LOGIKA ================= */
+    let currentLevelCfg = LEVELS[0];
+    let isLevelRoundActive = false;
+    let timeLeft = 180;
+    let timerInterval = null;
+    let strikes = 0;
+    let gameOver = false;
+    let solvedModules = { wires: false, button: false, keypad: false };
+
+    let serialNumber = "";
+    let lastDigitOdd = false;
+
+    let wires = [];
+    let correctWireIndex = 0;
+
+    let btnConfig = {};
+    let btnHoldStart = 0;
+
+    const masterSymbols = ['☢', '⚡', '☣', '⚙', '☠', '★'];
+    let currentSymbols = [];
+    let expectedSymbolOrder = [];
+    let keypadStep = 0;
+
+    function pauseBombTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function startBombTimer() {
+        if (gameOver || timerInterval || !isLevelRoundActive) return;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (gameOver) return;
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                setGameMessage("ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.", "#ef4444");
+                triggerExplosionSequence();
+            }
+        }, 1000);
+    }
+
+    function startLevel(levelNumber) {
+        const unlocked = getUnlockedLevel();
+        if (levelNumber > unlocked) return;
+
+        currentLevelCfg = LEVELS.find(l => l.level === levelNumber) || LEVELS[0];
+        pauseBombTimer();
+
+        timeLeft = currentLevelCfg.seconds;
+        strikes = 0;
+        gameOver = false;
+        isLevelRoundActive = true;
+
+        const activeMods = currentLevelCfg.modules;
+        solvedModules = {
+            wires: !activeMods.includes('wires'),
+            button: !activeMods.includes('button'),
+            keypad: !activeMods.includes('keypad')
+        };
+
+        document.getElementById('mod-wires-box').style.display = activeMods.includes('wires') ? 'block' : 'none';
+        document.getElementById('mod-button-box').style.display = activeMods.includes('button') ? 'block' : 'none';
+        document.getElementById('mod-keypad-box').style.display = activeMods.includes('keypad') ? 'block' : 'none';
+
+        document.getElementById('strike-1').classList.remove('active');
+        document.getElementById('strike-2').classList.remove('active');
+        document.getElementById('led-wires').classList.remove('solved');
+        document.getElementById('led-button').classList.remove('solved');
+        document.getElementById('led-keypad').classList.remove('solved');
+
+        document.getElementById('active-level-banner').textContent =
+            `LEVEL ${currentLevelCfg.level}: ${currentLevelCfg.title.toUpperCase()} (${activeMods.length} MODULY)`;
+
+        setGameMessage("Světlo zapnuto! Bomba je aktivní — komunikuj s operátorem!", "#fde047");
+
+        const randNum = Math.floor(100 + Math.random() * 900);
+        serialNumber = "KOPIS-" + randNum;
+        lastDigitOdd = (randNum % 2) === 1;
+        document.getElementById('serial-display').textContent = serialNumber;
+
+        setupWiresModule();
+        setupButtonModule();
+        setupKeypadModule();
+
+        document.getElementById('level-select-screen').style.display = 'none';
+        document.getElementById('active-bomb-screen').style.display = 'block';
+
+        updateTimerDisplay();
+        startBombTimer();
+    }
+
+    function updateTimerDisplay() {
+        document.getElementById('timer-display').textContent = formatSecondsToClock(timeLeft);
+    }
+
+    function addStrike(reason) {
+        if (gameOver) return;
+        strikes++;
+        if (strikes === 1) {
+            document.getElementById('strike-1').classList.add('active');
+            setGameMessage("CHYBA! " + reason + " (1/2 chyby)", "#f59e0b");
+        } else {
+            document.getElementById('strike-2').classList.add('active');
+            setGameMessage("PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.", "#ef4444");
+            triggerExplosionSequence();
+        }
+    }
+
+    function checkWin() {
+        if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
+            gameOver = true;
+            isLevelRoundActive = false;
+            pauseBombTimer();
+
+            const unlocked = getUnlockedLevel();
+            let extraInfo = "";
+            if (currentLevelCfg.level === unlocked && currentLevelCfg.level < LEVELS.length) {
+                setUnlockedLevel(unlocked + 1);
+                extraInfo = ` Odemčen LEVEL ${unlocked + 1}!`;
+            } else if (currentLevelCfg.level === LEVELS.length) {
+                extraInfo = " Dohrál jsi všech 10 levelů!";
+            }
+
+            setGameMessage(`LEVEL ${currentLevelCfg.level} SPLNĚN!${extraInfo} Vracím do výběru levelů...`, "#22c55e");
+
+            setTimeout(() => {
+                returnToLevelSelectAfterRound();
+            }, 1800);
+        }
+    }
+
+    function setGameMessage(text, color) {
+        const el = document.getElementById('game-status-msg');
+        el.textContent = text;
+        el.style.color = color;
+    }
+
+    /* --- MODUL 1: DRÁTY --- */
+    function setupWiresModule() {
+        const colors = [
+            { name: 'red', hex: '#ef4444' },
+            { name: 'blue', hex: '#3b82f6' },
+            { name: 'yellow', hex: '#eab308' },
+            { name: 'white', hex: '#e2e8f0' }
+        ];
+        wires = [];
+        for (let i = 0; i < 4; i++) {
+            wires.push(colors[Math.floor(Math.random() * colors.length)]);
+        }
+
+        const redCount = wires.filter(w => w.name === 'red').length;
+        const blueCount = wires.filter(w => w.name === 'blue').length;
+
+        if (redCount > 2 && lastDigitOdd) {
+            correctWireIndex = wires.map(w => w.name).lastIndexOf('red');
+        } else if (wires[3].name === 'yellow' && redCount === 0) {
+            correctWireIndex = 0;
+        } else if (blueCount === 1) {
+            correctWireIndex = 0;
+        } else {
+            correctWireIndex = 1;
+        }
+
+        const container = document.getElementById('wires-container');
+        container.innerHTML = '';
+        wires.forEach((w, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'wire-btn';
+            btn.style.backgroundColor = w.hex;
+            btn.style.color = w.hex;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.wires || btn.classList.contains('cut')) return;
+                btn.classList.add('cut');
+                if (idx === correctWireIndex) {
+                    solvedModules.wires = true;
+                    document.getElementById('led-wires').classList.add('solved');
+                    setGameMessage("Modul A (Vodiče) úspěšně odpojen!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Přestřižen špatný vodič!");
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    /* --- MODUL 2: TLAČÍTKO --- */
+    function setupButtonModule() {
+        const variants = [
+            { color: 'blue', hex: '#2563eb', textColor: '#fff', label: 'ZRUŠIT', action: 'hold', digit: '4' },
+            { color: 'red', hex: '#dc2626', textColor: '#fff', label: 'ODPÁLIT', action: 'tap', digit: null },
+            { color: 'yellow', hex: '#eab308', textColor: '#000', label: 'POZOR', action: 'hold', digit: '5' },
+            { color: 'white', hex: '#e2e8f0', textColor: '#000', label: 'POTVRDIT', action: 'hold', digit: '1' }
+        ];
+        btnConfig = variants[Math.floor(Math.random() * variants.length)];
+
+        const btn = document.getElementById('bomb-big-btn');
+        btn.style.backgroundColor = btnConfig.hex;
+        btn.style.color = btnConfig.textColor;
+        btn.textContent = btnConfig.label;
+
+        btn.onmousedown = () => {
+            if (gameOver || solvedModules.button) return;
+            btnHoldStart = Date.now();
+            setGameMessage("Tlačítko stisknuto...", "#38bdf8");
+        };
+
+        btn.onmouseup = () => {
+            if (gameOver || solvedModules.button || !btnHoldStart) return;
+            const heldDuration = Date.now() - btnHoldStart;
+            btnHoldStart = 0;
+            const currentTimerText = document.getElementById('timer-display').textContent;
+
+            if (btnConfig.action === 'tap') {
+                if (heldDuration < 450) {
+                    solvedModules.button = true;
+                    document.getElementById('led-button').classList.add('solved');
+                    setGameMessage("Modul B (Spínač) zneškodněn!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Tlačítko mělo být jen krátce stisknuto, ne drženo!");
+                }
+            } else {
+                if (heldDuration >= 450 && currentTimerText.includes(btnConfig.digit)) {
+                    solvedModules.button = true;
+                    document.getElementById('led-button').classList.add('solved');
+                    setGameMessage("Modul B (Spínač) uvolněn ve správný čas!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Špatné načasování uvolnění spínače!");
+                }
+            }
+        };
+    }
+
+    /* --- MODUL 3: SYMBOLY --- */
+    function setupKeypadModule() {
+        keypadStep = 0;
+        const shuffled = [...masterSymbols].sort(() => 0.5 - Math.random());
+        currentSymbols = shuffled.slice(0, 4);
+        expectedSymbolOrder = masterSymbols.filter(sym => currentSymbols.includes(sym));
+
+        const container = document.getElementById('keypad-container');
+        container.innerHTML = '';
+        currentSymbols.forEach(sym => {
+            const btn = document.createElement('button');
+            btn.className = 'key-btn';
+            btn.textContent = sym;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.keypad || btn.classList.contains('pressed')) return;
+                if (sym === expectedSymbolOrder[keypadStep]) {
+                    btn.classList.add('pressed');
+                    keypadStep++;
+                    if (keypadStep === 4) {
+                        solvedModules.keypad = true;
+                        document.getElementById('led-keypad').classList.add('solved');
+                        setGameMessage("Modul C (Kódové znaky) odblokován!", "#22c55e");
+                        checkWin();
+                    }
+                } else {
+                    keypadStep = 0;
+                    container.querySelectorAll('.key-btn').forEach(b => b.classList.remove('pressed'));
+                    addStrike("Špatné pořadí symbolů! Klávesnice se resetovala.");
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+</script>
+
+</body>
+</html>
