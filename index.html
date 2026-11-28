@@ -593,6 +593,132 @@
             margin-bottom: 10px;
         }
 
+        /* ================= PŘEHLEDNĚJŠÍ KARTY MANUÁLU & SCHÉMATA ================= */
+        .manual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .manual-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .manual-card-title {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--accent-blue);
+            border-bottom: 1px solid rgba(44, 71, 94, 0.8);
+            padding-bottom: 8px;
+        }
+
+        .manual-rule-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--text-main);
+        }
+
+        .manual-rule-list li {
+            margin-bottom: 7px;
+        }
+
+        .manual-rule-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .module-sketch {
+            background: #080e14;
+            border: 1px dashed #3b5b76;
+            padding: 12px;
+            border-radius: 3px;
+        }
+
+        .module-sketch-caption {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .sketch-wires {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sketch-wire-line {
+            height: 10px;
+            border-radius: 2px;
+            width: 100%;
+        }
+
+        .sketch-btn-row {
+            display: flex;
+            justify-content: center;
+            padding: 6px 0;
+        }
+
+        .sketch-big-btn {
+            background: #dc2626;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 12px 22px;
+            border: 2px solid #fca5a5;
+            border-radius: 3px;
+        }
+
+        .sketch-keypad {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            max-width: 130px;
+            margin: 0 auto;
+        }
+
+        .sketch-key {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            text-align: center;
+            padding: 7px;
+        }
+
+        .sketch-radio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+        }
+
+        .sketch-radio-screen {
+            background: #05090c;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .sketch-radio-freq {
+            color: var(--accent-amber);
+            font-size: 12px;
+        }
+
         /* ================= ORGANIZAČNÍ STROM & PROFILY ZAMĚSTNANCŮ ================= */
         .org-tree-box {
             background: #091016;
@@ -878,7 +1004,7 @@
         .resize-ne { right: -4px; top: -4px; width: 14px; height: 14px; cursor: nesw-resize; }
         .resize-nw { left: -4px; top: -4px; width: 14px; height: 14px; cursor: nwse-resize; }
 
-        /* ================= KOMPONENTY BOMBY ================= */
+        /* ================= KOMPONENTY BOMBY (BEZ NÁZVŮ MODULŮ) ================= */
         .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
         .level-btn-card { background: #0b131a; border: 2px solid var(--border-color); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
         .level-btn-card.unlocked { border-color: var(--accent-blue); }
@@ -897,10 +1023,9 @@
         .strike-light.active { background: var(--accent-red); border-color: #fca5a5; color: #fff; }
 
         .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
-        .module-box { background: #0f171e; border: 2px solid #334155; padding: 14px; position: relative; }
-        .module-led { width: 14px; height: 14px; border-radius: 50%; background: #334155; border: 1px solid #64748b; position: absolute; top: 12px; right: 12px; }
+        .module-box { background: #0f171e; border: 2px solid #334155; padding: 28px 14px 14px 14px; position: relative; }
+        .module-led { width: 14px; height: 14px; border-radius: 50%; background: #334155; border: 1px solid #64748b; position: absolute; top: 10px; right: 10px; }
         .module-led.solved { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
-        .module-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; padding-right: 22px; }
 
         .wire-btn { display: block; width: 100%; height: 18px; margin: 10px 0; border: none; cursor: pointer; border-radius: 2px; }
         .wire-btn.cut { opacity: 0.25; cursor: default; background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 45%, transparent 45%, transparent 55%) !important; }
@@ -1345,7 +1470,7 @@
     </div>
 </div>
 
-<!-- ================= SAMOSTATNÉ OKNO 1: MANUÁL (Z PLOCHY) ================= -->
+<!-- ================= SAMOSTATNÉ OKNO 1: PŘEHLEDNÝ MANUÁL (Z PLOCHY) ================= -->
 <div class="app-window" id="win-manualy" onmousedown="focusWindowElement('win-manualy')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-manualy')" ondblclick="maximizeAppWindow('win-manualy')">
         <div class="win-url" id="url-manualy">meyer://plocha/manual.doc</div>
@@ -1357,102 +1482,127 @@
     </div>
     <div class="win-body">
         <div class="panel-header">
-            <h2>Dokument: Manuál (Moduly A–G)</h2>
-            <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+            <h2>Manuál pro operátora</h2>
+            <span class="tag tag-red">Pouze pro hráče s návodem</span>
         </div>
-        <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
+        <p style="line-height: 1.6; margin-top: 0;">
+            Hráč u bomby ti popíše, jak jednotlivá pole vypadají. Podle popisu najdi správnou část níže a řekni mu, co má udělat.
+        </p>
 
-        <div class="grid-3" style="margin-top: 16px;">
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL A: DRÁTY (4 vodiče)</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-- Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-- Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-- Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-- Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
-                    </p>
+        <div class="manual-grid">
+            <!-- 1. DRÁTKY (s obrázkem) -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Drátky</h3>
+                <div class="module-sketch">
+                    <div class="sketch-wires">
+                        <div class="sketch-wire-line" style="background:#ef4444;"></div>
+                        <div class="sketch-wire-line" style="background:#3b82f6;"></div>
+                        <div class="sketch-wire-line" style="background:#eab308;"></div>
+                        <div class="sketch-wire-line" style="background:#e2e8f0;"></div>
+                    </div>
+                    <div class="module-sketch-caption">Orientační vzhled: řada 4 barevných vodičů</div>
                 </div>
+                <ul class="manual-rule-list">
+                    <li>Je <strong>více než 2 červené</strong> dráty a poslední číslo sériového čísla je <strong>liché</strong> → střihni <strong>poslední červený</strong>.</li>
+                    <li>Poslední drát je <strong>žlutý</strong> a nejsou žádné červené → střihni <strong>první</strong> drát.</li>
+                    <li>Je tam <strong>přesně jeden modrý</strong> drát → střihni <strong>první</strong> drát.</li>
+                    <li>Jinak střihni <strong>druhý</strong> drát.</li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL B: TLAČÍTKO</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-- Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-- Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-- Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-- V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
-                    </p>
+
+            <!-- 2. TLAČÍTKO (s obrázkem) -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Tlačítko</h3>
+                <div class="module-sketch">
+                    <div class="sketch-btn-row">
+                        <div class="sketch-big-btn">ODPÁLIT</div>
+                    </div>
+                    <div class="module-sketch-caption">Orientační vzhled: velké barevné tlačítko s nápisem</div>
                 </div>
+                <ul class="manual-rule-list">
+                    <li><strong>Modré</strong> s nápisem <strong>„ZRUŠIT“</strong> → podrž a pusť, až bude na časovači kdekoliv číslice <strong>4</strong>.</li>
+                    <li><strong>Červené</strong> s nápisem <strong>„ODPÁLIT“</strong> → jen <strong>jednou krátce klikni</strong>.</li>
+                    <li><strong>Žluté</strong> → podrž a pusť, až bude na časovači číslice <strong>5</strong>.</li>
+                    <li>Jinak → podrž a pusť, až bude na časovači číslice <strong>1</strong>.</li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-                        Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
-                        <strong>1. ☢ (Radioaktivita)<br>
-2. ⚡ (Blesk)<br>
-3. ☣ (Biohazard)<br>
-4. ⚙ (Ozubené kolo)<br>
-5. ☠ (Lebka)<br>
-6. ★ (Hvězda)</strong>
-                    </p>
+
+            <!-- 3. SYMBOLY (s obrázkem) -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Symboly</h3>
+                <div class="module-sketch">
+                    <div class="sketch-keypad">
+                        <div class="sketch-key">☢</div>
+                        <div class="sketch-key">⚡</div>
+                        <div class="sketch-key">☠</div>
+                        <div class="sketch-key">★</div>
+                    </div>
+                    <div class="module-sketch-caption">Orientační vzhled: 4 tlačítka se znaky</div>
                 </div>
+                <ul class="manual-rule-list">
+                    <li>Mačkej 4 zobrazené symboly v pořadí, jak jdou za sebou shora dolů:</li>
+                    <li><strong>1.</strong> ☢ &nbsp;|&nbsp; <strong>2.</strong> ⚡ &nbsp;|&nbsp; <strong>3.</strong> ☣</li>
+                    <li><strong>4.</strong> ⚙ &nbsp;|&nbsp; <strong>5.</strong> ☠ &nbsp;|&nbsp; <strong>6.</strong> ★</li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-                        Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
-- <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
-- <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
-- Ostatní kombinace <strong>NESTŘÍHAT</strong>.
-                    </p>
-                </div>
+
+            <!-- 4. LED & ZNAKY -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">LED & Znaky</h3>
+                <ul class="manual-rule-list">
+                    <li><strong>Červený</strong> + LED nesvítí + bez znaku → <strong>STŘIHNOUT</strong>.</li>
+                    <li><strong>Červený</strong> + LED svítí + znak <strong>★</strong> → <strong>STŘIHNOUT</strong>.</li>
+                    <li><strong>Modrý</strong> + LED nesvítí + znak <strong>⚡</strong> → <strong>STŘIHNOUT</strong>.</li>
+                    <li><strong>Bílý</strong> + LED nesvítí → <strong>STŘIHNOUT</strong>.</li>
+                    <li><strong>Pruhovaný</strong> + LED svítí + bez znaku → <strong>STŘIHNOUT</strong>.</li>
+                    <li>Ostatní kombinace <strong>NESTŘÍHAT</strong>.</li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL E: VYSÍLAČKA</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-                        Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
-- <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
-- <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
-- <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
-- <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
-- <strong>BUM</strong> → <strong>3.580 MHz</strong>
-                    </p>
+
+            <!-- 5. VYSÍLAČKA (s obrázkem) -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Vysílačka</h3>
+                <div class="module-sketch">
+                    <div class="sketch-radio">
+                        <div class="sketch-radio-screen">MEYER</div>
+                        <div class="sketch-radio-freq">◀ 3.520 MHz ▶</div>
+                    </div>
+                    <div class="module-sketch-caption">Orientační vzhled: slovo na displeji a ladění MHz</div>
                 </div>
+                <ul class="manual-rule-list">
+                    <li><strong>MEYER</strong> → <strong>3.520 MHz</strong></li>
+                    <li><strong>KOPIS</strong> → <strong>3.535 MHz</strong></li>
+                    <li><strong>POPLACH</strong> → <strong>3.550 MHz</strong></li>
+                    <li><strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong></li>
+                    <li><strong>BUM</strong> → <strong>3.580 MHz</strong></li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-                        Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
-- <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
-- <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
-- <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
-- <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
-                    </p>
-                </div>
+
+            <!-- 6. PAMĚŤ -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Paměť</h3>
+                <ul class="manual-rule-list">
+                    <li><strong>Fáze 1:</strong> Nahoře <strong>1</strong> → 2. zleva. Jinak → 1. zleva.</li>
+                    <li><strong>Fáze 2:</strong> Nahoře <strong>2</strong> → 3. zleva. Jinak → tlačítko s číslem <strong>4</strong>.</li>
+                    <li><strong>Fáze 3:</strong> Zmáčkni stejné <strong>číslo</strong> jako ve Fázi 1.</li>
+                    <li><strong>Fáze 4:</strong> Zmáčkni stejnou <strong>pozici</strong> (1.–4.) jako ve Fázi 2.</li>
+                </ul>
             </div>
-            <div class="dossier-card">
-                <div>
-                    <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
-                    <p style="font-size: 13px; line-height: 1.5;">
-                        Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
-                        <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
-                        <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
-                    </p>
-                </div>
+
+            <!-- 7. KÓDOVÝ ZÁMEK -->
+            <div class="manual-card">
+                <h3 class="manual-card-title">Kódový zámek</h3>
+                <ul class="manual-rule-list">
+                    <li>Z písmen na 4 válcích nastav jedno z těchto slov a potvrď:</li>
+                    <li><strong>BOMB • KOPI • DRAT • ZNAK</strong></li>
+                    <li><strong>KLID • STOP • ZONA • TAJN</strong></li>
+                </ul>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ================= SAMOSTATNÉ OKNO 2: TRÉNINKOVÁ BOMBA (Z PLOCHY) ================= -->
+<!-- ================= SAMOSTATNÉ OKNO 2: TRÉNINKOVÁ BOMBA (BEZ NÁZVŮ MODULŮ) ================= -->
 <div class="app-window" id="win-hra" onmousedown="focusWindowElement('win-hra')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-hra')" ondblclick="maximizeAppWindow('win-hra')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
@@ -1498,13 +1648,12 @@
                 </div>
 
                 <div class="modules-grid">
-                    <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
-                    <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button type="button" id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
-                    <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
-                    <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
+                    <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div id="wires-container"></div></div>
+                    <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><button type="button" id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
+                    <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="keypad-grid" id="keypad-container"></div></div>
+                    <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="complex-wires-row" id="complex-wires-container"></div></div>
                     <div class="module-box" id="box-module-radio">
                         <div class="module-led" id="led-radio"></div>
-                        <div class="module-title">Modul E • Vysílačka</div>
                         <div class="radio-word" id="radio-word-display">KOPIS</div>
                         <div class="radio-controls">
                             <button type="button" class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
@@ -1515,13 +1664,11 @@
                     </div>
                     <div class="module-box" id="box-module-memory">
                         <div class="module-led" id="led-memory"></div>
-                        <div class="module-title">Modul F • Paměť</div>
                         <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
                         <div class="mem-keys" id="mem-keys-container"></div>
                     </div>
                     <div class="module-box" id="box-module-lock">
                         <div class="module-led" id="led-lock"></div>
-                        <div class="module-title">Modul G • Kódový zámek</div>
                         <div class="lock-dials" id="lock-dials-container"></div>
                         <button type="button" class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
                     </div>
@@ -1550,7 +1697,7 @@
             status: "HLEDANÝ • VYSOKÉ RIZIKO",
             tagClass: "tag-red",
             lastSeen: "Poslední nález: 22. 10. 2026 • Sklad u trati",
-            summary: "Autor časovaných nástrah s moduly A–G a podivnými nápovědami.",
+            summary: "Autor časovaných nástrah s různými ovládacími prvky a podivnými nápovědami.",
             details: "Zanechává po sobě domácí časovače, barevné vodiče a vysílačkové šifry. Působí dojmem, že si z vyšetřování i z operátorů dělá osobní test výdrže.",
             evidence: "Zajištěné stopy: kuchyňský budík, útržek sériového čísla, poškozený záznam kamery."
         },
@@ -2570,7 +2717,7 @@
             const card = document.createElement('div');
             card.className = `level-btn-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
             const badge = isCompleted ? '<span style="color:#22c55e;">SPLNĚNO</span>' : (isUnlocked ? '<span style="color:#38bdf8;">ODEMČENO</span>' : '<span>ZAMČENO</span>');
-            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Modulů: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
+            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Pole: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
             grid.appendChild(card);
         });
     }
@@ -2650,7 +2797,7 @@
         });
         document.getElementById('strike-1').classList.remove('active');
         document.getElementById('strike-2').classList.remove('active');
-        document.getElementById('current-level-label').textContent = `${activeLevel.name.toUpperCase()} • MODULY: ${mods.length}`;
+        document.getElementById('current-level-label').textContent = `${activeLevel.name.toUpperCase()} • POLE: ${mods.length}`;
         setGameMessage("Bomba aktivována! Čas běží!", "#d1e0ec");
 
         const randNum = Math.floor(100 + Math.random() * 900);
@@ -2784,7 +2931,7 @@
                     cable.classList.add('cut'); complexCutIndices.push(idx);
                     const targets = complexWires.map((item, i) => shouldCutComplexWire(item) ? i : -1).filter(i => i !== -1);
                     if (targets.every(i => complexCutIndices.includes(i))) { solvedModules.complex = true; document.getElementById('led-complex').classList.add('solved'); checkWin(); }
-                } else addStrike("Špatný vodič v modulu LED!");
+                } else addStrike("Špatný vodič u LED pole!");
             };
             col.append(led, cable, sym); container.appendChild(col);
         });
