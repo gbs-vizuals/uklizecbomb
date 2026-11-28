@@ -37,7 +37,7 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            padding-bottom: 54px;
+            padding-bottom: 52px;
         }
 
         /* ================= LOADING INTRO SCREEN ================= */
@@ -45,7 +45,7 @@
             position: fixed;
             inset: 0;
             background-color: #e2e8f0;
-            z-index: 9999;
+            z-index: 10050;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -109,17 +109,9 @@
         }
 
         @keyframes spinAndSettle {
-            0% {
-                transform: scale(0.6) rotate(-1080deg);
-                opacity: 0;
-            }
-            20% {
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 1;
-            }
+            0% { transform: scale(0.6) rotate(-1080deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
         @keyframes fadeInText {
@@ -353,9 +345,24 @@
             text-transform: uppercase;
         }
 
-        .btn-retro:hover {
+        .btn-retro:hover:not(:disabled) {
             background-color: var(--accent-blue);
             color: #000;
+        }
+
+        .btn-retro:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            border-color: var(--accent-red);
+            background: #381414;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: var(--accent-red);
+            color: #fff;
         }
 
         footer {
@@ -368,86 +375,173 @@
             color: var(--text-dim);
         }
 
-        /* ================= PLOVOUCÍ OKNO HRY & DOLNÍ LIŠTA ================= */
-        #bomb-float-window {
+        /* ================= OKNO PROHLÍŽEČE PRO HRU ================= */
+        #browser-window {
             display: none;
             position: fixed;
-            top: 70px;
+            top: 56px;
             left: 50%;
             transform: translateX(-50%);
-            width: min(980px, 94vw);
-            height: min(76vh, 680px);
+            width: min(1040px, 95vw);
+            max-height: calc(100vh - 108px);
             background: var(--bg-panel);
             border: 2px solid var(--accent-blue);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
-            z-index: 9950;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
+            z-index: 9970;
             flex-direction: column;
         }
-        #bomb-float-window.open {
+
+        #browser-window.open {
             display: flex;
         }
-        #bomb-float-window.minimized {
+
+        #browser-window.minimized {
             display: none;
         }
-        #bomb-float-window.maximized {
-            top: 8px;
-            left: 8px;
+
+        #browser-window.maximized {
+            top: 6px;
+            left: 6px;
             transform: none;
-            width: calc(100vw - 16px);
-            height: calc(100vh - 64px);
+            width: calc(100vw - 12px);
+            max-height: calc(100vh - 56px);
+            height: calc(100vh - 56px);
         }
-        .float-bar {
+
+        .browser-chrome {
             background: #101b24;
             border-bottom: 2px solid var(--border-color);
-            padding: 8px 12px;
+            padding: 8px 10px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
             font-family: var(--font-mono);
-            font-size: 13px;
-            color: var(--accent-blue);
-            font-weight: bold;
         }
-        .float-controls {
+
+        .nav-arrows {
             display: flex;
-            gap: 6px;
+            gap: 4px;
         }
-        .float-btn {
-            width: 30px;
-            height: 26px;
+
+        .chrome-btn {
             background: #1c3244;
             border: 1px solid var(--accent-blue);
             color: #fff;
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
+            min-width: 28px;
+            height: 26px;
+            padding: 0 7px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0;
         }
-        .float-btn:hover {
+
+        .chrome-btn:hover:not(:disabled) {
             background: var(--accent-blue);
             color: #000;
         }
-        .float-btn.close {
+
+        .chrome-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .chrome-btn.close-btn {
             border-color: var(--accent-red);
             background: #381414;
         }
-        .float-btn.close:hover {
+
+        .chrome-btn.close-btn:hover:not(:disabled) {
             background: var(--accent-red);
             color: #fff;
         }
-        #bomb-iframe {
+
+        .address-bar {
             flex: 1;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: var(--bg-dark);
+            min-width: 180px;
+            background: #060a0d;
+            border: 1px solid var(--border-color);
+            color: var(--accent-green);
+            font-size: 12px;
+            padding: 5px 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .intranet-taskbar {
+        .win-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .browser-viewport {
+            padding: 18px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* ================= HERNÍ KOMPONENTY BOMBY ================= */
+        .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+        .level-btn-card { background: #0b131a; border: 2px solid var(--border-color); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .level-btn-card.unlocked { border-color: var(--accent-blue); }
+        .level-btn-card.completed { border-color: var(--accent-green); background: #0b1812; }
+        .level-btn-card.locked { opacity: 0.5; border-style: dashed; }
+        .level-btn-header { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; }
+        .level-btn-title { font-family: var(--font-mono); font-size: 14px; font-weight: bold; color: #fff; }
+        .level-btn-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+
+        .bomb-casing { background: #1b2228; border: 4px solid #475569; padding: 18px; border-radius: 4px; margin-top: 12px; }
+        .bomb-top-bar { display: flex; justify-content: space-between; align-items: center; background: #090d10; border: 2px solid #334155; padding: 12px 16px; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+        .bomb-timer { font-family: var(--font-mono); font-size: 32px; font-weight: bold; color: var(--accent-red); background: #1a0505; padding: 6px 14px; border: 2px solid #7f1d1d; letter-spacing: 3px; }
+        .bomb-serial { font-family: var(--font-mono); font-size: 13px; color: var(--accent-amber); }
+        .strikes-box { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 13px; }
+        .strike-light { width: 22px; height: 22px; border: 2px solid #475569; background: #0f172a; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: transparent; }
+        .strike-light.active { background: var(--accent-red); border-color: #fca5a5; color: #fff; }
+
+        .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+        .module-box { background: #0f171e; border: 2px solid #334155; padding: 14px; position: relative; }
+        .module-led { width: 14px; height: 14px; border-radius: 50%; background: #334155; border: 1px solid #64748b; position: absolute; top: 12px; right: 12px; }
+        .module-led.solved { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+        .module-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; padding-right: 22px; }
+
+        .wire-btn { display: block; width: 100%; height: 18px; margin: 10px 0; border: none; cursor: pointer; border-radius: 2px; }
+        .wire-btn.cut { opacity: 0.25; cursor: default; background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 45%, transparent 45%, transparent 55%) !important; }
+        .big-bomb-btn { width: 100%; padding: 20px 10px; font-family: var(--font-mono); font-size: 16px; font-weight: bold; border: 3px solid #fff; cursor: pointer; text-transform: uppercase; }
+        .keypad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .key-btn { background: #1e293b; border: 2px solid #475569; color: #fff; font-family: var(--font-mono); font-size: 18px; padding: 12px; cursor: pointer; }
+        .key-btn.pressed { background: #14532d; border-color: var(--accent-green); color: var(--accent-green); }
+
+        .complex-wires-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+        .cwire-col { background: #090e13; border: 1px solid #243647; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .cwire-led { width: 12px; height: 12px; border-radius: 50%; background: #1e293b; border: 1px solid #475569; }
+        .cwire-led.on { background: #fde047; box-shadow: 0 0 8px #facc15; }
+        .cwire-cable { width: 16px; height: 54px; border: none; cursor: pointer; border-radius: 2px; padding: 0; }
+        .cwire-cable.cut { opacity: 0.25; cursor: default; border: 2px dashed #94a3b8; background: #1e293b !important; }
+        .cwire-sym { font-family: var(--font-mono); font-size: 13px; min-height: 18px; }
+
+        .radio-word { background: #060a0d; border: 1px solid var(--accent-blue); color: var(--accent-blue); font-family: var(--font-mono); font-size: 17px; font-weight: bold; text-align: center; padding: 8px; margin-bottom: 10px; }
+        .radio-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+        .radio-freq { font-family: var(--font-mono); font-size: 14px; font-weight: bold; color: var(--accent-amber); text-align: center; flex: 1; }
+        .mini-btn { background: #1e293b; border: 1px solid #475569; color: #fff; font-family: var(--font-mono); font-weight: bold; padding: 6px 10px; cursor: pointer; }
+
+        .mem-top { display: flex; justify-content: space-between; align-items: center; background: #060a0d; border: 1px solid #334155; padding: 8px 10px; margin-bottom: 10px; font-family: var(--font-mono); }
+        .mem-target { font-size: 20px; font-weight: bold; color: var(--accent-amber); }
+        .mem-stage { font-size: 11px; color: var(--text-dim); }
+        .mem-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .mem-key-btn { background: #1e293b; border: 2px solid #475569; color: #fff; font-family: var(--font-mono); font-size: 16px; font-weight: bold; padding: 10px 4px; cursor: pointer; }
+
+        .lock-dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
+        .lock-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .lock-letter { background: #060a0d; border: 1px solid var(--accent-blue); color: #fff; font-family: var(--font-mono); font-size: 17px; font-weight: bold; width: 100%; padding: 6px 0; }
+
+        .game-msg { margin-top: 14px; padding: 12px; font-family: var(--font-mono); font-size: 14px; text-align: center; background: #090d10; border: 1px solid var(--border-color); }
+
+        /* ================= DOLNÍ LIŠTA SYSTÉMU ================= */
+        .system-taskbar {
             position: fixed;
             left: 0;
             right: 0;
@@ -459,10 +553,11 @@
             align-items: center;
             gap: 8px;
             padding: 6px 12px;
-            z-index: 9960;
+            z-index: 9980;
             font-family: var(--font-mono);
         }
-        .intranet-task-btn {
+
+        .taskbar-pill {
             background: #131f29;
             border: 1px solid var(--border-color);
             color: var(--text-main);
@@ -474,17 +569,41 @@
             align-items: center;
             gap: 6px;
         }
-        .intranet-task-btn.visible {
+
+        .taskbar-pill.visible {
             display: inline-flex;
         }
-        .intranet-task-btn.active {
+
+        .taskbar-pill.active {
             border-color: var(--accent-blue);
             background: #1c3244;
             color: #fff;
         }
+
+        #explosion-overlay { position: fixed; inset: 0; z-index: 10040; pointer-events: none; display: none; justify-content: center; align-items: center; background: #000; }
+        #explosion-overlay.active { display: flex; pointer-events: all; animation: explosionSequence 3.6s forwards; }
+        .shockwave { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #fef08a 25%, #f97316 55%, #dc2626 80%, transparent 100%); transform: scale(0); opacity: 0; }
+        #explosion-overlay.active .shockwave { animation: expandBlast 1.1s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
+        @keyframes expandBlast { 0% { transform: scale(0); opacity: 1; } 40% { transform: scale(45); opacity: 1; } 100% { transform: scale(80); opacity: 0; } }
+        @keyframes explosionSequence { 0% { background: #fff; } 8% { background: #fde047; } 20% { background: #ea580c; } 32% { background: #7f1d1d; } 42% { background: #000; } 100% { background: #000; } }
+
+        #defuse-overlay { position: fixed; inset: 0; z-index: 10030; display: none; justify-content: center; align-items: center; background: rgba(5, 22, 14, 0.92); pointer-events: none; }
+        #defuse-overlay.active { display: flex; animation: defuseFade 1.8s ease forwards; }
+        .defuse-box { border: 3px solid var(--accent-green); background: #0b1f15; padding: 28px 36px; text-align: center; font-family: var(--font-mono); }
+        .defuse-title { font-size: 24px; font-weight: bold; color: var(--accent-green); }
+        .defuse-sub { margin-top: 10px; font-size: 14px; color: #dcfce7; }
+        @keyframes defuseFade { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
     </style>
 </head>
 <body>
+
+<div id="explosion-overlay"><div class="shockwave"></div></div>
+<div id="defuse-overlay">
+    <div class="defuse-box">
+        <div class="defuse-title">✓ BOMBA ZNEŠKODNĚNA</div>
+        <div class="defuse-sub" id="defuse-sub-text">ODEMYKÁM DALŠÍ LEVEL...</div>
+    </div>
+</div>
 
 <!-- ================= ÚVODNÍ LOADING ANIMACE ================= -->
 <div id="intro-overlay">
@@ -750,42 +869,108 @@
         </div>
     </section>
 
-    <!-- ================= 5. ODKAZ NA HRU ================= -->
+    <!-- ================= 5. SPouštěč HRY ================= -->
     <section id="hra" class="tab-section">
         <div class="panel">
             <div class="panel-header">
                 <h2>Výcvikový polygon • 10 úrovní</h2>
-                <span class="tag tag-red">Samostatný soubor</span>
+                <span class="tag tag-red">Okno prohlížeče</span>
             </div>
-            <p>Simulátor zneškodnění nástražného systému běží v samostatném souboru <code>hra.html</code>. Můžeš ho otevřít přímo nebo v plovoucím okně nad intranetem (s tlačítky <code>-</code>, <code>□</code>, <code>✕</code>) a při minimalizaci si v klidu proklikávat intranet.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn-retro" onclick="openFloatingBomb()">▶ Spustit v okně nad intranetem</button>
-                <a href="hra.html" class="btn-retro">↗ Otevřít přímo hra.html</a>
-            </div>
+            <p>Kliknutím otevřeš hru v novém okně prohlížeče s tlačítky <code>←</code>, <code>→</code>, <code>-</code> (na lištu), <code>□</code> (celá obrazovka) a <code>✕</code> (vypnutí hry a návrat do intranetu).</p>
+            <button type="button" class="btn-retro" onclick="openGameBrowserWindow()">▶ Zapnout hru (nové okno prohlížeče)</button>
         </div>
     </section>
 
 </main>
 
-<!-- Plovoucí okno s hra.html -->
-<div id="bomb-float-window">
-    <div class="float-bar">
-        <span>💣 TRÉNINKOVÁ BOMBA • HRA.HTML</span>
-        <div class="float-controls">
-            <button type="button" class="float-btn" title="Minimalizovat na lištu" onclick="minimizeFloatingBomb()">-</button>
-            <button type="button" class="float-btn" title="Celá obrazovka / obnovit" onclick="toggleMaximizeFloatingBomb()">□</button>
-            <button type="button" class="float-btn close" title="Zavřít okno hry" onclick="closeFloatingBomb()">✕</button>
+<!-- ================= OKNO PROHLÍŽEČE S HROU ================= -->
+<div id="browser-window" role="dialog" aria-label="Okno prohlížeče s tréninkovou bombou">
+    <div class="browser-chrome">
+        <div class="nav-arrows">
+            <button type="button" class="chrome-btn" id="btn-hist-back" title="Zpět" onclick="historyBack()" disabled>←</button>
+            <button type="button" class="chrome-btn" id="btn-hist-fwd" title="Dopředu" onclick="historyForward()" disabled>→</button>
+        </div>
+        <div class="address-bar" id="browser-address-bar">kopis://treninkova-bomba/menu</div>
+        <div class="win-actions">
+            <button type="button" class="chrome-btn" title="Minimalizovat na lištu" onclick="minimizeBrowserWindow()">-</button>
+            <button type="button" class="chrome-btn" title="Zvětšit na celou obrazovku" onclick="toggleMaximizeBrowserWindow()">□</button>
+            <button type="button" class="chrome-btn close-btn" title="Vypnout hru a vrátit se do intranetu" onclick="closeBrowserWindow()">✕</button>
         </div>
     </div>
-    <iframe id="bomb-iframe" src="about:blank" title="Tréninková bomba"></iframe>
+
+    <div class="browser-viewport">
+        <div class="panel-header">
+            <h2 id="game-window-heading">Simulátor zneškodnění nástražného systému</h2>
+            <span class="tag tag-red" id="level-progress-tag">ODEMČENO: LEVEL 1 / 10</span>
+        </div>
+
+        <div id="level-menu-view">
+            <p>Vyber odemčený level. Jakmile ho zapneš, časovač běží nepřetržitě — i když okno shodíš na lištu (<code>-</code>) nebo si proklikáváš intranet.</p>
+            <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
+            <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                <button type="button" class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+            </div>
+        </div>
+
+        <div id="bomb-game-view" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="btn-retro" onclick="navigateToView('menu')">← Výběr levelů</button>
+                <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
+            </div>
+
+            <div class="bomb-casing">
+                <div class="bomb-top-bar">
+                    <div class="bomb-timer" id="timer-display">03:00</div>
+                    <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
+                    <div class="strikes-box">
+                        <span>CHYBY:</span>
+                        <div class="strike-light" id="strike-1">X</div>
+                        <div class="strike-light" id="strike-2">X</div>
+                    </div>
+                </div>
+
+                <div class="modules-grid">
+                    <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
+                    <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button type="button" id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
+                    <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
+                    <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
+                    <div class="module-box" id="box-module-radio">
+                        <div class="module-led" id="led-radio"></div>
+                        <div class="module-title">Modul E • Vysílačka</div>
+                        <div class="radio-word" id="radio-word-display">KOPIS</div>
+                        <div class="radio-controls">
+                            <button type="button" class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
+                            <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
+                            <button type="button" class="mini-btn" onclick="changeRadioFreq(1)">+</button>
+                        </div>
+                        <button type="button" class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
+                    </div>
+                    <div class="module-box" id="box-module-memory">
+                        <div class="module-led" id="led-memory"></div>
+                        <div class="module-title">Modul F • Paměť</div>
+                        <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
+                        <div class="mem-keys" id="mem-keys-container"></div>
+                    </div>
+                    <div class="module-box" id="box-module-lock">
+                        <div class="module-led" id="led-lock"></div>
+                        <div class="module-title">Modul G • Kódový zámek</div>
+                        <div class="lock-dials" id="lock-dials-container"></div>
+                        <button type="button" class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
+                    </div>
+                </div>
+
+                <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Dolní lišta intranetu -->
-<div class="intranet-taskbar">
-    <button type="button" class="intranet-task-btn" id="intranet-bomb-task" onclick="restoreFloatingBomb()">
-        💣 Bomba.exe
+<!-- ================= DOLNÍ LIŠTA ================= -->
+<div class="system-taskbar">
+    <button type="button" class="taskbar-pill" id="taskbar-bomb-pill" onclick="restoreBrowserWindow()">
+        💣 Bomba.exe <span id="taskbar-bomb-clock"></span>
     </button>
-    <span style="font-size: 11px; color: var(--text-dim);">KOPIS DESKTOP • INTRANET AKTIVNÍ</span>
+    <span style="font-size: 11px; color: var(--text-dim);">KOPIS OS • INTRANET AKTIVNÍ</span>
 </div>
 
 <footer>
@@ -793,6 +978,7 @@
 </footer>
 
 <script>
+    /* ================= INTRO & ZÁLOŽKY INTRANETU ================= */
     function playIntro(customMessage) {
         const overlay = document.getElementById('intro-overlay');
         const loaderStep = document.getElementById('loader-step');
@@ -800,9 +986,7 @@
         const logoBox = document.getElementById('intro-logo-box');
         const logoImg = document.getElementById('intro-logo');
 
-        if (customMessage) {
-            loaderText.textContent = customMessage;
-        }
+        if (customMessage) loaderText.textContent = customMessage;
 
         overlay.classList.remove('hidden');
         loaderStep.style.display = 'flex';
@@ -822,61 +1006,486 @@
         }, 3400);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
-    });
-
     function openTab(tabId, btnElement) {
         document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
         document.getElementById(tabId).classList.add('active');
-        btnElement.classList.add('active');
+        if (btnElement) btnElement.classList.add('active');
     }
 
-    function openFloatingBomb() {
-        const win = document.getElementById('bomb-float-window');
-        const iframe = document.getElementById('bomb-iframe');
-        const taskBtn = document.getElementById('intranet-bomb-task');
+    /* ================= OKNO PROHLÍŽEČE (- □ ✕ ← →) ================= */
+    let browserHistory = ['menu'];
+    let browserHistIdx = 0;
+    let isWindowOpen = false;
+    let isWindowMinimized = false;
 
-        if (iframe.getAttribute('src') === 'about:blank') {
-            iframe.setAttribute('src', 'hra.html');
+    function updateBrowserChrome() {
+        const backBtn = document.getElementById('btn-hist-back');
+        const fwdBtn = document.getElementById('btn-hist-fwd');
+        const addr = document.getElementById('browser-address-bar');
+        const pill = document.getElementById('taskbar-bomb-pill');
+        const pillClock = document.getElementById('taskbar-bomb-clock');
+
+        backBtn.disabled = browserHistIdx <= 0;
+        fwdBtn.disabled = browserHistIdx >= browserHistory.length - 1;
+
+        const currentView = browserHistory[browserHistIdx];
+        if (currentView === 'game' && isBombActive && !gameOver) {
+            addr.textContent = `kopis://treninkova-bomba/level-${activeLevel.level}`;
+        } else {
+            addr.textContent = `kopis://treninkova-bomba/menu`;
         }
+
+        if (isWindowOpen) {
+            pill.classList.add('visible');
+            pill.classList.toggle('active', !isWindowMinimized);
+            pillClock.textContent = (isBombActive && !gameOver) ? `[${formatClock(timeLeft)}]` : '';
+        } else {
+            pill.classList.remove('visible', 'active');
+            pillClock.textContent = '';
+        }
+    }
+
+    function applyViewState(viewName) {
+        const menuEl = document.getElementById('level-menu-view');
+        const gameEl = document.getElementById('bomb-game-view');
+        if (viewName === 'game' && isBombActive && !gameOver) {
+            menuEl.style.display = 'none';
+            gameEl.style.display = 'block';
+        } else {
+            menuEl.style.display = 'block';
+            gameEl.style.display = 'none';
+            renderLevelButtons();
+        }
+        updateBrowserChrome();
+    }
+
+    function navigateToView(viewName) {
+        if (browserHistory[browserHistIdx] !== viewName) {
+            browserHistory = browserHistory.slice(0, browserHistIdx + 1);
+            browserHistory.push(viewName);
+            browserHistIdx = browserHistory.length - 1;
+        }
+        applyViewState(viewName);
+    }
+
+    function historyBack() {
+        if (browserHistIdx > 0) {
+            browserHistIdx--;
+            applyViewState(browserHistory[browserHistIdx]);
+        }
+    }
+
+    function historyForward() {
+        if (browserHistIdx < browserHistory.length - 1) {
+            browserHistIdx++;
+            applyViewState(browserHistory[browserHistIdx]);
+        }
+    }
+
+    function openGameBrowserWindow() {
+        const win = document.getElementById('browser-window');
+        isWindowOpen = true;
+        isWindowMinimized = false;
         win.classList.remove('minimized');
         win.classList.add('open');
-        taskBtn.classList.add('visible', 'active');
+        applyViewState(browserHistory[browserHistIdx] || 'menu');
     }
 
-    function minimizeFloatingBomb() {
-        const win = document.getElementById('bomb-float-window');
-        const taskBtn = document.getElementById('intranet-bomb-task');
-        win.classList.remove('maximized');
-        win.classList.add('minimized');
-        taskBtn.classList.remove('active');
+    function minimizeBrowserWindow() {
+        if (!isWindowOpen) return;
+        isWindowMinimized = true;
+        document.getElementById('browser-window').classList.remove('maximized');
+        document.getElementById('browser-window').classList.add('minimized');
+        updateBrowserChrome();
     }
 
-    function restoreFloatingBomb() {
-        const win = document.getElementById('bomb-float-window');
-        const taskBtn = document.getElementById('intranet-bomb-task');
+    function restoreBrowserWindow() {
+        if (!isWindowOpen) return;
+        isWindowMinimized = false;
+        const win = document.getElementById('browser-window');
         win.classList.remove('minimized');
         win.classList.add('open');
-        taskBtn.classList.add('visible', 'active');
+        applyViewState(browserHistory[browserHistIdx] || 'menu');
     }
 
-    function toggleMaximizeFloatingBomb() {
-        const win = document.getElementById('bomb-float-window');
-        win.classList.remove('minimized');
-        win.classList.add('open');
-        win.classList.toggle('maximized');
+    function toggleMaximizeBrowserWindow() {
+        if (!isWindowOpen) return;
+        if (isWindowMinimized) restoreBrowserWindow();
+        document.getElementById('browser-window').classList.toggle('maximized');
     }
 
-    function closeFloatingBomb() {
-        const win = document.getElementById('bomb-float-window');
-        const iframe = document.getElementById('bomb-iframe');
-        const taskBtn = document.getElementById('intranet-bomb-task');
+    function closeBrowserWindow() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isBombActive = false;
+        gameOver = true;
+        isWindowOpen = false;
+        isWindowMinimized = false;
+        browserHistory = ['menu'];
+        browserHistIdx = 0;
+
+        const win = document.getElementById('browser-window');
         win.classList.remove('open', 'minimized', 'maximized');
-        taskBtn.classList.remove('visible', 'active');
-        iframe.setAttribute('src', 'about:blank');
+        document.getElementById('bomb-game-view').style.display = 'none';
+        document.getElementById('level-menu-view').style.display = 'block';
+        updateBrowserChrome();
+    }
+
+    /* ================= LOGIKA BOMBY (NEPŘETRŽITÝ ČASOVAČ) ================= */
+    const ALL_MODULE_KEYS = ['wires', 'button', 'keypad', 'complex', 'radio', 'memory', 'lock'];
+    const LEVELS = [
+        { level: 1,  name: "Level 1",  seconds: 180, modules: ['wires', 'button'] },
+        { level: 2,  name: "Level 2",  seconds: 150, modules: ['wires', 'keypad'] },
+        { level: 3,  name: "Level 3",  seconds: 150, modules: ['complex', 'button', 'keypad'] },
+        { level: 4,  name: "Level 4",  seconds: 135, modules: ['wires', 'radio', 'keypad'] },
+        { level: 5,  name: "Level 5",  seconds: 125, modules: ['complex', 'radio', 'button'] },
+        { level: 6,  name: "Level 6",  seconds: 115, modules: ['lock', 'complex', 'keypad'] },
+        { level: 7,  name: "Level 7",  seconds: 105, modules: ['memory', 'radio', 'button'] },
+        { level: 8,  name: "Level 8",  seconds: 95,  modules: ['complex', 'lock', 'memory'] },
+        { level: 9,  name: "Level 9",  seconds: 85,  modules: ['wires', 'complex', 'radio', 'lock'] },
+        { level: 10, name: "Level 10", seconds: 75,  modules: ['complex', 'radio', 'memory', 'lock'] }
+    ];
+    const STORAGE_KEY = "meyer_kopis_unlocked_level";
+
+    function loadUnlockedLevel() {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
+        return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
+    }
+    function saveUnlockedLevel(lvl) {
+        localStorage.setItem(STORAGE_KEY, String(Math.min(Math.max(lvl, 1), LEVELS.length)));
+    }
+    function resetSavedProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        unlockedLevel = 1;
+        clearInterval(timerInterval); timerInterval = null; isBombActive = false; gameOver = true;
+        navigateToView('menu');
+    }
+
+    let unlockedLevel = loadUnlockedLevel(), activeLevel = LEVELS[0], isBombActive = false;
+    let timeLeft = 180, timerInterval = null, strikes = 0, gameOver = false, solvedModules = {};
+    let serialNumber = "", lastDigitOdd = false, wires = [], correctWireIndex = 0, btnConfig = {}, btnHoldStart = 0;
+    const masterSymbols = ['☢', '⚡', '☣', '⚙', '☠', '★'];
+    let currentSymbols = [], expectedSymbolOrder = [], keypadStep = 0;
+    let complexWires = [], complexCutIndices = [];
+    const RADIO_MAP = { "MEYER": 3.520, "KOPIS": 3.535, "POPLACH": 3.550, "ARCHITEKT": 3.565, "BUM": 3.580 };
+    const RADIO_FREQS = [3.520, 3.535, 3.550, 3.565, 3.580];
+    let radioTargetWord = "KOPIS", radioFreqIdx = 0;
+    let memTarget = 1, memStage = 1, memDigits = [1, 2, 3, 4], memHistory = [];
+    const LOCK_WORDS = ["BOMB", "KOPI", "DRAT", "ZNAK", "KLID", "STOP", "ZONA", "TAJN"];
+    let lockTargetWord = "BOMB", lockWheels = [];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
+        renderLevelButtons();
+        updateBrowserChrome();
+    });
+
+    function formatClock(sec) {
+        const s = Math.max(0, sec);
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function renderLevelButtons() {
+        document.getElementById('level-progress-tag').textContent = `ODEMČENO: LEVEL ${unlockedLevel} / 10`;
+        const grid = document.getElementById('levels-buttons-grid');
+        grid.innerHTML = '';
+        LEVELS.forEach(lvl => {
+            const isUnlocked = lvl.level <= unlockedLevel, isCompleted = lvl.level < unlockedLevel;
+            const card = document.createElement('div');
+            card.className = `level-btn-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+            const badge = isCompleted ? '<span style="color:#22c55e;">SPLNĚNO</span>' : (isUnlocked ? '<span style="color:#38bdf8;">ODEMČENO</span>' : '<span>ZAMČENO</span>');
+            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Modulů: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
+            grid.appendChild(card);
+        });
+    }
+
+    function startBombTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (gameOver || !isBombActive) return;
+        document.getElementById('timer-display').textContent = formatClock(timeLeft);
+        updateBrowserChrome();
+        timerInterval = setInterval(() => {
+            if (gameOver) return;
+            timeLeft--;
+            document.getElementById('timer-display').textContent = formatClock(timeLeft);
+            updateBrowserChrome();
+            if (timeLeft <= 0) {
+                setGameMessage("ČAS VYPRŠEL! VÝBUCH.", "#ef4444");
+                triggerExplosionSequence();
+            }
+        }, 1000);
+    }
+
+    function playExplosionSound() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const buffer = ctx.createBuffer(1, ctx.sampleRate * 1.5, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.4));
+            const noise = ctx.createBufferSource(); noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.setValueAtTime(900, ctx.currentTime); filter.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.4);
+            const gain = ctx.createGain(); gain.gain.setValueAtTime(0.9, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.5);
+            noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start();
+        } catch (e) {}
+    }
+
+    function triggerExplosionSequence() {
+        gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
+        restoreBrowserWindow();
+        const el = document.getElementById('explosion-overlay');
+        playExplosionSound();
+        el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
+        setTimeout(() => {
+            el.classList.remove('active');
+            navigateToView('menu');
+        }, 2800);
+    }
+
+    function playDefuseAnimation(nextLevelNum) {
+        restoreBrowserWindow();
+        const el = document.getElementById('defuse-overlay');
+        document.getElementById('defuse-sub-text').textContent = nextLevelNum <= LEVELS.length ? `OTEVÍRÁ SE LEVEL ${nextLevelNum}...` : "VŠECHNY LEVELY SPLNĚNY!";
+        el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
+        setTimeout(() => {
+            el.classList.remove('active');
+            navigateToView('menu');
+        }, 1800);
+    }
+
+    function setGameMessage(text, color) {
+        const el = document.getElementById('game-status-msg');
+        el.textContent = text;
+        el.style.color = color;
+    }
+
+    function launchLevel(levelNum) {
+        if (levelNum > unlockedLevel) return;
+        activeLevel = LEVELS.find(l => l.level === levelNum) || LEVELS[0];
+        clearInterval(timerInterval); timerInterval = null;
+        timeLeft = activeLevel.seconds; strikes = 0; gameOver = false; isBombActive = true;
+
+        const mods = activeLevel.modules;
+        solvedModules = {};
+        ALL_MODULE_KEYS.forEach(k => {
+            solvedModules[k] = !mods.includes(k);
+            document.getElementById(`box-module-${k}`).style.display = mods.includes(k) ? 'block' : 'none';
+            document.getElementById(`led-${k}`).classList.remove('solved');
+        });
+        document.getElementById('strike-1').classList.remove('active');
+        document.getElementById('strike-2').classList.remove('active');
+        document.getElementById('current-level-label').textContent = `${activeLevel.name.toUpperCase()} • MODULY: ${mods.length}`;
+        setGameMessage("Bomba aktivována! Čas běží!", "#d1e0ec");
+
+        const randNum = Math.floor(100 + Math.random() * 900);
+        serialNumber = "KOPIS-" + randNum; lastDigitOdd = (randNum % 2) === 1;
+        document.getElementById('serial-display').textContent = serialNumber;
+
+        setupWiresModule(); setupButtonModule(); setupKeypadModule(); setupComplexWiresModule(); setupRadioModule(); setupMemoryModule(); setupLockModule();
+
+        openGameBrowserWindow();
+        navigateToView('game');
+        startBombTimer();
+    }
+
+    function addStrike(reason) {
+        if (gameOver) return;
+        strikes++;
+        if (strikes === 1) {
+            document.getElementById('strike-1').classList.add('active');
+            setGameMessage("CHYBA! " + reason + " (1/2)", "#f59e0b");
+        } else {
+            document.getElementById('strike-2').classList.add('active');
+            setGameMessage("PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.", "#ef4444");
+            triggerExplosionSequence();
+        }
+    }
+
+    function checkWin() {
+        if (ALL_MODULE_KEYS.every(k => solvedModules[k])) {
+            gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
+            updateBrowserChrome();
+            let nextLvl = unlockedLevel;
+            if (activeLevel.level === unlockedLevel && unlockedLevel < LEVELS.length) {
+                unlockedLevel++; saveUnlockedLevel(unlockedLevel); nextLvl = unlockedLevel;
+            } else if (activeLevel.level < LEVELS.length) {
+                nextLvl = activeLevel.level + 1;
+            }
+            playDefuseAnimation(nextLvl);
+        }
+    }
+
+    function setupWiresModule() {
+        const colors = [{ name: 'red', hex: '#ef4444' }, { name: 'blue', hex: '#3b82f6' }, { name: 'yellow', hex: '#eab308' }, { name: 'white', hex: '#e2e8f0' }];
+        wires = Array.from({ length: 4 }, () => colors[Math.floor(Math.random() * colors.length)]);
+        const redCount = wires.filter(w => w.name === 'red').length, blueCount = wires.filter(w => w.name === 'blue').length;
+        if (redCount > 2 && lastDigitOdd) correctWireIndex = wires.map(w => w.name).lastIndexOf('red');
+        else if (wires[3].name === 'yellow' && redCount === 0) correctWireIndex = 0;
+        else if (blueCount === 1) correctWireIndex = 0;
+        else correctWireIndex = 1;
+        const container = document.getElementById('wires-container'); container.innerHTML = '';
+        wires.forEach((w, idx) => {
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wire-btn'; btn.style.backgroundColor = w.hex; btn.style.color = w.hex;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.wires || btn.classList.contains('cut')) return;
+                btn.classList.add('cut');
+                if (idx === correctWireIndex) { solvedModules.wires = true; document.getElementById('led-wires').classList.add('solved'); checkWin(); }
+                else addStrike("Špatný vodič!");
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function setupButtonModule() {
+        const variants = [
+            { hex: '#2563eb', textColor: '#fff', label: 'ZRUŠIT', action: 'hold', digit: '4' },
+            { hex: '#dc2626', textColor: '#fff', label: 'ODPÁLIT', action: 'tap', digit: null },
+            { hex: '#eab308', textColor: '#000', label: 'POZOR', action: 'hold', digit: '5' },
+            { hex: '#e2e8f0', textColor: '#000', label: 'POTVRDIT', action: 'hold', digit: '1' }
+        ];
+        btnConfig = variants[Math.floor(Math.random() * variants.length)];
+        const btn = document.getElementById('bomb-big-btn');
+        btn.style.backgroundColor = btnConfig.hex; btn.style.color = btnConfig.textColor; btn.textContent = btnConfig.label;
+        btn.onmousedown = () => { if (!gameOver && !solvedModules.button) btnHoldStart = Date.now(); };
+        btn.onmouseup = () => {
+            if (gameOver || solvedModules.button || !btnHoldStart) return;
+            const held = Date.now() - btnHoldStart; btnHoldStart = 0;
+            const t = document.getElementById('timer-display').textContent;
+            if (btnConfig.action === 'tap') {
+                if (held < 450) { solvedModules.button = true; document.getElementById('led-button').classList.add('solved'); checkWin(); }
+                else addStrike("Tlačítko mělo být jen krátce stisknuto!");
+            } else {
+                if (held >= 450 && t.includes(btnConfig.digit)) { solvedModules.button = true; document.getElementById('led-button').classList.add('solved'); checkWin(); }
+                else addStrike("Špatné načasování uvolnění spínače!");
+            }
+        };
+    }
+
+    function setupKeypadModule() {
+        keypadStep = 0;
+        currentSymbols = [...masterSymbols].sort(() => 0.5 - Math.random()).slice(0, 4);
+        expectedSymbolOrder = masterSymbols.filter(sym => currentSymbols.includes(sym));
+        const container = document.getElementById('keypad-container'); container.innerHTML = '';
+        currentSymbols.forEach(sym => {
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'key-btn'; btn.textContent = sym;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.keypad || btn.classList.contains('pressed')) return;
+                if (sym === expectedSymbolOrder[keypadStep]) {
+                    btn.classList.add('pressed'); keypadStep++;
+                    if (keypadStep === 4) { solvedModules.keypad = true; document.getElementById('led-keypad').classList.add('solved'); checkWin(); }
+                } else {
+                    keypadStep = 0; container.querySelectorAll('.key-btn').forEach(b => b.classList.remove('pressed'));
+                    addStrike("Špatné pořadí symbolů!");
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function shouldCutComplexWire(w) {
+        return (w.color === 'red' && !w.led && w.symbol === '') ||
+               (w.color === 'red' && w.led && w.symbol === '★') ||
+               (w.color === 'blue' && !w.led && w.symbol === '⚡') ||
+               (w.color === 'white' && !w.led) ||
+               (w.color === 'striped' && w.led && w.symbol === '');
+    }
+
+    function setupComplexWiresModule() {
+        const colors = ['red', 'blue', 'white', 'striped'], symbols = ['', '★', '⚡'];
+        complexWires = Array.from({ length: 4 }, () => ({ led: Math.random() < 0.5, color: colors[Math.floor(Math.random() * 4)], symbol: symbols[Math.floor(Math.random() * 3)] }));
+        complexCutIndices = [];
+        if (!complexWires.some(shouldCutComplexWire)) complexWires[0] = { led: false, color: 'white', symbol: '' };
+        const container = document.getElementById('complex-wires-container'); container.innerHTML = '';
+        complexWires.forEach((w, idx) => {
+            const col = document.createElement('div'); col.className = 'cwire-col';
+            const led = document.createElement('div'); led.className = 'cwire-led' + (w.led ? ' on' : '');
+            const cable = document.createElement('button'); cable.type = 'button'; cable.className = 'cwire-cable';
+            cable.style.background = w.color === 'red' ? '#ef4444' : w.color === 'blue' ? '#3b82f6' : w.color === 'white' ? '#e2e8f0' : 'repeating-linear-gradient(45deg,#ef4444 0,#ef4444 6px,#e2e8f0 6px,#e2e8f0 12px)';
+            const sym = document.createElement('div'); sym.className = 'cwire-sym'; sym.textContent = w.symbol || '—';
+            cable.onclick = () => {
+                if (gameOver || solvedModules.complex || cable.classList.contains('cut')) return;
+                if (shouldCutComplexWire(w)) {
+                    cable.classList.add('cut'); complexCutIndices.push(idx);
+                    const targets = complexWires.map((item, i) => shouldCutComplexWire(item) ? i : -1).filter(i => i !== -1);
+                    if (targets.every(i => complexCutIndices.includes(i))) { solvedModules.complex = true; document.getElementById('led-complex').classList.add('solved'); checkWin(); }
+                } else addStrike("Špatný vodič v modulu LED!");
+            };
+            col.append(led, cable, sym); container.appendChild(col);
+        });
+    }
+
+    function setupRadioModule() {
+        const words = Object.keys(RADIO_MAP);
+        radioTargetWord = words[Math.floor(Math.random() * words.length)]; radioFreqIdx = 0;
+        document.getElementById('radio-word-display').textContent = radioTargetWord;
+        document.getElementById('radio-freq-display').textContent = RADIO_FREQS[radioFreqIdx].toFixed(3) + " MHz";
+    }
+    function changeRadioFreq(step) {
+        if (gameOver || solvedModules.radio) return;
+        radioFreqIdx = (radioFreqIdx + step + RADIO_FREQS.length) % RADIO_FREQS.length;
+        document.getElementById('radio-freq-display').textContent = RADIO_FREQS[radioFreqIdx].toFixed(3) + " MHz";
+    }
+    function submitRadioFreq() {
+        if (gameOver || solvedModules.radio) return;
+        if (RADIO_FREQS[radioFreqIdx] === RADIO_MAP[radioTargetWord]) { solvedModules.radio = true; document.getElementById('led-radio').classList.add('solved'); checkWin(); }
+        else addStrike("Špatná frekvence vysílačky!");
+    }
+
+    function setupMemoryModule() {
+        memStage = 1; memHistory = []; memDigits = [1, 2, 3, 4].sort(() => 0.5 - Math.random()); memTarget = Math.floor(1 + Math.random() * 4);
+        renderMemoryStage();
+    }
+    function renderMemoryStage() {
+        document.getElementById('mem-target-display').textContent = String(memTarget);
+        document.getElementById('mem-stage-display').textContent = `FÁZE ${memStage}/4`;
+        const container = document.getElementById('mem-keys-container'); container.innerHTML = '';
+        memDigits.forEach((digit, posIdx) => {
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mem-key-btn'; btn.textContent = String(digit);
+            btn.onclick = () => {
+                if (gameOver || solvedModules.memory) return;
+                let expectedPos = 0;
+                if (memStage === 1) expectedPos = (memTarget === 1) ? 1 : 0;
+                else if (memStage === 2) expectedPos = (memTarget === 2) ? 2 : memDigits.indexOf(4);
+                else if (memStage === 3) expectedPos = memDigits.indexOf(memHistory[0].digit);
+                else if (memStage === 4) expectedPos = memHistory[1].pos;
+                if (posIdx === expectedPos) {
+                    memHistory.push({ pos: posIdx, digit });
+                    if (memStage === 4) { solvedModules.memory = true; document.getElementById('led-memory').classList.add('solved'); checkWin(); }
+                    else { memStage++; memDigits = [1, 2, 3, 4].sort(() => 0.5 - Math.random()); memTarget = Math.floor(1 + Math.random() * 4); renderMemoryStage(); }
+                } else { addStrike("Chyba v paměti! Návrat na fázi 1."); setupMemoryModule(); }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function setupLockModule() {
+        lockTargetWord = LOCK_WORDS[Math.floor(Math.random() * LOCK_WORDS.length)];
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; lockWheels = [];
+        for (let i = 0; i < 4; i++) {
+            const options = [lockTargetWord[i]];
+            while (options.length < 4) { const c = alphabet[Math.floor(Math.random() * 26)]; if (!options.includes(c)) options.push(c); }
+            lockWheels.push({ options: options.sort(() => 0.5 - Math.random()), idx: 0 });
+        }
+        renderLockDials();
+    }
+    function renderLockDials() {
+        const container = document.getElementById('lock-dials-container'); container.innerHTML = '';
+        lockWheels.forEach(wheel => {
+            const col = document.createElement('div'); col.className = 'lock-col';
+            const up = document.createElement('button'); up.type = 'button'; up.className = 'mini-btn'; up.textContent = '▲';
+            up.onclick = () => { if (!gameOver && !solvedModules.lock) { wheel.idx = (wheel.idx + 1) % 4; renderLockDials(); } };
+            const box = document.createElement('div'); box.className = 'lock-letter'; box.textContent = wheel.options[wheel.idx];
+            const down = document.createElement('button'); down.type = 'button'; down.className = 'mini-btn'; down.textContent = '▼';
+            down.onclick = () => { if (!gameOver && !solvedModules.lock) { wheel.idx = (wheel.idx - 1 + 4) % 4; renderLockDials(); } };
+            col.append(up, box, down); container.appendChild(col);
+        });
+    }
+    function submitLockWord() {
+        if (gameOver || solvedModules.lock) return;
+        const entered = lockWheels.map(w => w.options[w.idx]).join('');
+        if (entered === lockTargetWord) { solvedModules.lock = true; document.getElementById('led-lock').classList.add('solved'); checkWin(); }
+        else addStrike(`Špatný kód zámku (${entered})!`);
     }
 </script>
 
