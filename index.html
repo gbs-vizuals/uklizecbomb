@@ -848,8 +848,8 @@
                     <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
                     <h3>Zajištěné stopy z místa činu</h3>
                     <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
-- Útržek papíru se sériovým číslem modulu.<br>
-- Záznam z bezpečnostní kamery (poškozený).</p>
+                    • Útržek papíru se sériovým číslem modulu.<br>
+                    • Záznam z bezpečnostní kamery (poškozený).</p>
                 </div>
             </div>
         </div>
@@ -904,20 +904,20 @@
                 <div class="dossier-card">
                     <h3>MODUL 1: DRÁTY (4 vodiče)</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-- Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-- Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-- Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-- Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
+                    • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
+                    • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
+                    • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
+                    • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
                     </p>
                 </div>
 
                 <div class="dossier-card">
                     <h3>MODUL 2: TLAČÍTKO</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-- Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-- Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-- Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-- V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
+                    • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
+                    • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
+                    • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
+                    • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
                     </p>
                 </div>
 
@@ -926,11 +926,11 @@
                     <p style="font-size: 14px; line-height: 1.5;">
                         Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
                         <strong>1. ☢ (Radioaktivita)<br>
-2. ⚡ (Blesk)<br>
-3. ☣ (Biohazard)<br>
-4. ⚙ (Ozubené kolo)<br>
-5. ☠ (Lebka)<br>
-6. ★ (Hvězda)</strong>
+                        2. ⚡ (Blesk)<br>
+                        3. ☣ (Biohazard)<br>
+                        4. ⚙ (Ozubené kolo)<br>
+                        5. ☠ (Lebka)<br>
+                        6. ★ (Hvězda)</strong>
                     </p>
                 </div>
             </div>
@@ -944,11 +944,14 @@
                 <h2>Simulátor zneškodnění nástražného systému</h2>
                 <span class="tag tag-red" id="level-progress-tag">LEVEL 1 / 10</span>
             </div>
-            <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile ho zapneš, objeví se bomba a hned začne tikat čas. Když bombu zneškodníš, proběhne animace a otevře se další level. Když vybuchneš, dojde k výbuchu a načtení do intranetu.</p>
+            <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile ho zapneš, objeví se bomba a hned začne tikat čas. Když bombu zneškodníš, proběhne animace a otevře se další level. Tvůj postup se ukládá do prohlížeče. Když vybuchneš, dojde k výbuchu a načtení do intranetu.</p>
 
             <!-- 10 tlačítek levelů -->
             <div id="level-menu-view">
                 <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
+                <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                    <button class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+                </div>
             </div>
 
             <!-- Aktivní bomba -->
@@ -1134,7 +1137,7 @@
         }
     }
 
-    /* ================= 10 LEVELŮ ================= */
+    /* ================= 10 LEVELŮ + UKLÁDÁNÍ PROGRESU ================= */
     const LEVELS = [
         { level: 1, name: "Level 1", seconds: 180, modules: ['wires', 'button'] },
         { level: 2, name: "Level 2", seconds: 150, modules: ['wires', 'keypad'] },
@@ -1148,7 +1151,26 @@
         { level: 10, name: "Level 10", seconds: 40, modules: ['wires', 'button', 'keypad'] }
     ];
 
-    let unlockedLevel = 1;
+    const STORAGE_KEY = "meyer_kopis_unlocked_level";
+
+    function loadUnlockedLevel() {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
+        return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
+    }
+
+    function saveUnlockedLevel(lvl) {
+        const clamped = Math.min(Math.max(lvl, 1), LEVELS.length);
+        localStorage.setItem(STORAGE_KEY, String(clamped));
+    }
+
+    function resetSavedProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        unlockedLevel = 1;
+        backToLevelMenu();
+        renderLevelButtons();
+    }
+
+    let unlockedLevel = loadUnlockedLevel();
     let activeLevel = LEVELS[0];
     let isBombActive = false;
 
@@ -1313,6 +1335,7 @@
             let nextLvl = unlockedLevel;
             if (activeLevel.level === unlockedLevel && unlockedLevel < LEVELS.length) {
                 unlockedLevel++;
+                saveUnlockedLevel(unlockedLevel);
                 nextLvl = unlockedLevel;
             } else if (activeLevel.level < LEVELS.length) {
                 nextLvl = activeLevel.level + 1;
