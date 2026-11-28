@@ -972,31 +972,17 @@
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuál</button>
-                <button type="button" class="nav-btn" onclick="openIntranetBombSection(this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
+                <button type="button" class="nav-btn" onclick="openIntranetBombWindow(this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
             </div>
         </nav>
 
         <main>
-            <div class="panel" id="intranet-welcome-panel">
+            <div class="panel">
                 <div class="panel-header">
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol záložku v horním menu nebo stáhni aplikaci a dokument manuálu na virtuální plochu. Věci na ploše můžeš přesouvat myší a vyhozením do Koše je odinstalovat.</p>
-            </div>
-
-            <!-- SEKCE: TRÉNINKOVÁ BOMBA (POUZE TEXT A JEDNO TLAČÍTKO KE STAŽENÍ NA PLOCHU) -->
-            <div class="panel" id="treninkova-bomba">
-                <div class="panel-header">
-                    <h2>Tréninková bomba</h2>
-                    <span class="tag tag-red">Aplikace na plochu</span>
-                </div>
-                <p>
-                    Toto je online aplikace pro výcvik operátoru a pyrotechniku ke zlepšení komunikace, stáhněte si ji jako aplikaci na plochu!
-                </p>
-                <div style="margin-top: 14px;">
-                    <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">Stáhnout aplikaci</button>
-                </div>
+                <p>Zvol záložku v horním menu nebo otevři Tréninkovou bombu a stáhni aplikaci na virtuální plochu.</p>
             </div>
 
             <!-- SEKCE: MANUÁL -->
@@ -1267,82 +1253,99 @@
     </div>
 </div>
 
-<!-- ================= OKNO 5: APLIKACE Z PLOCHY – TRÉNINKOVÁ BOMBA ================= -->
+<!-- ================= OKNO 5: TRÉNINKOVÁ BOMBA ================= -->
 <div class="app-window" id="win-hra" onmousedown="focusWindowElement('win-hra')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-hra')" ondblclick="maximizeAppWindow('win-hra')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-hra" onclick="winBack('hra')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-hra" onclick="winForward('hra')" disabled>→</button>
         </div>
-        <div class="win-url" id="url-hra">kopis://plocha/treninkova-bomba.app</div>
+        <div class="win-url" id="url-hra">kopis://intranet/treninkova-bomba</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('hra')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('hra')">□</button>
-            <button type="button" class="win-btn close-btn" title="Vypnout hru" onclick="closeAppWindow('hra')">✕</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('hra')">✕</button>
         </div>
     </div>
     <div class="win-body">
-        <div class="panel-header">
-            <h2>Výcvikový polygon • 10 úrovní</h2>
-            <span class="tag tag-red" id="level-progress-tag">ODEMČENO: LEVEL 1 / 10</span>
-        </div>
-
-        <div id="level-menu-view">
-            <p>Vyber odemčený level a spusť odpočet.</p>
-            <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
-            <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-                <button type="button" class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+        <!-- POHLED Z INTRANETU: JEN TEXT A TLAČÍTKO PRO STAŽENÍ NA PLOCHU -->
+        <div id="hra-installer-view">
+            <div class="panel-header">
+                <h2>Tréninková bomba</h2>
+                <span class="tag tag-red">Aplikace na plochu</span>
+            </div>
+            <p>
+                Toto je online aplikace pro výcvik operátoru a pyrotechniku ke zlepšení komunikace, stáhněte si ji jako aplikaci na plochu!
+            </p>
+            <div style="margin-top: 16px;">
+                <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">Stáhnout aplikaci</button>
             </div>
         </div>
 
-        <div id="bomb-game-view" style="display: none;">
-            <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <button type="button" class="btn-retro" onclick="hraNavigate('menu')">← Výběr levelů</button>
-                <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
+        <!-- POHLED ZE STAŽENÉ APLIKACE NA PLOŠE: LEVEL MENU + HRA -->
+        <div id="hra-app-shell" style="display: none;">
+            <div class="panel-header">
+                <h2>Výcvikový polygon • 10 úrovní</h2>
+                <span class="tag tag-red" id="level-progress-tag">ODEMČENO: LEVEL 1 / 10</span>
             </div>
 
-            <div class="bomb-casing">
-                <div class="bomb-top-bar">
-                    <div class="bomb-timer" id="timer-display">03:00</div>
-                    <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
-                    <div class="strikes-box">
-                        <span>CHYBY:</span>
-                        <div class="strike-light" id="strike-1">X</div>
-                        <div class="strike-light" id="strike-2">X</div>
-                    </div>
+            <div id="level-menu-view">
+                <p>Vyber odemčený level a spusť odpočet.</p>
+                <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
+                <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                    <button type="button" class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
+                </div>
+            </div>
+
+            <div id="bomb-game-view" style="display: none;">
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <button type="button" class="btn-retro" onclick="hraNavigate('menu')">← Výběr levelů</button>
+                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
                 </div>
 
-                <div class="modules-grid">
-                    <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
-                    <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button type="button" id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
-                    <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
-                    <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
-                    <div class="module-box" id="box-module-radio">
-                        <div class="module-led" id="led-radio"></div>
-                        <div class="module-title">Modul E • Vysílačka</div>
-                        <div class="radio-word" id="radio-word-display">KOPIS</div>
-                        <div class="radio-controls">
-                            <button type="button" class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
-                            <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
-                            <button type="button" class="mini-btn" onclick="changeRadioFreq(1)">+</button>
+                <div class="bomb-casing">
+                    <div class="bomb-top-bar">
+                        <div class="bomb-timer" id="timer-display">03:00</div>
+                        <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
+                        <div class="strikes-box">
+                            <span>CHYBY:</span>
+                            <div class="strike-light" id="strike-1">X</div>
+                            <div class="strike-light" id="strike-2">X</div>
                         </div>
-                        <button type="button" class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
                     </div>
-                    <div class="module-box" id="box-module-memory">
-                        <div class="module-led" id="led-memory"></div>
-                        <div class="module-title">Modul F • Paměť</div>
-                        <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
-                        <div class="mem-keys" id="mem-keys-container"></div>
-                    </div>
-                    <div class="module-box" id="box-module-lock">
-                        <div class="module-led" id="led-lock"></div>
-                        <div class="module-title">Modul G • Kódový zámek</div>
-                        <div class="lock-dials" id="lock-dials-container"></div>
-                        <button type="button" class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
-                    </div>
-                </div>
 
-                <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+                    <div class="modules-grid">
+                        <div class="module-box" id="box-module-wires"><div class="module-led" id="led-wires"></div><div class="module-title">Modul A • Vodiče</div><div id="wires-container"></div></div>
+                        <div class="module-box" id="box-module-button"><div class="module-led" id="led-button"></div><div class="module-title">Modul B • Spínač</div><button type="button" id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button></div>
+                        <div class="module-box" id="box-module-keypad"><div class="module-led" id="led-keypad"></div><div class="module-title">Modul C • Kódové znaky</div><div class="keypad-grid" id="keypad-container"></div></div>
+                        <div class="module-box" id="box-module-complex"><div class="module-led" id="led-complex"></div><div class="module-title">Modul D • LED & Znaky</div><div class="complex-wires-row" id="complex-wires-container"></div></div>
+                        <div class="module-box" id="box-module-radio">
+                            <div class="module-led" id="led-radio"></div>
+                            <div class="module-title">Modul E • Vysílačka</div>
+                            <div class="radio-word" id="radio-word-display">KOPIS</div>
+                            <div class="radio-controls">
+                                <button type="button" class="mini-btn" onclick="changeRadioFreq(-1)">-</button>
+                                <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
+                                <button type="button" class="mini-btn" onclick="changeRadioFreq(1)">+</button>
+                            </div>
+                            <button type="button" class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
+                        </div>
+                        <div class="module-box" id="box-module-memory">
+                            <div class="module-led" id="led-memory"></div>
+                            <div class="module-title">Modul F • Paměť</div>
+                            <div class="mem-top"><span class="mem-target" id="mem-target-display">1</span><span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span></div>
+                            <div class="mem-keys" id="mem-keys-container"></div>
+                        </div>
+                        <div class="module-box" id="box-module-lock">
+                            <div class="module-led" id="led-lock"></div>
+                            <div class="module-title">Modul G • Kódový zámek</div>
+                            <div class="lock-dials" id="lock-dials-container"></div>
+                            <button type="button" class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
+                        </div>
+                    </div>
+
+                    <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+                </div>
             </div>
         </div>
     </div>
@@ -1355,7 +1358,7 @@
     <button type="button" class="taskbar-pill" id="pill-stanice" onclick="restoreOrFocusWindow('stanice')">📁 Stanice</button>
     <button type="button" class="taskbar-pill" id="pill-videa" onclick="restoreOrFocusWindow('videa')">📁 Fotky a Videa</button>
     <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📄 Manuál</button>
-    <button type="button" class="taskbar-pill" id="pill-hra" onclick="restoreOrFocusWindow('hra')">💣 Bomba <span id="pill-hra-clock"></span></button>
+    <button type="button" class="taskbar-pill" id="pill-hra" onclick="restoreOrFocusWindow('hra')">💣 Tréninková bomba <span id="pill-hra-clock"></span></button>
 </div>
 
 <script>
@@ -1363,6 +1366,7 @@
     const DESKTOP_ITEMS_KEY = "meyer_kopis_desktop_items";
     const DESKTOP_POS_KEY = "meyer_kopis_desktop_positions";
     let isDownloadingToDesktop = false;
+    let hraMode = 'installer'; // 'installer' (z intranetu) nebo 'app' (ze stažené ikony na ploše)
 
     const DEFAULT_POSITIONS = {
         net:    { left: 22, top: 22 },
@@ -1554,7 +1558,7 @@
         attachDesktopDrag(netBtn, 'net', () => openIntranetWindow());
         container.appendChild(netBtn);
 
-        // 2. Stažená aplikace Tréninková bomba na ploše (teprve po rozkliknutí se spustí hra)
+        // 2. Stažená aplikace Tréninková bomba na ploše -> otevírá hru a levely
         if (items.includes('bomb')) {
             const bombBtn = document.createElement('button');
             bombBtn.type = 'button';
@@ -1566,7 +1570,7 @@
                 <span class="desktop-icon-glyph">💣</span>
                 <span class="desktop-icon-label">Tréninková bomba</span>
             `;
-            attachDesktopDrag(bombBtn, 'bomb', () => openAppWindow('hra'));
+            attachDesktopDrag(bombBtn, 'bomb', () => openInstalledBombApp());
             container.appendChild(bombBtn);
         }
 
@@ -1612,14 +1616,33 @@
         }
     }
 
-    function openIntranetBombSection(navBtn) {
-        if (navBtn) {
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            navBtn.classList.add('active');
-        }
-        const sec = document.getElementById('treninkova-bomba');
-        if (sec) {
-            sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function openIntranetBombWindow(navBtn) {
+        hraMode = 'installer';
+        openAppWindow('hra', navBtn);
+        syncHraView();
+        syncTaskbarAndNav();
+    }
+
+    function openInstalledBombApp() {
+        if (!loadDesktopItems().includes('bomb')) return;
+        hraMode = 'app';
+        openAppWindow('hra');
+        syncHraView();
+        syncTaskbarAndNav();
+    }
+
+    function syncHraView() {
+        const installerEl = document.getElementById('hra-installer-view');
+        const appShellEl = document.getElementById('hra-app-shell');
+        if (!installerEl || !appShellEl) return;
+
+        if (hraMode === 'app' && loadDesktopItems().includes('bomb')) {
+            installerEl.style.display = 'none';
+            appShellEl.style.display = 'block';
+            applyHraPage(winState.hra.history[winState.hra.idx]);
+        } else {
+            installerEl.style.display = 'block';
+            appShellEl.style.display = 'none';
         }
     }
 
@@ -1919,7 +1942,7 @@
             pill.classList.toggle('active', st.open && !st.minimized);
             if (k === 'hra') {
                 const clk = document.getElementById('pill-hra-clock');
-                clk.textContent = (isBombActive && !gameOver) ? `[${formatClock(timeLeft)}]` : '';
+                clk.textContent = (hraMode === 'app' && isBombActive && !gameOver) ? `[${formatClock(timeLeft)}]` : '';
             }
             const backBtn = document.getElementById(`back-${k}`);
             const fwdBtn = document.getElementById(`fwd-${k}`);
@@ -1929,10 +1952,14 @@
             const urlEl = document.getElementById(`url-${k}`);
             if (urlEl) {
                 if (k === 'hra') {
-                    const page = st.history[st.idx];
-                    urlEl.textContent = (page === 'game' && isBombActive && !gameOver)
-                        ? `kopis://plocha/treninkova-bomba.app/level-${activeLevel.level}`
-                        : 'kopis://plocha/treninkova-bomba.app';
+                    if (hraMode === 'app' && loadDesktopItems().includes('bomb')) {
+                        const page = st.history[st.idx];
+                        urlEl.textContent = (page === 'game' && isBombActive && !gameOver)
+                            ? `kopis://plocha/treninkova-bomba.app/level-${activeLevel.level}`
+                            : 'kopis://plocha/treninkova-bomba.app';
+                    } else {
+                        urlEl.textContent = 'kopis://intranet/treninkova-bomba';
+                    }
                 } else if (k === 'manualy') {
                     urlEl.textContent = 'kopis://plocha/manual.doc';
                 } else {
@@ -1943,9 +1970,6 @@
     }
 
     function openAppWindow(key, navBtn) {
-        if (key === 'hra' && !loadDesktopItems().includes('bomb')) {
-            return;
-        }
         if (navBtn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             navBtn.classList.add('active');
@@ -1972,7 +1996,7 @@
         el.classList.remove('minimized');
         el.classList.add('open');
         focusWindowElement(`win-${key}`);
-        if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
+        if (key === 'hra') syncHraView();
         syncTaskbarAndNav();
     }
 
@@ -1992,7 +2016,7 @@
             winState[key].minimized = false;
             el.classList.remove('minimized');
             el.classList.add('open');
-            if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
+            if (key === 'hra') syncHraView();
         }
         focusWindowElement(`win-${key}`);
         syncTaskbarAndNav();
@@ -2018,10 +2042,12 @@
             timerInterval = null;
             isBombActive = false;
             gameOver = true;
+            hraMode = 'installer';
             winState.hra.history = ['menu'];
             winState.hra.idx = 0;
             document.getElementById('bomb-game-view').style.display = 'none';
             document.getElementById('level-menu-view').style.display = 'block';
+            syncHraView();
         }
         syncTaskbarAndNav();
     }
@@ -2068,7 +2094,7 @@
         }
     }
 
-    /* ================= LOGIKA BOMBY (SPUŠTĚNÍ ZE STAŽENÉ APLIKACE NA PLOŠE) ================= */
+    /* ================= LOGIKA BOMBY ================= */
     const ALL_MODULE_KEYS = ['wires', 'button', 'keypad', 'complex', 'radio', 'memory', 'lock'];
     const LEVELS = [
         { level: 1,  name: "Level 1",  seconds: 180, modules: ['wires', 'button'] },
@@ -2199,6 +2225,7 @@
 
     function launchLevel(levelNum) {
         if (levelNum > unlockedLevel) return;
+        hraMode = 'app';
         activeLevel = LEVELS.find(l => l.level === levelNum) || LEVELS[0];
         clearInterval(timerInterval); timerInterval = null;
         timeLeft = activeLevel.seconds; strikes = 0; gameOver = false; isBombActive = true;
