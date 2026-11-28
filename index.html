@@ -37,7 +37,7 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            padding-bottom: 52px;
+            padding-bottom: 54px;
         }
 
         /* ================= LOADING INTRO SCREEN ================= */
@@ -45,7 +45,7 @@
             position: fixed;
             inset: 0;
             background-color: #e2e8f0;
-            z-index: 10050;
+            z-index: 10100;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -237,20 +237,6 @@
             flex: 1;
         }
 
-        .tab-section {
-            display: none;
-            animation: fadeSection 0.25s ease;
-        }
-
-        .tab-section.active {
-            display: block;
-        }
-
-        @keyframes fadeSection {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .panel {
             background-color: var(--bg-panel);
             border: 2px solid var(--border-color);
@@ -375,40 +361,40 @@
             color: var(--text-dim);
         }
 
-        /* ================= OKNO PROHLÍŽEČE PRO HRU ================= */
-        #browser-window {
+        /* ================= OKNA PROHLÍŽEČE PRO KAŽDÉ TLAČÍTKO ================= */
+        .app-window {
             display: none;
             position: fixed;
-            top: 56px;
+            top: 64px;
             left: 50%;
             transform: translateX(-50%);
-            width: min(1040px, 95vw);
-            max-height: calc(100vh - 108px);
+            width: min(1020px, 94vw);
+            max-height: calc(100vh - 116px);
             background: var(--bg-panel);
             border: 2px solid var(--accent-blue);
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
-            z-index: 9970;
+            z-index: 9950;
             flex-direction: column;
         }
 
-        #browser-window.open {
+        .app-window.open {
             display: flex;
         }
 
-        #browser-window.minimized {
+        .app-window.minimized {
             display: none;
         }
 
-        #browser-window.maximized {
-            top: 6px;
-            left: 6px;
+        .app-window.maximized {
+            top: 8px;
+            left: 8px;
             transform: none;
-            width: calc(100vw - 12px);
-            max-height: calc(100vh - 56px);
-            height: calc(100vh - 56px);
+            width: calc(100vw - 16px);
+            max-height: calc(100vh - 58px);
+            height: calc(100vh - 58px);
         }
 
-        .browser-chrome {
+        .win-chrome {
             background: #101b24;
             border-bottom: 2px solid var(--border-color);
             padding: 8px 10px;
@@ -419,12 +405,12 @@
             font-family: var(--font-mono);
         }
 
-        .nav-arrows {
+        .win-arrows {
             display: flex;
             gap: 4px;
         }
 
-        .chrome-btn {
+        .win-btn {
             background: #1c3244;
             border: 1px solid var(--accent-blue);
             color: #fff;
@@ -440,29 +426,29 @@
             justify-content: center;
         }
 
-        .chrome-btn:hover:not(:disabled) {
+        .win-btn:hover:not(:disabled) {
             background: var(--accent-blue);
             color: #000;
         }
 
-        .chrome-btn:disabled {
+        .win-btn:disabled {
             opacity: 0.35;
             cursor: not-allowed;
         }
 
-        .chrome-btn.close-btn {
+        .win-btn.close-btn {
             border-color: var(--accent-red);
             background: #381414;
         }
 
-        .chrome-btn.close-btn:hover:not(:disabled) {
+        .win-btn.close-btn:hover:not(:disabled) {
             background: var(--accent-red);
             color: #fff;
         }
 
-        .address-bar {
+        .win-url {
             flex: 1;
-            min-width: 180px;
+            min-width: 170px;
             background: #060a0d;
             border: 1px solid var(--border-color);
             color: var(--accent-green);
@@ -473,18 +459,18 @@
             text-overflow: ellipsis;
         }
 
-        .win-actions {
+        .win-controls {
             display: flex;
             gap: 5px;
         }
 
-        .browser-viewport {
+        .win-body {
             padding: 18px;
             overflow-y: auto;
             flex: 1;
         }
 
-        /* ================= HERNÍ KOMPONENTY BOMBY ================= */
+        /* ================= KOMPONENTY BOMBY ================= */
         .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
         .level-btn-card { background: #0b131a; border: 2px solid var(--border-color); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
         .level-btn-card.unlocked { border-color: var(--accent-blue); }
@@ -553,8 +539,9 @@
             align-items: center;
             gap: 8px;
             padding: 6px 12px;
-            z-index: 9980;
+            z-index: 9990;
             font-family: var(--font-mono);
+            overflow-x: auto;
         }
 
         .taskbar-pill {
@@ -568,6 +555,7 @@
             display: none;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         .taskbar-pill.visible {
@@ -580,14 +568,14 @@
             color: #fff;
         }
 
-        #explosion-overlay { position: fixed; inset: 0; z-index: 10040; pointer-events: none; display: none; justify-content: center; align-items: center; background: #000; }
+        #explosion-overlay { position: fixed; inset: 0; z-index: 10080; pointer-events: none; display: none; justify-content: center; align-items: center; background: #000; }
         #explosion-overlay.active { display: flex; pointer-events: all; animation: explosionSequence 3.6s forwards; }
         .shockwave { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #fef08a 25%, #f97316 55%, #dc2626 80%, transparent 100%); transform: scale(0); opacity: 0; }
         #explosion-overlay.active .shockwave { animation: expandBlast 1.1s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
         @keyframes expandBlast { 0% { transform: scale(0); opacity: 1; } 40% { transform: scale(45); opacity: 1; } 100% { transform: scale(80); opacity: 0; } }
         @keyframes explosionSequence { 0% { background: #fff; } 8% { background: #fde047; } 20% { background: #ea580c; } 32% { background: #7f1d1d; } 42% { background: #000; } 100% { background: #000; } }
 
-        #defuse-overlay { position: fixed; inset: 0; z-index: 10030; display: none; justify-content: center; align-items: center; background: rgba(5, 22, 14, 0.92); pointer-events: none; }
+        #defuse-overlay { position: fixed; inset: 0; z-index: 10070; display: none; justify-content: center; align-items: center; background: rgba(5, 22, 14, 0.92); pointer-events: none; }
         #defuse-overlay.active { display: flex; animation: defuseFade 1.8s ease forwards; }
         .defuse-box { border: 3px solid var(--accent-green); background: #0b1f15; padding: 28px 36px; text-align: center; font-family: var(--font-mono); }
         .defuse-title { font-size: 24px; font-weight: bold; color: var(--accent-green); }
@@ -637,275 +625,313 @@
 
 <nav>
     <div class="nav-inner">
-        <button class="nav-btn active" onclick="openTab('zpravodaj', this)">Policejní zpravodaj</button>
-        <button class="nav-btn" onclick="openTab('stanice', this)">Stanice & Podezřelí</button>
-        <button class="nav-btn" onclick="openTab('videa', this)">Fotky a Videa</button>
-        <button class="nav-btn" onclick="openTab('manualy', this)">Manuály</button>
-        <button class="nav-btn" onclick="openTab('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
+        <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
+        <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
+        <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
+        <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuály</button>
+        <button type="button" class="nav-btn" onclick="openAppWindow('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
     </div>
 </nav>
 
 <main>
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Pracovní plocha stanice KOPIS</h2>
+            <span class="tag tag-green">Multi-window režim</span>
+        </div>
+        <p>Každé tlačítko v horním menu otevírá samostatné prohlížečové okno s tlačítky <code>←</code>, <code>→</code>, <code>-</code> (na dolní lištu), <code>□</code> (celá obrazovka) a <code>✕</code> (zavření okna). Můžeš mít otevřeno více oken najednou a přepínat je dole na liště.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-retro" onclick="openAppWindow('videa')">🎬 Otevřít Fotky a Videa v okně</button>
+            <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít Tréninkovou bombu</button>
+        </div>
+    </div>
+</main>
 
-    <!-- ================= 1. POLICEJNÍ ZPRAVODAJ ================= -->
-    <section id="zpravodaj" class="tab-section active">
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Interní zpravodaj a tiskové zprávy stanice</h2>
-                <span class="tag tag-amber">Vydání #01 / 2026</span>
+<!-- ================= OKNO 1: POLICEJNÍ ZPRAVODAJ ================= -->
+<div class="app-window" id="win-zpravodaj" onmousedown="focusAppWindow('zpravodaj')">
+    <div class="win-chrome">
+        <div class="win-arrows">
+            <button type="button" class="win-btn" id="back-zpravodaj" onclick="winBack('zpravodaj')" disabled>←</button>
+            <button type="button" class="win-btn" id="fwd-zpravodaj" onclick="winForward('zpravodaj')" disabled>→</button>
+        </div>
+        <div class="win-url" id="url-zpravodaj">kopis://intranet/zpravodaj</div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('zpravodaj')">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('zpravodaj')">□</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('zpravodaj')">✕</button>
+        </div>
+    </div>
+    <div class="win-body">
+        <div class="panel-header">
+            <h2>Interní zpravodaj a tiskové zprávy stanice</h2>
+            <span class="tag tag-amber">Vydání #01 / 2026</span>
+        </div>
+        <p>Oficiální interní oběžník a výstřižky z regionálního tisku mapující události kolem série výbuchů a nasazení speciálního úklidového personálu.</p>
+
+        <div class="grid-2" style="margin-top: 18px;">
+            <div class="dossier-card">
+                <div class="meta-line">DATUM: 14. 10. 2026 • ZDROJ: TISKOVÉ ODDĚLENÍ</div>
+                <h3>Noviny #01 – Záhadné balíčky ve městě</h3>
+                <div class="newspaper-placeholder">
+                    [ ZDE VLOŽÍME OBRÁZEK VAŠICH NOVIN ]<br><br>
+                    (Stačí nahrát soubor např. <code>noviny1.jpg</code> na GitHub)
+                </div>
+                <p>Stanice vydala první prohlášení k podivným nálezům. Vedení ujišťuje veřejnost, že situaci má pod kontrolou tým operátorů i externí výpomoc.</p>
             </div>
-            <p>Oficiální interní oběžník a výstřižky z regionálního tisku mapující události kolem série výbuchů a nasazení speciálního úklidového personálu.</p>
 
-            <div class="grid-2" style="margin-top: 18px;">
-                <div class="dossier-card">
-                    <div class="meta-line">DATUM: 14. 10. 2026 • ZDROJ: TISKOVÉ ODDĚLENÍ</div>
-                    <h3>Noviny #01 – Záhadné balíčky ve městě</h3>
-                    <div class="newspaper-placeholder">
-                        [ ZDE VLOŽÍME OBRÁZEK VAŠICH NOVIN ]<br><br>
-                        (Stačí nahrát soubor např. <code>noviny1.jpg</code> na GitHub)
-                    </div>
-                    <p>Stanice vydala první prohlášení k podivným nálezům. Vedení ujišťuje veřejnost, že situaci má pod kontrolou tým operátorů i externí výpomoc.</p>
+            <div class="dossier-card">
+                <div class="meta-line">DATUM: 22. 10. 2026 • ZDROJ: INTERNÍ HLÁŠENÍ</div>
+                <h3>Noviny #02 – Nová posila na KOPIS</h3>
+                <div class="newspaper-placeholder">
+                    [ ZDE VLOŽÍME DALŠÍ VYDÁNÍ NOVIN ]<br><br>
+                    (Připraveno pro další článek ze světa filmu)
                 </div>
-
-                <div class="dossier-card">
-                    <div class="meta-line">DATUM: 22. 10. 2026 • ZDROJ: INTERNÍ HLÁŠENÍ</div>
-                    <h3>Noviny #02 – Nová posila na KOPIS</h3>
-                    <div class="newspaper-placeholder">
-                        [ ZDE VLOŽÍME DALŠÍ VYDÁNÍ NOVIN ]<br><br>
-                        (Připraveno pro další článek ze světa filmu)
-                    </div>
-                    <p>Vzhledem k přetížení pyrotechniků schválil náčelník přijetí asistenta operátora na dohodu o pracovní činnosti. První směna proběhla bez větších ztrát na majetku.</p>
-                </div>
+                <p>Vzhledem k přetížení pyrotechniků schválil náčelník přijetí asistenta operátora na dohodu o pracovní činnosti. První směna proběhla bez větších ztrát na majetku.</p>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- ================= 2. STANICE & PODEZŘELÍ ================= -->
-    <section id="stanice" class="tab-section">
-        <div class="panel">
-            <div class="panel-header">
-                <h2>O policejní stanici (Okrsek KOPIS)</h2>
-                <span class="tag tag-green">Status: V provozu</span>
+<!-- ================= OKNO 2: STANICE & PODEZŘELÍ ================= -->
+<div class="app-window" id="win-stanice" onmousedown="focusAppWindow('stanice')">
+    <div class="win-chrome">
+        <div class="win-arrows">
+            <button type="button" class="win-btn" id="back-stanice" onclick="winBack('stanice')" disabled>←</button>
+            <button type="button" class="win-btn" id="fwd-stanice" onclick="winForward('stanice')" disabled>→</button>
+        </div>
+        <div class="win-url" id="url-stanice">kopis://intranet/stanice</div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('stanice')">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('stanice')">□</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('stanice')">✕</button>
+        </div>
+    </div>
+    <div class="win-body">
+        <div class="panel-header">
+            <h2>O policejní stanici (Okrsek KOPIS)</h2>
+            <span class="tag tag-green">Status: V provozu</span>
+        </div>
+        <p>Krajské operační a informační středisko (KOPIS) zajišťuje příjem tísňových hlášení, koordinaci hlídek a – v poslední době nedobrovolně – i likvidaci podomácku vyrobených nástražných systémů. Rozpočet stanice je napjatý, kávovar funguje na třetí pokus a většina krizových situací stojí na improvizaci.</p>
+
+        <div class="panel-header" style="margin-top: 20px;">
+            <h2>Databáze pracovníků stanice</h2>
+            <span class="tag tag-amber">Personální spis</span>
+        </div>
+        <div class="grid-3">
+            <div class="dossier-card">
+                <div class="meta-line">ID: 000404 • ÚSEK: KOPIS (DPČ)</div>
+                <h3>Adámek Meyer</h3>
+                <p><strong>Pozice:</strong> Asistent operátora / „Uklízeč“</p>
+                <p>V podstatě absolutní kokot co není zas takoví kokot jak si kokot uklízeč myslel</p>
             </div>
-            <p>Krajské operační a informační středisko (KOPIS) zajišťuje příjem tísňových hlášení, koordinaci hlídek a – v poslední době nedobrovolně – i likvidaci podomácku vyrobených nástražných systémů. Rozpočet stanice je napjatý, kávovar funguje na třetí pokus a většina krizových situací stojí na improvizaci.</p>
+            <div class="dossier-card">
+                <div class="meta-line">ID: 000102 • ÚSEK: VELENÍ</div>
+                <h3>Žitoslav Meyer</h3>
+                <p><strong>Pozice:</strong> Náčelník stanice</p>
+                <p>Snaží se udržet stanici nad vodou před inspekcí z ministerstva. Věří, že když se o problému nemluví nahlas, tak neexistuje.</p>
+            </div>
+            <div class="dossier-card">
+                <div class="meta-line">ID: 000215 • ÚSEK: OPERAČNÍ</div>
+                <h3>Operátor / Kolega (Doplníme jméno)</h3>
+                <p><strong>Pozice:</strong> Hlavní dispečer</p>
+                <p>Drží v ruce manuál a přes vysílačku se snaží udržet Adámka naživu, zatímco sám luští nečitelný tisk návodu.</p>
+            </div>
         </div>
 
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Databáze pracovníků stanice</h2>
-                <span class="tag tag-amber">Personální spis</span>
-            </div>
-            <div class="grid-3">
-                <div class="dossier-card">
-                    <div class="meta-line">ID: 000404 • ÚSEK: KOPIS (DPČ)</div>
-                    <h3>Adámek Meyer</h3>
-                    <p><strong>Pozice:</strong> Asistent operátora / „Uklízeč“</p>
-                    <p>V podstatě absolutní kokot co není zas takoví kokot jak si kokot uklízeč myslel</p>
-                </div>
-
-                <div class="dossier-card">
-                    <div class="meta-line">ID: 000102 • ÚSEK: VELENÍ</div>
-                    <h3>Žitoslav Meyer</h3>
-                    <p><strong>Pozice:</strong> Náčelník stanice</p>
-                    <p>Snaží se udržet stanici nad vodou před inspekcí z ministerstva. Věří, že když se o problému nemluví nahlas, tak neexistuje.</p>
-                </div>
-
-                <div class="dossier-card">
-                    <div class="meta-line">ID: 000215 • ÚSEK: OPERAČNÍ</div>
-                    <h3>Operátor / Kolega (Doplníme jméno)</h3>
-                    <p><strong>Pozice:</strong> Hlavní dispečer</p>
-                    <p>Drží v ruce manuál a přes vysílačku se snaží udržet Adámka naživu, zatímco sám luští nečitelný tisk návodu.</p>
-                </div>
-            </div>
+        <div class="panel-header" style="margin-top: 20px;">
+            <h2>Vyšetřovací spis: Hledaný pachatel</h2>
+            <span class="tag tag-red">Stupeň ohrožení: Vysoký</span>
         </div>
-
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Vyšetřovací spis: Hledaný pachatel</h2>
-                <span class="tag tag-red">Stupeň ohrožení: Vysoký</span>
+        <div class="grid-2">
+            <div class="dossier-card" style="border-color: var(--accent-red);">
+                <div class="meta-line" style="color: #fca5a5;">SPISOVÁ ZNAČKA: KRPA-2026-BOMB</div>
+                <h3>Neznámý pachatel (Krycí jméno: „Architekt“)</h3>
+                <p><strong>Popis:</strong> Muž neznámé totožnosti, zanechává na místech činu bizarní časované mechanismy s ještě bizarnějšími nápovědami.</p>
+                <p><strong>Motiv:</strong> Pravděpodobně osobní msta vůči vedení města nebo čistý chaos. Vyšetřování pokračuje.</p>
             </div>
-            <div class="grid-2">
-                <div class="dossier-card" style="border-color: var(--accent-red);">
-                    <div class="meta-line" style="color: #fca5a5;">SPISOVÁ ZNAČKA: KRPA-2026-BOMB</div>
-                    <h3>Neznámý pachatel (Krycí jméno: „Architekt“)</h3>
-                    <p><strong>Popis:</strong> Muž neznámé totožnosti, zanechává na místech činu bizarní časované mechanismy s ještě bizarnějšími nápovědami.</p>
-                    <p><strong>Motiv:</strong> Pravděpodobně osobní msta vůči vedení města nebo čistý chaos. Vyšetřování pokračuje.</p>
-                </div>
-                <div class="dossier-card">
-                    <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
-                    <h3>Zajištěné stopy z místa činu</h3>
-                    <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
+            <div class="dossier-card">
+                <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
+                <h3>Zajištěné stopy z místa činu</h3>
+                <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
 - Útržek papíru se sériovým číslem modulu.<br>
 - Záznam z bezpečnostní kamery (poškozený).</p>
-                </div>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- ================= 3. FOTKY A VIDEA (BTS / DOKUMENT) ================= -->
-    <section id="videa" class="tab-section">
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Archiv záznamů stanice (Dokumentární materiál)</h2>
-                <span class="tag tag-amber">Interní videoarchiv</span>
+<!-- ================= OKNO 3: FOTKY A VIDEA ================= -->
+<div class="app-window" id="win-videa" onmousedown="focusAppWindow('videa')">
+    <div class="win-chrome">
+        <div class="win-arrows">
+            <button type="button" class="win-btn" id="back-videa" onclick="winBack('videa')" disabled>←</button>
+            <button type="button" class="win-btn" id="fwd-videa" onclick="winForward('videa')" disabled>→</button>
+        </div>
+        <div class="win-url" id="url-videa">kopis://intranet/fotky-a-videa</div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('videa')">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('videa')">□</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('videa')">✕</button>
+        </div>
+    </div>
+    <div class="win-body">
+        <div class="panel-header">
+            <h2>Archiv záznamů stanice (Dokumentární materiál)</h2>
+            <span class="tag tag-amber">Interní videoarchiv</span>
+        </div>
+        <p>Vedení stanice povolilo štábu pořídit dokumentární záznam o náročné práci našich zaměstnanců a asistenta operátora. Níže jsou uloženy dosud odtajněné záznamy z terénu (BTS z natáčení filmu <em>Uklízeč bomb</em>).</p>
+
+        <div class="grid-2" style="margin-top: 18px;">
+            <div class="dossier-card">
+                <div class="meta-line">ZÁZNAM #01 • DOKUMENT STANICE</div>
+                <h3>Jak se natáčel výcvik uklízeče</h3>
+                <div class="newspaper-placeholder">
+                    [ ZDE VLOŽÍME YOUTUBE VIDEO / BTS #1 ]<br><br>
+                    Jakmile nahrajete video na YouTube (třeba jako neveřejné), vložíme sem přehrávač.
+                </div>
+                <p>Pohled do zákulisí vzniku prvních scén na stanici KOPIS.</p>
             </div>
-            <p>Vedení stanice povolilo štábu pořídit dokumentární záznam o náročné práci našich zaměstnanců a asistenta operátora. Níže jsou uloženy dosud odtajněné záznamy z terénu (BTS z natáčení filmu <em>Uklízeč bomb</em>).</p>
 
-            <div class="grid-2" style="margin-top: 18px;">
-                <div class="dossier-card">
-                    <div class="meta-line">ZÁZNAM #01 • DOKUMENT STANICE</div>
-                    <h3>Jak se natáčel výcvik uklízeče</h3>
-                    <div class="newspaper-placeholder">
-                        [ ZDE VLOŽÍME YOUTUBE VIDEO / BTS #1 ]<br><br>
-                        Jakmile nahrajete video na YouTube (třeba jako neveřejné), vložíme sem přehrávač.
-                    </div>
-                    <p>Pohled do zákulisí vzniku prvních scén na stanici KOPIS.</p>
+            <div class="dossier-card">
+                <div class="meta-line">ZÁZNAM #02 • FOTODOKUMENTACE</div>
+                <h3>Fotografie z terénu a štábu</h3>
+                <div class="newspaper-placeholder">
+                    [ ZDE VLOŽÍME GALERII FOTEK Z NATÁČENÍ ]
                 </div>
-
-                <div class="dossier-card">
-                    <div class="meta-line">ZÁZNAM #02 • FOTODOKUMENTACE</div>
-                    <h3>Fotografie z terénu a štábu</h3>
-                    <div class="newspaper-placeholder">
-                        [ ZDE VLOŽÍME GALERII FOTEK Z NATÁČENÍ ]
-                    </div>
-                    <p>Výběr snímků z přípravy rekvizit, průkazů a samotného natáčení.</p>
-                </div>
+                <p>Výběr snímků z přípravy rekvizit, průkazů a samotného natáčení.</p>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- ================= 4. MANUÁLY ================= -->
-    <section id="manualy" class="tab-section">
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Oficiální pyrotechnický manuál (Verze pro KOPIS)</h2>
-                <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
-            </div>
-            <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
+<!-- ================= OKNO 4: MANUÁLY ================= -->
+<div class="app-window" id="win-manualy" onmousedown="focusAppWindow('manualy')">
+    <div class="win-chrome">
+        <div class="win-arrows">
+            <button type="button" class="win-btn" id="back-manualy" onclick="winBack('manualy')" disabled>←</button>
+            <button type="button" class="win-btn" id="fwd-manualy" onclick="winForward('manualy')" disabled>→</button>
+        </div>
+        <div class="win-url" id="url-manualy">kopis://intranet/manualy</div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('manualy')">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('manualy')">□</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('manualy')">✕</button>
+        </div>
+    </div>
+    <div class="win-body">
+        <div class="panel-header">
+            <h2>Oficiální pyrotechnický manuál (Verze pro KOPIS)</h2>
+            <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+        </div>
+        <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
 
-            <div style="margin: 16px 0;">
-                <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
-            </div>
+        <div style="margin: 16px 0;">
+            <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
+        </div>
 
-            <div id="manual-text" class="grid-3" style="margin-top: 20px;">
-                <div class="dossier-card">
-                    <h3>MODUL A: DRÁTY (4 vodiče)</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
+        <div id="manual-text" class="grid-3" style="margin-top: 20px;">
+            <div class="dossier-card">
+                <h3>MODUL A: DRÁTY (4 vodiče)</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
 - Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
 - Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
 - Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
 - Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL B: TLAČÍTKO</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
+                </p>
+            </div>
+            <div class="dossier-card">
+                <h3>MODUL B: TLAČÍTKO</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
 - Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
 - Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
 - Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
 - V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
-                        Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
-                        <strong>1. ☢ (Radioaktivita)<br>
+                </p>
+            </div>
+            <div class="dossier-card">
+                <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
+                    <strong>1. ☢ (Radioaktivita)<br>
 2. ⚡ (Blesk)<br>
 3. ☣ (Biohazard)<br>
 4. ⚙ (Ozubené kolo)<br>
 5. ☠ (Lebka)<br>
 6. ★ (Hvězda)</strong>
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
-                        Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
+                </p>
+            </div>
+            <div class="dossier-card">
+                <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
 - <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
 - Ostatní kombinace <strong>NESTŘÍHAT</strong>.
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
-                        Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
+                </p>
+            </div>
+            <div class="dossier-card">
+                <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
 - <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
 - <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
 - <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
 - <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
 - <strong>BUM</strong> → <strong>3.580 MHz</strong>
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
-                        Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
+                </p>
+            </div>
+            <div class="dossier-card">
+                <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
 - <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
 - <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
 - <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
 - <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
-                    </p>
-                </div>
-
-                <div class="dossier-card">
-                    <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
-                    <p style="font-size: 14px; line-height: 1.5;">
-                        Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
-                        <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
-                        <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
-                    </p>
-                </div>
+                </p>
             </div>
-        </div>
-    </section>
-
-    <!-- ================= 5. SPouštěč HRY ================= -->
-    <section id="hra" class="tab-section">
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Výcvikový polygon • 10 úrovní</h2>
-                <span class="tag tag-red">Okno prohlížeče</span>
+            <div class="dossier-card">
+                <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
+                    <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
+                    <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
+                </p>
             </div>
-            <p>Kliknutím otevřeš hru v novém okně prohlížeče s tlačítky <code>←</code>, <code>→</code>, <code>-</code> (na lištu), <code>□</code> (celá obrazovka) a <code>✕</code> (vypnutí hry a návrat do intranetu).</p>
-            <button type="button" class="btn-retro" onclick="openGameBrowserWindow()">▶ Zapnout hru (nové okno prohlížeče)</button>
-        </div>
-    </section>
-
-</main>
-
-<!-- ================= OKNO PROHLÍŽEČE S HROU ================= -->
-<div id="browser-window" role="dialog" aria-label="Okno prohlížeče s tréninkovou bombou">
-    <div class="browser-chrome">
-        <div class="nav-arrows">
-            <button type="button" class="chrome-btn" id="btn-hist-back" title="Zpět" onclick="historyBack()" disabled>←</button>
-            <button type="button" class="chrome-btn" id="btn-hist-fwd" title="Dopředu" onclick="historyForward()" disabled>→</button>
-        </div>
-        <div class="address-bar" id="browser-address-bar">kopis://treninkova-bomba/menu</div>
-        <div class="win-actions">
-            <button type="button" class="chrome-btn" title="Minimalizovat na lištu" onclick="minimizeBrowserWindow()">-</button>
-            <button type="button" class="chrome-btn" title="Zvětšit na celou obrazovku" onclick="toggleMaximizeBrowserWindow()">□</button>
-            <button type="button" class="chrome-btn close-btn" title="Vypnout hru a vrátit se do intranetu" onclick="closeBrowserWindow()">✕</button>
         </div>
     </div>
+</div>
 
-    <div class="browser-viewport">
+<!-- ================= OKNO 5: TRÉNINKOVÁ BOMBA ================= -->
+<div class="app-window" id="win-hra" onmousedown="focusAppWindow('hra')">
+    <div class="win-chrome">
+        <div class="win-arrows">
+            <button type="button" class="win-btn" id="back-hra" onclick="winBack('hra')" disabled>←</button>
+            <button type="button" class="win-btn" id="fwd-hra" onclick="winForward('hra')" disabled>→</button>
+        </div>
+        <div class="win-url" id="url-hra">kopis://treninkova-bomba/menu</div>
+        <div class="win-controls">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('hra')">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('hra')">□</button>
+            <button type="button" class="win-btn close-btn" title="Vypnout hru" onclick="closeAppWindow('hra')">✕</button>
+        </div>
+    </div>
+    <div class="win-body">
         <div class="panel-header">
-            <h2 id="game-window-heading">Simulátor zneškodnění nástražného systému</h2>
+            <h2>Výcvikový polygon • 10 úrovní</h2>
             <span class="tag tag-red" id="level-progress-tag">ODEMČENO: LEVEL 1 / 10</span>
         </div>
 
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <span style="font-size: 13px; color: var(--text-dim);">Časovač běží nepřetržitě i po minimalizaci na lištu.</span>
+            <a href="hra.html" target="_blank" class="btn-retro">↗ Samostatná záložka (hra.html)</a>
+        </div>
+
         <div id="level-menu-view">
-            <p>Vyber odemčený level. Jakmile ho zapneš, časovač běží nepřetržitě — i když okno shodíš na lištu (<code>-</code>) nebo si proklikáváš intranet.</p>
+            <p>Vyber odemčený level a spusť odpočet.</p>
             <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
             <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
                 <button type="button" class="btn-retro btn-danger" onclick="resetSavedProgress()">↺ Resetovat uložený postup</button>
@@ -914,7 +940,7 @@
 
         <div id="bomb-game-view" style="display: none;">
             <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <button type="button" class="btn-retro" onclick="navigateToView('menu')">← Výběr levelů</button>
+                <button type="button" class="btn-retro" onclick="hraNavigate('menu')">← Výběr levelů</button>
                 <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
             </div>
 
@@ -965,12 +991,13 @@
     </div>
 </div>
 
-<!-- ================= DOLNÍ LIŠTA ================= -->
-<div class="system-taskbar">
-    <button type="button" class="taskbar-pill" id="taskbar-bomb-pill" onclick="restoreBrowserWindow()">
-        💣 Bomba.exe <span id="taskbar-bomb-clock"></span>
-    </button>
-    <span style="font-size: 11px; color: var(--text-dim);">KOPIS OS • INTRANET AKTIVNÍ</span>
+<!-- ================= DOLNÍ LIŠTA OKEN ================= -->
+<div class="system-taskbar" id="system-taskbar">
+    <button type="button" class="taskbar-pill" id="pill-zpravodaj" onclick="restoreOrFocusWindow('zpravodaj')">📰 Zpravodaj</button>
+    <button type="button" class="taskbar-pill" id="pill-stanice" onclick="restoreOrFocusWindow('stanice')">🏛 Stanice</button>
+    <button type="button" class="taskbar-pill" id="pill-videa" onclick="restoreOrFocusWindow('videa')">🎬 Fotky a Videa</button>
+    <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📖 Manuály</button>
+    <button type="button" class="taskbar-pill" id="pill-hra" onclick="restoreOrFocusWindow('hra')">💣 Bomba <span id="pill-hra-clock"></span></button>
 </div>
 
 <footer>
@@ -978,7 +1005,7 @@
 </footer>
 
 <script>
-    /* ================= INTRO & ZÁLOŽKY INTRANETU ================= */
+    /* ================= INTRO ================= */
     function playIntro(customMessage) {
         const overlay = document.getElementById('intro-overlay');
         const loaderStep = document.getElementById('loader-step');
@@ -1006,50 +1033,128 @@
         }, 3400);
     }
 
-    function openTab(tabId, btnElement) {
-        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        if (btnElement) btnElement.classList.add('active');
+    /* ================= SPRÁVA OKEN (← → - □ ✕) ================= */
+    const WIN_KEYS = ['zpravodaj', 'stanice', 'videa', 'manualy', 'hra'];
+    let topZ = 9955;
+    const winState = {};
+    WIN_KEYS.forEach(k => {
+        winState[k] = {
+            open: false,
+            minimized: false,
+            history: [k === 'hra' ? 'menu' : 'main'],
+            idx: 0
+        };
+    });
+
+    function syncTaskbarAndNav() {
+        WIN_KEYS.forEach(k => {
+            const pill = document.getElementById(`pill-${k}`);
+            const st = winState[k];
+            if (!pill) return;
+            pill.classList.toggle('visible', st.open);
+            pill.classList.toggle('active', st.open && !st.minimized);
+            if (k === 'hra') {
+                const clk = document.getElementById('pill-hra-clock');
+                clk.textContent = (isBombActive && !gameOver) ? `[${formatClock(timeLeft)}]` : '';
+            }
+            const backBtn = document.getElementById(`back-${k}`);
+            const fwdBtn = document.getElementById(`fwd-${k}`);
+            if (backBtn) backBtn.disabled = st.idx <= 0;
+            if (fwdBtn) fwdBtn.disabled = st.idx >= st.history.length - 1;
+
+            const urlEl = document.getElementById(`url-${k}`);
+            if (urlEl) {
+                if (k === 'hra') {
+                    const page = st.history[st.idx];
+                    urlEl.textContent = (page === 'game' && isBombActive && !gameOver)
+                        ? `kopis://treninkova-bomba/level-${activeLevel.level}`
+                        : 'kopis://treninkova-bomba/menu';
+                } else {
+                    urlEl.textContent = `kopis://intranet/${k}`;
+                }
+            }
+        });
     }
 
-    /* ================= OKNO PROHLÍŽEČE (- □ ✕ ← →) ================= */
-    let browserHistory = ['menu'];
-    let browserHistIdx = 0;
-    let isWindowOpen = false;
-    let isWindowMinimized = false;
-
-    function updateBrowserChrome() {
-        const backBtn = document.getElementById('btn-hist-back');
-        const fwdBtn = document.getElementById('btn-hist-fwd');
-        const addr = document.getElementById('browser-address-bar');
-        const pill = document.getElementById('taskbar-bomb-pill');
-        const pillClock = document.getElementById('taskbar-bomb-clock');
-
-        backBtn.disabled = browserHistIdx <= 0;
-        fwdBtn.disabled = browserHistIdx >= browserHistory.length - 1;
-
-        const currentView = browserHistory[browserHistIdx];
-        if (currentView === 'game' && isBombActive && !gameOver) {
-            addr.textContent = `kopis://treninkova-bomba/level-${activeLevel.level}`;
-        } else {
-            addr.textContent = `kopis://treninkova-bomba/menu`;
-        }
-
-        if (isWindowOpen) {
-            pill.classList.add('visible');
-            pill.classList.toggle('active', !isWindowMinimized);
-            pillClock.textContent = (isBombActive && !gameOver) ? `[${formatClock(timeLeft)}]` : '';
-        } else {
-            pill.classList.remove('visible', 'active');
-            pillClock.textContent = '';
-        }
+    function focusAppWindow(key) {
+        const el = document.getElementById(`win-${key}`);
+        if (!el) return;
+        topZ++;
+        el.style.zIndex = String(topZ);
     }
 
-    function applyViewState(viewName) {
+    function openAppWindow(key, navBtn) {
+        if (navBtn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            navBtn.classList.add('active');
+        }
+        const el = document.getElementById(`win-${key}`);
+        if (!el) return;
+        winState[key].open = true;
+        winState[key].minimized = false;
+        el.classList.remove('minimized');
+        el.classList.add('open');
+        focusAppWindow(key);
+        if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
+        syncTaskbarAndNav();
+    }
+
+    function minimizeAppWindow(key) {
+        const el = document.getElementById(`win-${key}`);
+        if (!el || !winState[key].open) return;
+        winState[key].minimized = true;
+        el.classList.remove('maximized');
+        el.classList.add('minimized');
+        syncTaskbarAndNav();
+    }
+
+    function restoreOrFocusWindow(key) {
+        const el = document.getElementById(`win-${key}`);
+        if (!el || !winState[key].open) return;
+        if (winState[key].minimized) {
+            winState[key].minimized = false;
+            el.classList.remove('minimized');
+            el.classList.add('open');
+            focusAppWindow(key);
+            if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
+        } else {
+            focusAppWindow(key);
+        }
+        syncTaskbarAndNav();
+    }
+
+    function maximizeAppWindow(key) {
+        const el = document.getElementById(`win-${key}`);
+        if (!el || !winState[key].open) return;
+        if (winState[key].minimized) restoreOrFocusWindow(key);
+        el.classList.toggle('maximized');
+        focusAppWindow(key);
+    }
+
+    function closeAppWindow(key) {
+        const el = document.getElementById(`win-${key}`);
+        if (!el) return;
+        winState[key].open = false;
+        winState[key].minimized = false;
+        el.classList.remove('open', 'minimized', 'maximized');
+
+        if (key === 'hra') {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isBombActive = false;
+            gameOver = true;
+            winState.hra.history = ['menu'];
+            winState.hra.idx = 0;
+            document.getElementById('bomb-game-view').style.display = 'none';
+            document.getElementById('level-menu-view').style.display = 'block';
+        }
+        syncTaskbarAndNav();
+    }
+
+    function applyHraPage(page) {
         const menuEl = document.getElementById('level-menu-view');
         const gameEl = document.getElementById('bomb-game-view');
-        if (viewName === 'game' && isBombActive && !gameOver) {
+        if (page === 'game' && isBombActive && !gameOver) {
             menuEl.style.display = 'none';
             gameEl.style.display = 'block';
         } else {
@@ -1057,82 +1162,38 @@
             gameEl.style.display = 'none';
             renderLevelButtons();
         }
-        updateBrowserChrome();
+        syncTaskbarAndNav();
     }
 
-    function navigateToView(viewName) {
-        if (browserHistory[browserHistIdx] !== viewName) {
-            browserHistory = browserHistory.slice(0, browserHistIdx + 1);
-            browserHistory.push(viewName);
-            browserHistIdx = browserHistory.length - 1;
+    function hraNavigate(page) {
+        const st = winState.hra;
+        if (st.history[st.idx] !== page) {
+            st.history = st.history.slice(0, st.idx + 1);
+            st.history.push(page);
+            st.idx = st.history.length - 1;
         }
-        applyViewState(viewName);
+        applyHraPage(page);
     }
 
-    function historyBack() {
-        if (browserHistIdx > 0) {
-            browserHistIdx--;
-            applyViewState(browserHistory[browserHistIdx]);
-        }
-    }
-
-    function historyForward() {
-        if (browserHistIdx < browserHistory.length - 1) {
-            browserHistIdx++;
-            applyViewState(browserHistory[browserHistIdx]);
+    function winBack(key) {
+        const st = winState[key];
+        if (st.idx > 0) {
+            st.idx--;
+            if (key === 'hra') applyHraPage(st.history[st.idx]);
+            syncTaskbarAndNav();
         }
     }
 
-    function openGameBrowserWindow() {
-        const win = document.getElementById('browser-window');
-        isWindowOpen = true;
-        isWindowMinimized = false;
-        win.classList.remove('minimized');
-        win.classList.add('open');
-        applyViewState(browserHistory[browserHistIdx] || 'menu');
+    function winForward(key) {
+        const st = winState[key];
+        if (st.idx < st.history.length - 1) {
+            st.idx++;
+            if (key === 'hra') applyHraPage(st.history[st.idx]);
+            syncTaskbarAndNav();
+        }
     }
 
-    function minimizeBrowserWindow() {
-        if (!isWindowOpen) return;
-        isWindowMinimized = true;
-        document.getElementById('browser-window').classList.remove('maximized');
-        document.getElementById('browser-window').classList.add('minimized');
-        updateBrowserChrome();
-    }
-
-    function restoreBrowserWindow() {
-        if (!isWindowOpen) return;
-        isWindowMinimized = false;
-        const win = document.getElementById('browser-window');
-        win.classList.remove('minimized');
-        win.classList.add('open');
-        applyViewState(browserHistory[browserHistIdx] || 'menu');
-    }
-
-    function toggleMaximizeBrowserWindow() {
-        if (!isWindowOpen) return;
-        if (isWindowMinimized) restoreBrowserWindow();
-        document.getElementById('browser-window').classList.toggle('maximized');
-    }
-
-    function closeBrowserWindow() {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        isBombActive = false;
-        gameOver = true;
-        isWindowOpen = false;
-        isWindowMinimized = false;
-        browserHistory = ['menu'];
-        browserHistIdx = 0;
-
-        const win = document.getElementById('browser-window');
-        win.classList.remove('open', 'minimized', 'maximized');
-        document.getElementById('bomb-game-view').style.display = 'none';
-        document.getElementById('level-menu-view').style.display = 'block';
-        updateBrowserChrome();
-    }
-
-    /* ================= LOGIKA BOMBY (NEPŘETRŽITÝ ČASOVAČ) ================= */
+    /* ================= LOGIKA BOMBY ================= */
     const ALL_MODULE_KEYS = ['wires', 'button', 'keypad', 'complex', 'radio', 'memory', 'lock'];
     const LEVELS = [
         { level: 1,  name: "Level 1",  seconds: 180, modules: ['wires', 'button'] },
@@ -1147,7 +1208,6 @@
         { level: 10, name: "Level 10", seconds: 75,  modules: ['complex', 'radio', 'memory', 'lock'] }
     ];
     const STORAGE_KEY = "meyer_kopis_unlocked_level";
-
     function loadUnlockedLevel() {
         const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
         return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
@@ -1159,7 +1219,7 @@
         localStorage.removeItem(STORAGE_KEY);
         unlockedLevel = 1;
         clearInterval(timerInterval); timerInterval = null; isBombActive = false; gameOver = true;
-        navigateToView('menu');
+        hraNavigate('menu');
     }
 
     let unlockedLevel = loadUnlockedLevel(), activeLevel = LEVELS[0], isBombActive = false;
@@ -1178,7 +1238,7 @@
     window.addEventListener('DOMContentLoaded', () => {
         playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
         renderLevelButtons();
-        updateBrowserChrome();
+        syncTaskbarAndNav();
     });
 
     function formatClock(sec) {
@@ -1205,12 +1265,12 @@
         timerInterval = null;
         if (gameOver || !isBombActive) return;
         document.getElementById('timer-display').textContent = formatClock(timeLeft);
-        updateBrowserChrome();
+        syncTaskbarAndNav();
         timerInterval = setInterval(() => {
             if (gameOver) return;
             timeLeft--;
             document.getElementById('timer-display').textContent = formatClock(timeLeft);
-            updateBrowserChrome();
+            syncTaskbarAndNav();
             if (timeLeft <= 0) {
                 setGameMessage("ČAS VYPRŠEL! VÝBUCH.", "#ef4444");
                 triggerExplosionSequence();
@@ -1233,24 +1293,24 @@
 
     function triggerExplosionSequence() {
         gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
-        restoreBrowserWindow();
+        restoreOrFocusWindow('hra');
         const el = document.getElementById('explosion-overlay');
         playExplosionSound();
         el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
         setTimeout(() => {
             el.classList.remove('active');
-            navigateToView('menu');
+            hraNavigate('menu');
         }, 2800);
     }
 
     function playDefuseAnimation(nextLevelNum) {
-        restoreBrowserWindow();
+        restoreOrFocusWindow('hra');
         const el = document.getElementById('defuse-overlay');
         document.getElementById('defuse-sub-text').textContent = nextLevelNum <= LEVELS.length ? `OTEVÍRÁ SE LEVEL ${nextLevelNum}...` : "VŠECHNY LEVELY SPLNĚNY!";
         el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
         setTimeout(() => {
             el.classList.remove('active');
-            navigateToView('menu');
+            hraNavigate('menu');
         }, 1800);
     }
 
@@ -1284,8 +1344,8 @@
 
         setupWiresModule(); setupButtonModule(); setupKeypadModule(); setupComplexWiresModule(); setupRadioModule(); setupMemoryModule(); setupLockModule();
 
-        openGameBrowserWindow();
-        navigateToView('game');
+        openAppWindow('hra');
+        hraNavigate('game');
         startBombTimer();
     }
 
@@ -1305,7 +1365,7 @@
     function checkWin() {
         if (ALL_MODULE_KEYS.every(k => solvedModules[k])) {
             gameOver = true; isBombActive = false; clearInterval(timerInterval); timerInterval = null;
-            updateBrowserChrome();
+            syncTaskbarAndNav();
             let nextLvl = unlockedLevel;
             if (activeLevel.level === unlockedLevel && unlockedLevel < LEVELS.length) {
                 unlockedLevel++; saveUnlockedLevel(unlockedLevel); nextLvl = unlockedLevel;
