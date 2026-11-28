@@ -971,7 +971,7 @@
                 <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
-                <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuál</button>
+                <button type="button" class="nav-btn" onclick="openIntranetManualWindow(this)">Manuál</button>
                 <button type="button" class="nav-btn" onclick="openIntranetBombWindow(this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
             </div>
         </nav>
@@ -982,18 +982,7 @@
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol záložku v horním menu nebo otevři Tréninkovou bombu a stáhni aplikaci na virtuální plochu.</p>
-            </div>
-
-            <!-- SEKCE: MANUÁL -->
-            <div class="panel" id="sekce-manual">
-                <div class="panel-header">
-                    <h2>Manuál</h2>
-                    <span class="tag tag-amber">Dokument • Moduly A–G</span>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button type="button" class="btn-retro" id="btn-download-manual" onclick="startDesktopDownload('manual')">⬇ Stáhnout manuál</button>
-                </div>
+                <p>Zvol záložku v horním menu. Aplikaci a manuál si můžeš stáhnout na virtuální plochu a spustit je až tam.</p>
             </div>
         </main>
 
@@ -1156,14 +1145,14 @@
     </div>
 </div>
 
-<!-- ================= OKNO 4: DOKUMENT MANUÁL (MODULY A–G) ================= -->
+<!-- ================= OKNO 4: MANUÁL ================= -->
 <div class="app-window" id="win-manualy" onmousedown="focusWindowElement('win-manualy')">
     <div class="win-chrome" onmousedown="startDragWindow(event, 'win-manualy')" ondblclick="maximizeAppWindow('win-manualy')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-manualy" onclick="winBack('manualy')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-manualy" onclick="winForward('manualy')" disabled>→</button>
         </div>
-        <div class="win-url" id="url-manualy">kopis://plocha/manual.doc</div>
+        <div class="win-url" id="url-manualy">kopis://intranet/manual</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('manualy')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('manualy')">□</button>
@@ -1171,83 +1160,100 @@
         </div>
     </div>
     <div class="win-body">
-        <div class="panel-header">
-            <h2>Dokument: Manuál (Moduly A–G)</h2>
-            <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+        <!-- POHLED Z INTRANETU: JEN TEXT A TLAČÍTKO PRO STAŽENÍ MANUÁLU -->
+        <div id="manual-installer-view">
+            <div class="panel-header">
+                <h2>Manuál</h2>
+                <span class="tag tag-amber">Dokument na plochu</span>
+            </div>
+            <p>
+                Tohle je manuál pro operátory aby trénovali komunikaci a ybstrost se svým kolegou na telefonu
+            </p>
+            <div style="margin-top: 16px;">
+                <button type="button" class="btn-retro" id="btn-download-manual" onclick="startDesktopDownload('manual')">⬇ Stáhnout manuál</button>
+            </div>
         </div>
-        <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
 
-        <div class="grid-3" style="margin-top: 16px;">
-            <div class="dossier-card">
-                <h3>MODUL A: DRÁTY (4 vodiče)</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
+        <!-- POHLED ZE STAŽENÉHO DOKUMENTU NA PLOŠE: OBSAH MANUÁLU (MODULY A–G) -->
+        <div id="manual-doc-view" style="display: none;">
+            <div class="panel-header">
+                <h2>Dokument: Manuál (Moduly A–G)</h2>
+                <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+            </div>
+            <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
+
+            <div class="grid-3" style="margin-top: 16px;">
+                <div class="dossier-card">
+                    <h3>MODUL A: DRÁTY (4 vodiče)</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
 - Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
 - Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
 - Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
 - Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL B: TLAČÍTKO</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL B: TLAČÍTKO</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
 - Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
 - Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
 - Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
 - V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
-                    Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
-                    <strong>1. ☢ (Radioaktivita)<br>
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
+                        Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
+                        <strong>1. ☢ (Radioaktivita)<br>
 2. ⚡ (Blesk)<br>
 3. ☣ (Biohazard)<br>
 4. ⚙ (Ozubené kolo)<br>
 5. ☠ (Lebka)<br>
 6. ★ (Hvězda)</strong>
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
-                    Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
+                        Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
 - <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
 - <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
 - Ostatní kombinace <strong>NESTŘÍHAT</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
-                    Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
+                        Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
 - <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
 - <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
 - <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
 - <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
 - <strong>BUM</strong> → <strong>3.580 MHz</strong>
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
-                    Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
+                        Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
 - <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
 - <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
 - <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
 - <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
-                </p>
-            </div>
-            <div class="dossier-card">
-                <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
-                <p style="font-size: 13px; line-height: 1.5;">
-                    Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
-                    <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
-                    <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
-                </p>
+                    </p>
+                </div>
+                <div class="dossier-card">
+                    <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
+                    <p style="font-size: 13px; line-height: 1.5;">
+                        Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
+                        <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
+                        <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -1367,6 +1373,7 @@
     const DESKTOP_POS_KEY = "meyer_kopis_desktop_positions";
     let isDownloadingToDesktop = false;
     let hraMode = 'installer'; // 'installer' (z intranetu) nebo 'app' (ze stažené ikony na ploše)
+    let manualMode = 'installer'; // 'installer' (z intranetu) nebo 'doc' (ze stažené ikony na ploše)
 
     const DEFAULT_POSITIONS = {
         net:    { left: 22, top: 22 },
@@ -1574,7 +1581,7 @@
             container.appendChild(bombBtn);
         }
 
-        // 3. Stažený dokument Manuál
+        // 3. Stažený dokument Manuál na ploše -> otevírá samotný manuál (Moduly A–G)
         if (items.includes('manual')) {
             const manualBtn = document.createElement('button');
             manualBtn.type = 'button';
@@ -1586,7 +1593,7 @@
                 <span class="desktop-icon-glyph">📄</span>
                 <span class="desktop-icon-label">Manuál</span>
             `;
-            attachDesktopDrag(manualBtn, 'manual', () => openAppWindow('manualy'));
+            attachDesktopDrag(manualBtn, 'manual', () => openInstalledManualDoc());
             container.appendChild(manualBtn);
         }
 
@@ -1613,6 +1620,35 @@
         const btnManual = document.getElementById('btn-download-manual');
         if (btnManual) {
             btnManual.textContent = items.includes('manual') ? '✓ Manuál je na ploše' : '⬇ Stáhnout manuál';
+        }
+    }
+
+    function openIntranetManualWindow(navBtn) {
+        manualMode = 'installer';
+        openAppWindow('manualy', navBtn);
+        syncManualView();
+        syncTaskbarAndNav();
+    }
+
+    function openInstalledManualDoc() {
+        if (!loadDesktopItems().includes('manual')) return;
+        manualMode = 'doc';
+        openAppWindow('manualy');
+        syncManualView();
+        syncTaskbarAndNav();
+    }
+
+    function syncManualView() {
+        const installerEl = document.getElementById('manual-installer-view');
+        const docEl = document.getElementById('manual-doc-view');
+        if (!installerEl || !docEl) return;
+
+        if (manualMode === 'doc' && loadDesktopItems().includes('manual')) {
+            installerEl.style.display = 'none';
+            docEl.style.display = 'block';
+        } else {
+            installerEl.style.display = 'block';
+            docEl.style.display = 'none';
         }
     }
 
@@ -1651,7 +1687,6 @@
         const items = loadDesktopItems();
 
         if (items.includes(type)) {
-            if (type === 'manual') openAppWindow('manualy');
             return;
         }
 
@@ -1666,10 +1701,10 @@
 
         const isBomb = type === 'bomb';
         glyph.textContent = isBomb ? '💣' : '📄';
-        title.textContent = isBomb ? 'STAHUJI APLIKACI NA PLOCHU...' : 'STAHUJI DOKUMENT MANUÁL...';
+        title.textContent = isBomb ? 'STAHUJI APLIKACI NA PLOCHU...' : 'STAHUJI MANUÁL NA PLOCHU...';
         sub.textContent = isBomb
             ? 'Stahuji aplikaci Tréninková bomba na virtuální plochu...'
-            : 'Stahování dokumentu manuálu (Moduly A–G) na virtuální plochu...';
+            : 'Stahuji manuál pro operátory na virtuální plochu...';
 
         fill.style.width = '0%';
         percent.textContent = '0%';
@@ -1961,7 +1996,11 @@
                         urlEl.textContent = 'kopis://intranet/treninkova-bomba';
                     }
                 } else if (k === 'manualy') {
-                    urlEl.textContent = 'kopis://plocha/manual.doc';
+                    if (manualMode === 'doc' && loadDesktopItems().includes('manual')) {
+                        urlEl.textContent = 'kopis://plocha/manual.doc';
+                    } else {
+                        urlEl.textContent = 'kopis://intranet/manual';
+                    }
                 } else {
                     urlEl.textContent = `kopis://intranet/${k}`;
                 }
@@ -1997,6 +2036,7 @@
         el.classList.add('open');
         focusWindowElement(`win-${key}`);
         if (key === 'hra') syncHraView();
+        if (key === 'manualy') syncManualView();
         syncTaskbarAndNav();
     }
 
@@ -2017,6 +2057,7 @@
             el.classList.remove('minimized');
             el.classList.add('open');
             if (key === 'hra') syncHraView();
+            if (key === 'manualy') syncManualView();
         }
         focusWindowElement(`win-${key}`);
         syncTaskbarAndNav();
@@ -2048,6 +2089,10 @@
             document.getElementById('bomb-game-view').style.display = 'none';
             document.getElementById('level-menu-view').style.display = 'block';
             syncHraView();
+        }
+        if (key === 'manualy') {
+            manualMode = 'installer';
+            syncManualView();
         }
         syncTaskbarAndNav();
     }
