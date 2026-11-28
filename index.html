@@ -21,7 +21,7 @@
             --font-sans: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -997,6 +997,7 @@
 
         <nav>
             <div class="nav-inner">
+                <button type="button" class="nav-btn active" id="nav-home-btn" onclick="openHomePage(this)">Hlavní stránka</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
                 <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
@@ -1006,7 +1007,7 @@
         </nav>
 
         <main>
-            <div class="panel">
+            <div class="panel" id="home-main-panel">
                 <div class="panel-header">
                     <h2>Hlavní stránka • MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
@@ -1820,7 +1821,14 @@
     }
 
     /* ================= INTRO ================= */
-    function playIntro(customMessage) {
+    let introHideTimeout = null;
+
+    function playIntro(customMessage, onFinish) {
+        if (introHideTimeout) {
+            clearTimeout(introHideTimeout);
+            introHideTimeout = null;
+        }
+
         const overlay = document.getElementById('intro-overlay');
         const loaderStep = document.getElementById('loader-step');
         const loaderText = document.getElementById('loader-status-text');
@@ -1842,8 +1850,9 @@
             logoBox.style.display = 'flex';
         }, 1000);
 
-        setTimeout(() => {
+        introHideTimeout = setTimeout(() => {
             overlay.classList.add('hidden');
+            if (typeof onFinish === 'function') onFinish();
         }, 3400);
     }
 
@@ -1868,11 +1877,30 @@
         positioned: false
     };
 
+    function setActiveNavButton(btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        if (btn) {
+            btn.classList.add('active');
+        }
+    }
+
+    function openHomePage(navBtn) {
+        setActiveNavButton(navBtn || document.getElementById('nav-home-btn'));
+        openIntranetWindow();
+        const homePanel = document.getElementById('home-main-panel');
+        if (homePanel) {
+            homePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function focusWindowElement(id) {
         const el = document.getElementById(id);
         if (!el) return;
         topZ++;
         el.style.zIndex = String(topZ);
+        if (id === 'intranet-main-window') {
+            setActiveNavButton(document.getElementById('nav-home-btn'));
+        }
     }
 
     function openIntranetWindow() {
@@ -1894,6 +1922,7 @@
         el.classList.remove('minimized');
         el.classList.add('open');
         focusWindowElement('intranet-main-window');
+        setActiveNavButton(document.getElementById('nav-home-btn'));
         syncTaskbarAndNav();
     }
 
@@ -1915,6 +1944,7 @@
             el.classList.add('open');
         }
         focusWindowElement('intranet-main-window');
+        setActiveNavButton(document.getElementById('nav-home-btn'));
         syncTaskbarAndNav();
     }
 
@@ -2093,7 +2123,7 @@
 
     function openAppWindow(key, navBtn) {
         if (navBtn) {
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            setActiveNavButton(navBtn);
         }
         const el = document.getElementById(`win-${key}`);
         if (!el) return;
@@ -2267,9 +2297,12 @@
         initSharedStaffCounter();
         attachResizeHandles();
         renderDesktopIcons();
-        playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
         renderLevelButtons();
         syncTaskbarAndNav();
+        openIntranetWindow();
+        playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...', () => {
+            openIntranetWindow();
+        });
     });
 
     function formatClock(sec) {
