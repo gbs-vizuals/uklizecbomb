@@ -35,6 +35,81 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Otřes celé obrazovky při výbuchu */
+        body.screen-shake {
+            animation: violentShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes violentShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-18px, -14px) rotate(-1.5deg); }
+            20% { transform: translate(16px, 12px) rotate(1.5deg); }
+            30% { transform: translate(-20px, 10px) rotate(-1deg); }
+            40% { transform: translate(18px, -16px) rotate(1deg); }
+            50% { transform: translate(-12px, 14px) rotate(-0.8deg); }
+            60% { transform: translate(14px, -10px) rotate(0.8deg); }
+            70% { transform: translate(-10px, -8px) rotate(-0.5deg); }
+            80% { transform: translate(8px, 6px) rotate(0.5deg); }
+            90% { transform: translate(-4px, 4px) rotate(0deg); }
+        }
+
+        /* ================= EXPLOSION & BLACKOUT OVERLAY ================= */
+        #explosion-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            pointer-events: none;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: #000000;
+        }
+
+        #explosion-overlay.active {
+            display: flex;
+            pointer-events: all;
+            animation: explosionSequence 3.6s forwards;
+        }
+
+        .shockwave {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fef08a 25%, #f97316 55%, #dc2626 80%, transparent 100%);
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        #explosion-overlay.active .shockwave {
+            animation: expandBlast 1.1s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+        }
+
+        @keyframes expandBlast {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(45);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(80);
+                opacity: 0;
+            }
+        }
+
+        @keyframes explosionSequence {
+            0% { background-color: #ffffff; }
+            8% { background-color: #fde047; }
+            20% { background-color: #ea580c; }
+            32% { background-color: #7f1d1d; }
+            42% { background-color: #000000; }
+            100% { background-color: #000000; }
         }
 
         /* ================= LOADING INTRO SCREEN ================= */
@@ -66,11 +141,13 @@
             margin-bottom: 16px;
         }
 
-       .loader-text {
+        .loader-text {
             font-family: var(--font-mono);
             color: #0369a1;
             font-size: 14px;
             letter-spacing: 2px;
+            text-align: center;
+            padding: 0 16px;
         }
 
         #intro-logo-box {
@@ -87,7 +164,7 @@
             animation: spinAndSettle 1.9s cubic-bezier(0.12, 0.88, 0.22, 1) forwards;
         }
 
-       .intro-caption {
+        .intro-caption {
             margin-top: 18px;
             font-family: var(--font-mono);
             color: #1e293b;
@@ -96,6 +173,7 @@
             letter-spacing: 3px;
             opacity: 0;
             animation: fadeInText 0.6s ease 1.1s forwards;
+            text-align: center;
         }
 
         @keyframes spinLoader {
@@ -148,7 +226,7 @@
             width: 52px;
             height: 52px;
             object-fit: contain;
-            background: #000;
+            background: #e2e8f0;
             border: 1px solid var(--border-color);
             padding: 2px;
         }
@@ -538,11 +616,16 @@
 </head>
 <body>
 
+<!-- ================= VÝBUCH & ČERNO OVERLAY ================= -->
+<div id="explosion-overlay">
+    <div class="shockwave"></div>
+</div>
+
 <!-- ================= ÚVODNÍ LOADING ANIMACE ================= -->
 <div id="intro-overlay">
     <div id="loader-step" style="display:flex; flex-direction:column; align-items:center;">
         <div class="loader-spinner"></div>
-        <div class="loader-text">PŘIPOJOVÁNÍ K INTRANETU KOPIS...</div>
+        <div class="loader-text" id="loader-status-text">PŘIPOJOVÁNÍ K INTRANETU KOPIS...</div>
     </div>
     <div id="intro-logo-box">
         <img id="intro-logo" src="logo_Meyer.png" alt="Republiková policie">
@@ -563,7 +646,7 @@
         <div class="sys-status">
             <div>STAV SÍTĚ: ONLINE (VERZE 2.4)</div>
             <div>FILM: UKLÍZEČ BOMB (2026)</div>
-            <button class="replay-btn" onclick="playIntro()">↻ PŘEHRÁT TRAILER</button>
+            <button class="replay-btn" onclick="playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...')">↻ PŘEHRÁT TRAILER</button>
         </div>
     </div>
 </header>
@@ -668,8 +751,8 @@
                     <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
                     <h3>Zajištěné stopy z místa činu</h3>
                     <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
-                       • Útržek papíru se sériovým číslem modulu.<br>
-                       • Záznam z bezpečnostní kamery (poškozený).</p>
+                    • Útržek papíru se sériovým číslem modulu.<br>
+                    • Záznam z bezpečnostní kamery (poškozený).</p>
                 </div>
             </div>
         </div>
@@ -725,20 +808,20 @@
                 <div class="dossier-card">
                     <h3>MODUL 1: DRÁTY (4 vodiče)</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-                        • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-                        • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-                        • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-                        • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
+                    • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
+                    • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
+                    • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
+                    • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
                     </p>
                 </div>
 
                 <div class="dossier-card">
                     <h3>MODUL 2: TLAČÍTKO</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-                        • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-                        • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-                        • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-                        • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
+                    • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
+                    • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
+                    • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
+                    • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
                     </p>
                 </div>
 
@@ -806,8 +889,9 @@
 
                 <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
 
-                <div style="text-align: center; margin-top: 16px;">
+                <div style="text-align: center; margin-top: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
                     <button class="btn-retro" onclick="initBombGame()">↻ Vygenerovat novou bombu</button>
+                    <button class="btn-retro btn-danger" onclick="triggerExplosionSequence()">[!] Otestovat výbuch</button>
                 </div>
             </div>
         </div>
@@ -821,11 +905,16 @@
 
 <script>
     /* ================= INTRO ANIMACE LOGIKA ================= */
-    function playIntro() {
+    function playIntro(customMessage) {
         const overlay = document.getElementById('intro-overlay');
         const loaderStep = document.getElementById('loader-step');
+        const loaderText = document.getElementById('loader-status-text');
         const logoBox = document.getElementById('intro-logo-box');
         const logoImg = document.getElementById('intro-logo');
+
+        if (customMessage) {
+            loaderText.textContent = customMessage;
+        }
 
         // Reset stavu
         overlay.classList.remove('hidden');
@@ -850,9 +939,73 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-        playIntro();
+        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
         initBombGame();
     });
+
+    /* ================= ZVUKOVÝ EFEKT VÝBUCHU ================= */
+    function playExplosionSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+
+            const bufferSize = ctx.sampleRate * 1.6;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.4));
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900, ctx.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.5);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.9, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.6);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start();
+        } catch (e) {
+            // Ignorováno, pokud prohlížeč zablokuje audio
+        }
+    }
+
+    /* ================= VÝBUCH -> ČERNO -> LOADING ================= */
+    function triggerExplosionSequence() {
+        gameOver = true;
+        clearInterval(timerInterval);
+
+        const explosionOverlay = document.getElementById('explosion-overlay');
+
+        // 1. Výbuch přes celou obrazovku + otřes + zvuk
+        playExplosionSound();
+        document.body.classList.add('screen-shake');
+        explosionOverlay.classList.remove('active');
+        void explosionOverlay.offsetWidth;
+        explosionOverlay.classList.add('active');
+
+        setTimeout(() => {
+            document.body.classList.remove('screen-shake');
+        }, 700);
+
+        // 2. Po výbuchu je tma (#000000) a pak naskočí znovu loading obrazovka
+        setTimeout(() => {
+            initBombGame();
+            playIntro('OBNOVOVÁNÍ SPOJENÍ S INTRANETEM...');
+        }, 3100);
+
+        // 3. Odstranění černé vrstvy výbuchu, jakmile ji zakryje loading
+        setTimeout(() => {
+            explosionOverlay.classList.remove('active');
+        }, 3450);
+    }
 
     /* ================= PŘEPÍNÁNÍ ZÁLOŽEK ================= */
     function openTab(tabId, btnElement) {
@@ -917,7 +1070,8 @@
             timeLeft--;
             updateTimerDisplay();
             if (timeLeft <= 0) {
-                endGame(false, "ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.");
+                setGameMessage("ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.", "#ef4444");
+                triggerExplosionSequence();
             }
         }, 1000);
     }
@@ -936,20 +1090,17 @@
             setGameMessage("CHYBA! " + reason + " (1/2 chyby)", "#f59e0b");
         } else {
             document.getElementById('strike-2').classList.add('active');
-            endGame(false, "PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.");
+            setGameMessage("PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.", "#ef4444");
+            triggerExplosionSequence();
         }
     }
 
     function checkWin() {
         if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
-            endGame(true, "VŠECHNY MODULY ZNEŠKODNĚNY! DOBRÁ PRÁCE, UKLÍZEČI.");
+            gameOver = true;
+            clearInterval(timerInterval);
+            setGameMessage("VŠECHNY MODULY ZNEŠKODNĚNY! DOBRÁ PRÁCE, UKLÍZEČI.", "#22c55e");
         }
-    }
-
-    function endGame(won, msg) {
-        gameOver = true;
-        clearInterval(timerInterval);
-        setGameMessage(msg, won ? "#22c55e" : "#ef4444");
     }
 
     function setGameMessage(text, color) {
