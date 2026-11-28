@@ -4,7 +4,7 @@
     <meta name="google-site-verification" content="RzSGgLh2dp48YoCWrfq6RvWj8L0LQOAItmKyaggvDTw" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INTRANET • POLICIE MEYER | KOPIS</title>
+    <title>KOPIS OS • PLOCHA | POLICIE MEYER</title>
     <style>
         :root {
             --bg-dark: #070b0e;
@@ -30,9 +30,11 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: var(--font-sans);
-            background-image: linear-gradient(rgba(18, 28, 38, 0.3) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(18, 28, 38, 0.3) 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
+                linear-gradient(rgba(18, 28, 38, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 28, 38, 0.35) 1px, transparent 1px);
+            background-size: 100% 100%, 22px 22px, 22px 22px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -118,7 +120,111 @@
             to { opacity: 1; }
         }
 
-        /* ================= TOP HEADER & NAV ================= */
+        /* ================= POČÍTAČOVÁ PLOCHA ================= */
+        .desktop-bar {
+            background: rgba(11, 19, 25, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        .desktop-workspace {
+            flex: 1;
+            padding: 24px;
+            position: relative;
+        }
+
+        .desktop-icons-grid {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            max-height: calc(100vh - 140px);
+            align-content: flex-start;
+            gap: 14px;
+        }
+
+        .desktop-icon {
+            width: 112px;
+            padding: 10px 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        .desktop-icon:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .desktop-icon.featured {
+            border-color: rgba(34, 197, 94, 0.45);
+            background: rgba(34, 197, 94, 0.08);
+        }
+
+        .desktop-icon-glyph {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .desktop-icon-label {
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        /* ================= HLAVNÍ OKNO INTRANETU (MEYER.net) ================= */
+        #intranet-main-window {
+            display: none;
+            position: fixed;
+            top: 52px;
+            left: 140px;
+            width: min(1040px, calc(100vw - 165px));
+            height: min(680px, calc(100vh - 112px));
+            min-width: 360px;
+            min-height: 260px;
+            background: var(--bg-panel);
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.92);
+            z-index: 9940;
+            flex-direction: column;
+        }
+
+        #intranet-main-window.open {
+            display: flex;
+        }
+
+        #intranet-main-window.minimized {
+            display: none;
+        }
+
+        #intranet-main-window.maximized {
+            top: 6px !important;
+            left: 6px !important;
+            width: calc(100vw - 12px) !important;
+            height: calc(100vh - 56px) !important;
+        }
+
+        .intranet-scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
         header {
             background-color: #0b1319;
             border-bottom: 2px solid var(--border-color);
@@ -228,7 +334,6 @@
             box-shadow: inset 0 -3px 0 var(--accent-blue);
         }
 
-        /* ================= MAIN CONTENT ================= */
         main {
             max-width: 1100px;
             width: 100%;
@@ -409,7 +514,8 @@
             cursor: grabbing;
         }
 
-        .app-window.maximized .win-chrome {
+        .app-window.maximized .win-chrome,
+        #intranet-main-window.maximized .win-chrome {
             cursor: default;
         }
 
@@ -478,71 +584,22 @@
             flex: 1;
         }
 
-        /* Úchyty pro ruční změnu velikosti okna */
         .resize-handle {
             position: absolute;
             z-index: 20;
         }
-        .app-window.maximized .resize-handle {
+        .app-window.maximized .resize-handle,
+        #intranet-main-window.maximized .resize-handle {
             display: none;
         }
-        .resize-e {
-            top: 0;
-            right: -4px;
-            width: 8px;
-            height: 100%;
-            cursor: ew-resize;
-        }
-        .resize-w {
-            top: 0;
-            left: -4px;
-            width: 8px;
-            height: 100%;
-            cursor: ew-resize;
-        }
-        .resize-s {
-            left: 0;
-            bottom: -4px;
-            width: 100%;
-            height: 8px;
-            cursor: ns-resize;
-        }
-        .resize-n {
-            left: 0;
-            top: -4px;
-            width: 100%;
-            height: 8px;
-            cursor: ns-resize;
-        }
-        .resize-se {
-            right: -4px;
-            bottom: -4px;
-            width: 16px;
-            height: 16px;
-            cursor: nwse-resize;
-            background: linear-gradient(135deg, transparent 50%, var(--accent-blue) 50%);
-        }
-        .resize-sw {
-            left: -4px;
-            bottom: -4px;
-            width: 14px;
-            height: 14px;
-            cursor: nesw-resize;
-        }
-        .resize-ne {
-            right: -4px;
-            top: -4px;
-            width: 14px;
-            height: 14px;
-            cursor: nesw-resize;
-        }
-        .resize-nw {
-            left: -4px;
-            top: -4px;
-            width: 14px;
-            height: 14px;
-            cursor: nwse-resize;
-        }
+        .resize-e { top: 0; right: -4px; width: 8px; height: 100%; cursor: ew-resize; }
+        .resize-w { top: 0; left: -4px; width: 8px; height: 100%; cursor: ew-resize; }
+        .resize-s { left: 0; bottom: -4px; width: 100%; height: 8px; cursor: ns-resize; }
+        .resize-n { left: 0; top: -4px; width: 100%; height: 8px; cursor: ns-resize; }
+        .resize-se { right: -4px; bottom: -4px; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--accent-blue) 50%); }
+        .resize-sw { left: -4px; bottom: -4px; width: 14px; height: 14px; cursor: nesw-resize; }
+        .resize-ne { right: -4px; top: -4px; width: 14px; height: 14px; cursor: nesw-resize; }
+        .resize-nw { left: -4px; top: -4px; width: 14px; height: 14px; cursor: nwse-resize; }
 
         /* ================= KOMPONENTY BOMBY ================= */
         .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
@@ -671,7 +728,7 @@
 <div id="intro-overlay">
     <div id="loader-step" style="display:flex; flex-direction:column; align-items:center;">
         <div class="loader-spinner"></div>
-        <div class="loader-text" id="loader-status-text">PŘIPOJOVÁNÍ K INTRANETU KOPIS...</div>
+        <div class="loader-text" id="loader-status-text">PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...</div>
     </div>
     <div id="intro-logo-box">
         <img id="intro-logo" src="logo_Meyer.png" alt="Republiková policie">
@@ -679,51 +736,103 @@
     </div>
 </div>
 
-<!-- ================= HLAVIČKA A MENU ================= -->
-<header>
-    <div class="top-bar">
-        <div class="brand">
-            <img src="logo_Meyer.png" alt="Znak stanice">
-            <div class="brand-title">
-                <h1>INTRANET • POLICIE MEYER</h1>
-                <p>● TERMINÁL KOPIS-04 | PŘIHLÁŠEN: MEYER Adámek (ID 000404)</p>
+<!-- ================= POČÍTAČOVÁ PLOCHA ================= -->
+<div class="desktop-bar">
+    <span><strong>KOPIS OS v2.4</strong> • PLOCHA STANICE (MEYER Adámek • ID 000404)</span>
+    <span style="color: var(--text-dim);">Kliknutím na soubor/složku otevřeš okno</span>
+</div>
+
+<div class="desktop-workspace">
+    <div class="desktop-icons-grid">
+        <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
+            <span class="desktop-icon-glyph">🌐</span>
+            <span class="desktop-icon-label">MEYER.net</span>
+        </button>
+        <button type="button" class="desktop-icon" onclick="openAppWindow('zpravodaj')">
+            <span class="desktop-icon-glyph">📁</span>
+            <span class="desktop-icon-label">Zpravodaj</span>
+        </button>
+        <button type="button" class="desktop-icon" onclick="openAppWindow('stanice')">
+            <span class="desktop-icon-glyph">📁</span>
+            <span class="desktop-icon-label">Stanice & Spisy</span>
+        </button>
+        <button type="button" class="desktop-icon" onclick="openAppWindow('videa')">
+            <span class="desktop-icon-glyph">📁</span>
+            <span class="desktop-icon-label">Fotky a Videa</span>
+        </button>
+        <button type="button" class="desktop-icon" onclick="openAppWindow('manualy')">
+            <span class="desktop-icon-glyph">📁</span>
+            <span class="desktop-icon-label">Manuály</span>
+        </button>
+        <button type="button" class="desktop-icon" onclick="openAppWindow('hra')">
+            <span class="desktop-icon-glyph">💣</span>
+            <span class="desktop-icon-label">Tréninková bomba</span>
+        </button>
+    </div>
+</div>
+
+<!-- ================= HLAVNÍ OKNO INTRANETU (MEYER.net) ================= -->
+<div id="intranet-main-window" onmousedown="focusWindowElement('intranet-main-window')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'intranet-main-window')" ondblclick="maximizeIntranetWindow()">
+        <div class="win-url">kopis://meyer.net/intranet</div>
+        <div class="win-controls" onmousedown="event.stopPropagation()">
+            <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeIntranetWindow()">-</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeIntranetWindow()">□</button>
+            <button type="button" class="win-btn close-btn" title="Zavřít MEYER.net" onclick="closeIntranetWindow()">✕</button>
+        </div>
+    </div>
+
+    <div class="intranet-scroll-body">
+        <header>
+            <div class="top-bar">
+                <div class="brand">
+                    <img src="logo_Meyer.png" alt="Znak stanice">
+                    <div class="brand-title">
+                        <h1>INTRANET • POLICIE MEYER</h1>
+                        <p>● TERMINÁL KOPIS-04 | PŘIHLÁŠEN: MEYER Adámek (ID 000404)</p>
+                    </div>
+                </div>
+                <div class="sys-status">
+                    <div>STAV SÍTĚ: ONLINE (VERZE 2.4)</div>
+                    <div>FILM: UKLÍZEČ BOMB (2026)</div>
+                    <button class="replay-btn" onclick="playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...')">↻ PŘEHRÁT TRAILER</button>
+                </div>
             </div>
-        </div>
-        <div class="sys-status">
-            <div>STAV SÍTĚ: ONLINE (VERZE 2.4)</div>
-            <div>FILM: UKLÍZEČ BOMB (2026)</div>
-            <button class="replay-btn" onclick="playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...')">↻ PŘEHRÁT TRAILER</button>
-        </div>
-    </div>
-</header>
+        </header>
 
-<nav>
-    <div class="nav-inner">
-        <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
-        <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
-        <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
-        <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuály</button>
-        <button type="button" class="nav-btn" onclick="openAppWindow('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
-    </div>
-</nav>
+        <nav>
+            <div class="nav-inner">
+                <button type="button" class="nav-btn active" onclick="openAppWindow('zpravodaj', this)">Policejní zpravodaj</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('stanice', this)">Stanice & Podezřelí</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('videa', this)">Fotky a Videa</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('manualy', this)">Manuály</button>
+                <button type="button" class="nav-btn" onclick="openAppWindow('hra', this)" style="color: #fca5a5;">[!] Tréninková bomba</button>
+            </div>
+        </nav>
 
-<main>
-    <div class="panel">
-        <div class="panel-header">
-            <h2>Pracovní plocha stanice KOPIS</h2>
-            <span class="tag tag-green">Multi-window režim</span>
-        </div>
-        <p>Každé tlačítko v horním menu otevírá samostatné okno. Můžeš je <strong>chytit za horní lištu a přesouvat</strong> po obrazovce, <strong>tahat za okraje nebo pravý dolní roh</strong> pro změnu velikosti, minimalizovat na dolní lištu (<code>-</code>), roztáhnout (<code>□</code>) nebo zavřít (<code>✕</code>).</p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-retro" onclick="openAppWindow('manualy')">📖 Otevřít Manuály</button>
-            <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít Tréninkovou bombu</button>
-        </div>
+        <main>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Vítejte v síti MEYER.net</h2>
+                    <span class="tag tag-green">Status: Připojeno</span>
+                </div>
+                <p>Zvol libovolnou sekci v horním menu nebo na ploše. Každá sekce se otevře ve vlastním okně s tlačítky <code>←</code>, <code>→</code>, <code>-</code>, <code>□</code> a <code>✕</code> — můžeš jimi hýbat, měnit jejich velikost i skládat na dolní lištu.</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn-retro" onclick="openAppWindow('manualy')">📖 Otevřít Manuály</button>
+                    <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít Tréninkovou bombu</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
+        </footer>
     </div>
-</main>
+</div>
 
 <!-- ================= OKNO 1: POLICEJNÍ ZPRAVODAJ ================= -->
-<div class="app-window" id="win-zpravodaj" onmousedown="focusAppWindow('zpravodaj')">
-    <div class="win-chrome" onmousedown="startDragWindow(event, 'zpravodaj')" ondblclick="maximizeAppWindow('zpravodaj')">
+<div class="app-window" id="win-zpravodaj" onmousedown="focusWindowElement('win-zpravodaj')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'win-zpravodaj')" ondblclick="maximizeAppWindow('win-zpravodaj')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-zpravodaj" onclick="winBack('zpravodaj')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-zpravodaj" onclick="winForward('zpravodaj')" disabled>→</button>
@@ -731,7 +840,7 @@
         <div class="win-url" id="url-zpravodaj">kopis://intranet/zpravodaj</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('zpravodaj')">-</button>
-            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('zpravodaj')">□</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('win-zpravodaj')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('zpravodaj')">✕</button>
         </div>
     </div>
@@ -765,8 +874,8 @@
 </div>
 
 <!-- ================= OKNO 2: STANICE & PODEZŘELÍ ================= -->
-<div class="app-window" id="win-stanice" onmousedown="focusAppWindow('stanice')">
-    <div class="win-chrome" onmousedown="startDragWindow(event, 'stanice')" ondblclick="maximizeAppWindow('stanice')">
+<div class="app-window" id="win-stanice" onmousedown="focusWindowElement('win-stanice')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'win-stanice')" ondblclick="maximizeAppWindow('win-stanice')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-stanice" onclick="winBack('stanice')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-stanice" onclick="winForward('stanice')" disabled>→</button>
@@ -833,8 +942,8 @@
 </div>
 
 <!-- ================= OKNO 3: FOTKY A VIDEA ================= -->
-<div class="app-window" id="win-videa" onmousedown="focusAppWindow('videa')">
-    <div class="win-chrome" onmousedown="startDragWindow(event, 'videa')" ondblclick="maximizeAppWindow('videa')">
+<div class="app-window" id="win-videa" onmousedown="focusWindowElement('win-videa')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'win-videa')" ondblclick="maximizeAppWindow('win-videa')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-videa" onclick="winBack('videa')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-videa" onclick="winForward('videa')" disabled>→</button>
@@ -875,8 +984,8 @@
 </div>
 
 <!-- ================= OKNO 4: MANUÁLY ================= -->
-<div class="app-window" id="win-manualy" onmousedown="focusAppWindow('manualy')">
-    <div class="win-chrome" onmousedown="startDragWindow(event, 'manualy')" ondblclick="maximizeAppWindow('manualy')">
+<div class="app-window" id="win-manualy" onmousedown="focusWindowElement('win-manualy')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'win-manualy')" ondblclick="maximizeAppWindow('win-manualy')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-manualy" onclick="winBack('manualy')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-manualy" onclick="winForward('manualy')" disabled>→</button>
@@ -974,8 +1083,8 @@
 </div>
 
 <!-- ================= OKNO 5: TRÉNINKOVÁ BOMBA ================= -->
-<div class="app-window" id="win-hra" onmousedown="focusAppWindow('hra')">
-    <div class="win-chrome" onmousedown="startDragWindow(event, 'hra')" ondblclick="maximizeAppWindow('hra')">
+<div class="app-window" id="win-hra" onmousedown="focusWindowElement('win-hra')">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'win-hra')" ondblclick="maximizeAppWindow('win-hra')">
         <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-hra" onclick="winBack('hra')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-hra" onclick="winForward('hra')" disabled>→</button>
@@ -1059,18 +1168,15 @@
     </div>
 </div>
 
-<!-- ================= DOLNÍ LIŠTA OKEN ================= -->
+<!-- ================= DOLNÍ LIŠTA SYSTÉMU ================= -->
 <div class="system-taskbar" id="system-taskbar">
-    <button type="button" class="taskbar-pill" id="pill-zpravodaj" onclick="restoreOrFocusWindow('zpravodaj')">📰 Zpravodaj</button>
-    <button type="button" class="taskbar-pill" id="pill-stanice" onclick="restoreOrFocusWindow('stanice')">🏛 Stanice</button>
-    <button type="button" class="taskbar-pill" id="pill-videa" onclick="restoreOrFocusWindow('videa')">🎬 Fotky a Videa</button>
-    <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📖 Manuály</button>
+    <button type="button" class="taskbar-pill" id="pill-intranet-main-window" onclick="restoreOrFocusIntranet()">🌐 MEYER.net</button>
+    <button type="button" class="taskbar-pill" id="pill-zpravodaj" onclick="restoreOrFocusWindow('zpravodaj')">📁 Zpravodaj</button>
+    <button type="button" class="taskbar-pill" id="pill-stanice" onclick="restoreOrFocusWindow('stanice')">📁 Stanice</button>
+    <button type="button" class="taskbar-pill" id="pill-videa" onclick="restoreOrFocusWindow('videa')">📁 Fotky a Videa</button>
+    <button type="button" class="taskbar-pill" id="pill-manualy" onclick="restoreOrFocusWindow('manualy')">📁 Manuály</button>
     <button type="button" class="taskbar-pill" id="pill-hra" onclick="restoreOrFocusWindow('hra')">💣 Bomba <span id="pill-hra-clock"></span></button>
 </div>
-
-<footer>
-    REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
-</footer>
 
 <script>
     /* ================= INTRO ================= */
@@ -1101,7 +1207,7 @@
         }, 3400);
     }
 
-    /* ================= SPRÁVA OKEN + DRAG & RESIZE ================= */
+    /* ================= PLOCHA + OKNA + DRAG & RESIZE ================= */
     const WIN_KEYS = ['zpravodaj', 'stanice', 'videa', 'manualy', 'hra'];
     let topZ = 9955;
     let cascadeCount = 0;
@@ -1116,15 +1222,89 @@
         };
     });
 
+    const intranetState = {
+        open: false,
+        minimized: false,
+        positioned: false
+    };
+
+    function focusWindowElement(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        topZ++;
+        el.style.zIndex = String(topZ);
+    }
+
+    function openIntranetWindow() {
+        const el = document.getElementById('intranet-main-window');
+        if (!el) return;
+        if (!intranetState.positioned) {
+            const w = Math.min(1020, window.innerWidth - 150);
+            const h = Math.min(660, window.innerHeight - 110);
+            const l = Math.max(120, Math.min(136, window.innerWidth - w - 12));
+            const t = Math.max(46, Math.min(52, window.innerHeight - h - 54));
+            el.style.width = `${w}px`;
+            el.style.height = `${h}px`;
+            el.style.left = `${l}px`;
+            el.style.top = `${t}px`;
+            intranetState.positioned = true;
+        }
+        intranetState.open = true;
+        intranetState.minimized = false;
+        el.classList.remove('minimized');
+        el.classList.add('open');
+        focusWindowElement('intranet-main-window');
+        syncTaskbarAndNav();
+    }
+
+    function minimizeIntranetWindow() {
+        const el = document.getElementById('intranet-main-window');
+        if (!el || !intranetState.open) return;
+        intranetState.minimized = true;
+        el.classList.remove('maximized');
+        el.classList.add('minimized');
+        syncTaskbarAndNav();
+    }
+
+    function restoreOrFocusIntranet() {
+        const el = document.getElementById('intranet-main-window');
+        if (!el || !intranetState.open) return;
+        if (intranetState.minimized) {
+            intranetState.minimized = false;
+            el.classList.remove('minimized');
+            el.classList.add('open');
+        }
+        focusWindowElement('intranet-main-window');
+        syncTaskbarAndNav();
+    }
+
+    function maximizeIntranetWindow() {
+        const el = document.getElementById('intranet-main-window');
+        if (!el || !intranetState.open) return;
+        if (intranetState.minimized) restoreOrFocusIntranet();
+        el.classList.toggle('maximized');
+        focusWindowElement('intranet-main-window');
+    }
+
+    function closeIntranetWindow() {
+        const el = document.getElementById('intranet-main-window');
+        if (!el) return;
+        intranetState.open = false;
+        intranetState.minimized = false;
+        el.classList.remove('open', 'minimized', 'maximized');
+        syncTaskbarAndNav();
+    }
+
     function attachResizeHandles() {
         const dirs = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
-        WIN_KEYS.forEach(key => {
-            const win = document.getElementById(`win-${key}`);
+        const allWinIds = ['intranet-main-window', ...WIN_KEYS.map(k => `win-${k}`)];
+        allWinIds.forEach(winId => {
+            const win = document.getElementById(winId);
             if (!win) return;
             dirs.forEach(dir => {
                 const h = document.createElement('div');
                 h.className = `resize-handle resize-${dir}`;
-                h.onmousedown = (e) => startResizeWindow(e, key, dir);
+                h.onmousedown = (e) => startResizeWindow(e, winId, dir);
                 win.appendChild(h);
             });
         });
@@ -1133,11 +1313,11 @@
     let dragCtx = null;
     let resizeCtx = null;
 
-    function startDragWindow(e, key) {
+    function startDragWindow(e, winId) {
         if (e.button !== 0) return;
-        const win = document.getElementById(`win-${key}`);
+        const win = document.getElementById(winId);
         if (!win || win.classList.contains('maximized')) return;
-        focusAppWindow(key);
+        focusWindowElement(winId);
         const rect = win.getBoundingClientRect();
         dragCtx = {
             win,
@@ -1148,11 +1328,11 @@
         e.preventDefault();
     }
 
-    function startResizeWindow(e, key, dir) {
+    function startResizeWindow(e, winId, dir) {
         if (e.button !== 0) return;
-        const win = document.getElementById(`win-${key}`);
+        const win = document.getElementById(winId);
         if (!win || win.classList.contains('maximized')) return;
-        focusAppWindow(key);
+        focusWindowElement(winId);
         const rect = win.getBoundingClientRect();
         resizeCtx = {
             win,
@@ -1226,6 +1406,12 @@
     });
 
     function syncTaskbarAndNav() {
+        const netPill = document.getElementById('pill-intranet-main-window');
+        if (netPill) {
+            netPill.classList.toggle('visible', intranetState.open);
+            netPill.classList.toggle('active', intranetState.open && !intranetState.minimized);
+        }
+
         WIN_KEYS.forEach(k => {
             const pill = document.getElementById(`pill-${k}`);
             const st = winState[k];
@@ -1255,13 +1441,6 @@
         });
     }
 
-    function focusAppWindow(key) {
-        const el = document.getElementById(`win-${key}`);
-        if (!el) return;
-        topZ++;
-        el.style.zIndex = String(topZ);
-    }
-
     function openAppWindow(key, navBtn) {
         if (navBtn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1275,8 +1454,8 @@
             cascadeCount++;
             const initW = Math.min(900, window.innerWidth - 32);
             const initH = Math.min(580, window.innerHeight - 130);
-            const initL = Math.max(12, Math.min(48 + offset, window.innerWidth - initW - 12));
-            const initT = Math.max(56, Math.min(68 + offset, window.innerHeight - initH - 56));
+            const initL = Math.max(12, Math.min(54 + offset, window.innerWidth - initW - 12));
+            const initT = Math.max(52, Math.min(68 + offset, window.innerHeight - initH - 56));
             el.style.width = `${initW}px`;
             el.style.height = `${initH}px`;
             el.style.left = `${initL}px`;
@@ -1288,7 +1467,7 @@
         winState[key].minimized = false;
         el.classList.remove('minimized');
         el.classList.add('open');
-        focusAppWindow(key);
+        focusWindowElement(`win-${key}`);
         if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
         syncTaskbarAndNav();
     }
@@ -1309,11 +1488,9 @@
             winState[key].minimized = false;
             el.classList.remove('minimized');
             el.classList.add('open');
-            focusAppWindow(key);
             if (key === 'hra') applyHraPage(winState.hra.history[winState.hra.idx]);
-        } else {
-            focusAppWindow(key);
         }
+        focusWindowElement(`win-${key}`);
         syncTaskbarAndNav();
     }
 
@@ -1322,7 +1499,7 @@
         if (!el || !winState[key].open) return;
         if (winState[key].minimized) restoreOrFocusWindow(key);
         el.classList.toggle('maximized');
-        focusAppWindow(key);
+        focusWindowElement(`win-${key}`);
     }
 
     function closeAppWindow(key) {
@@ -1431,7 +1608,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         attachResizeHandles();
-        playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
+        playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
         renderLevelButtons();
         syncTaskbarAndNav();
     });
