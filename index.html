@@ -184,6 +184,59 @@
             color: var(--accent-green);
         }
 
+        /* ================= VÝHRUŽNÁ ZPRÁVA OD MEYERA ================= */
+        #meyer-threat-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 4, 4, 0.86);
+            z-index: 10095;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #meyer-threat-modal.active {
+            display: flex;
+        }
+
+        .threat-box {
+            width: min(490px, 100%);
+            background: #14080a;
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.95);
+            padding: 22px;
+            font-family: var(--font-mono);
+        }
+
+        .threat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #7f1d1d;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            color: #fca5a5;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .threat-sender {
+            font-size: 12px;
+            color: var(--accent-amber);
+            margin-bottom: 10px;
+        }
+
+        .threat-text {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #fee2e2;
+            background: #090304;
+            border: 1px solid #450a0a;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
         /* ================= VIRTUÁLNÍ PLOCHA ================= */
         .desktop-bar {
             background: rgba(11, 19, 25, 0.9);
@@ -200,40 +253,33 @@
 
         .desktop-workspace {
             flex: 1;
-            padding: 24px;
             position: relative;
-        }
-
-        .desktop-icons-grid {
-            display: flex;
-            flex-direction: column;
-            flex-wrap: wrap;
-            max-height: calc(100vh - 140px);
-            align-content: flex-start;
-            gap: 14px;
+            min-height: calc(100vh - 90px);
+            overflow: hidden;
         }
 
         .desktop-icon {
-            width: 116px;
-            padding: 12px 8px;
+            position: absolute;
+            width: 112px;
+            padding: 10px 8px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-main);
             font-family: var(--font-mono);
             font-size: 11px;
             text-align: center;
-            cursor: pointer;
+            cursor: grab;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 6px;
             user-select: none;
-            animation: iconPopIn 0.35s ease;
+            z-index: 10;
+            transition: background 0.12s, border-color 0.12s, transform 0.12s;
         }
 
-        @keyframes iconPopIn {
-            0% { transform: scale(0.75); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        .desktop-icon:active {
+            cursor: grabbing;
         }
 
         .desktop-icon:hover {
@@ -256,14 +302,34 @@
             background: rgba(245, 158, 11, 0.08);
         }
 
+        .desktop-icon.trash-icon {
+            border-color: rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .desktop-icon.trash-drop-target {
+            border-color: var(--accent-red) !important;
+            background: rgba(239, 68, 68, 0.25) !important;
+            transform: scale(1.08);
+        }
+
+        .desktop-icon.dragging {
+            z-index: 50;
+            opacity: 0.9;
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.18);
+        }
+
         .desktop-icon-glyph {
             font-size: 34px;
             line-height: 1;
+            pointer-events: none;
         }
 
         .desktop-icon-label {
             word-break: break-word;
             line-height: 1.3;
+            pointer-events: none;
         }
 
         /* ================= HLAVNÍ OKNO INTRANETU (MEYER.net) ================= */
@@ -271,9 +337,9 @@
             display: none;
             position: fixed;
             top: 52px;
-            left: 140px;
-            width: min(1040px, calc(100vw - 165px));
-            height: min(680px, calc(100vh - 112px));
+            left: 160px;
+            width: min(1020px, calc(100vw - 185px));
+            height: min(660px, calc(100vh - 112px));
             min-width: 360px;
             min-height: 260px;
             background: var(--bg-panel);
@@ -814,6 +880,23 @@
     </div>
 </div>
 
+<!-- ================= VÝHRUŽNÁ ZPRÁVA OD ŠÉFA MEYERA ================= -->
+<div id="meyer-threat-modal">
+    <div class="threat-box">
+        <div class="threat-header">
+            <span>⚠ VAROVÁNÍ SYSTÉMU KOPIS-04</span>
+            <span>KÓD: MEYER-000102</span>
+        </div>
+        <div class="threat-sender">OD: Žitoslav Meyer (Náčelník stanice • ID 000102)</div>
+        <div class="threat-text">
+            „Co si to dovoluješ, Meyere?! Pokusit se hodit <strong>MEYER.net</strong> do koše?! Bez téhle sítě nefunguje půlka stanice ani hlášení! Jestli se ještě jednou dotkneš ikony MEYER.net a zkusíš ji vyhodit, půjdeš na noční směny do sklepa u archivu na měsíc bez příplatku!“
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-retro btn-danger" onclick="closeMeyerThreat()">Rozumím, náčelníku</button>
+        </div>
+    </div>
+</div>
+
 <!-- ================= ANIMACE STAHOVÁNÍ NA VIRTUÁLNÍ PLOCHU ================= -->
 <div id="web-download-overlay">
     <div class="dl-modal">
@@ -847,16 +930,11 @@
 <!-- ================= VIRTUÁLNÍ PLOCHA ================= -->
 <div class="desktop-bar">
     <span><strong>KOPIS OS v2.4</strong> • VIRTUÁLNÍ PLOCHA STANICE (MEYER Adámek • ID 000404)</span>
-    <span style="color: var(--text-dim);">Kliknutím otevřeš aplikaci nebo dokument na ploše</span>
+    <span style="color: var(--text-dim);">Přesouvej ikony myší • Hozením na Koš odinstaluješ</span>
 </div>
 
-<div class="desktop-workspace">
-    <div class="desktop-icons-grid" id="desktop-icons-grid">
-        <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
-            <span class="desktop-icon-glyph">🌐</span>
-            <span class="desktop-icon-label">MEYER.net</span>
-        </button>
-    </div>
+<div class="desktop-workspace" id="desktop-workspace">
+    <div id="desktop-icons-container"></div>
 </div>
 
 <!-- ================= HLAVNÍ OKNO INTRANETU (MEYER.net) ================= -->
@@ -904,7 +982,7 @@
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol záložku v horním menu nebo stáhni aplikaci a dokument manuálu na virtuální plochu.</p>
+                <p>Zvol záložku v horním menu nebo stáhni aplikaci a dokument manuálu na virtuální plochu. Věci na ploše můžeš přesouvat myší a vyhozením do Koše je odinstalovat.</p>
             </div>
 
             <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA -->
@@ -950,7 +1028,7 @@
         <div class="win-url" id="url-zpravodaj">kopis://intranet/zpravodaj</div>
         <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('zpravodaj')">-</button>
-            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('win-zpravodaj')">□</button>
+            <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('zpravodaj')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('zpravodaj')">✕</button>
         </div>
     </div>
@@ -1287,9 +1365,17 @@
 </div>
 
 <script>
-    /* ================= IKONY NA VIRTUÁLNÍ PLOŠE + ANIMACE STAHOVÁNÍ ================= */
+    /* ================= VIRTUÁLNÍ PLOCHA: IKONY, PŘESOUVÁNÍ MYŠÍ A KOŠ ================= */
     const DESKTOP_ITEMS_KEY = "meyer_kopis_desktop_items";
+    const DESKTOP_POS_KEY = "meyer_kopis_desktop_positions";
     let isDownloadingToDesktop = false;
+
+    const DEFAULT_POSITIONS = {
+        net:    { left: 22, top: 22 },
+        bomb:   { left: 22, top: 126 },
+        manual: { left: 22, top: 230 },
+        trash:  { left: 22, top: 350 }
+    };
 
     function loadDesktopItems() {
         try {
@@ -1304,41 +1390,219 @@
         localStorage.setItem(DESKTOP_ITEMS_KEY, JSON.stringify(items));
     }
 
+    function loadDesktopPositions() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(DESKTOP_POS_KEY) || "{}");
+            return (raw && typeof raw === 'object') ? raw : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveDesktopPositions(pos) {
+        localStorage.setItem(DESKTOP_POS_KEY, JSON.stringify(pos));
+    }
+
+    function getIconPosition(key) {
+        const saved = loadDesktopPositions();
+        const fallback = DEFAULT_POSITIONS[key] || { left: 22, top: 22 };
+        const x = (saved[key] && typeof saved[key].left === 'number') ? saved[key].left : fallback.left;
+        const y = (saved[key] && typeof saved[key].top === 'number') ? saved[key].top : fallback.top;
+        return clampDesktopPos(x, y);
+    }
+
+    function clampDesktopPos(x, y) {
+        const ws = document.getElementById('desktop-workspace');
+        const maxX = Math.max(8, (ws ? ws.clientWidth : window.innerWidth) - 122);
+        const maxY = Math.max(8, (ws ? ws.clientHeight : (window.innerHeight - 96)) - 102);
+        return {
+            left: Math.min(Math.max(8, x), maxX),
+            top: Math.min(Math.max(8, y), maxY)
+        };
+    }
+
+    function openMeyerThreat() {
+        document.getElementById('meyer-threat-modal').classList.add('active');
+    }
+
+    function closeMeyerThreat() {
+        document.getElementById('meyer-threat-modal').classList.remove('active');
+    }
+
+    function uninstallDesktopItem(itemKey) {
+        if (itemKey === 'net') {
+            openMeyerThreat();
+            return;
+        }
+        const items = loadDesktopItems().filter(x => x !== itemKey);
+        saveDesktopItems(items);
+        if (itemKey === 'manual') {
+            closeAppWindow('manualy');
+        }
+        renderDesktopIcons();
+    }
+
+    let desktopDrag = null;
+
+    function attachDesktopDrag(el, itemKey, onClickAction) {
+        el.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            const rect = el.getBoundingClientRect();
+            desktopDrag = {
+                el,
+                itemKey,
+                onClickAction,
+                startX: e.clientX,
+                startY: e.clientY,
+                offsetX: e.clientX - rect.left,
+                offsetY: e.clientY - rect.top,
+                moved: false
+            };
+            el.classList.add('dragging');
+            document.body.style.userSelect = 'none';
+            e.preventDefault();
+        });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+        if (!desktopDrag) return;
+        const dx = Math.abs(e.clientX - desktopDrag.startX);
+        const dy = Math.abs(e.clientY - desktopDrag.startY);
+        if (dx > 4 || dy > 4) {
+            desktopDrag.moved = true;
+        }
+        const ws = document.getElementById('desktop-workspace');
+        const wsRect = ws ? ws.getBoundingClientRect() : { left: 0, top: 0 };
+        const clamped = clampDesktopPos(
+            e.clientX - wsRect.left - desktopDrag.offsetX,
+            e.clientY - wsRect.top - desktopDrag.offsetY
+        );
+        desktopDrag.el.style.left = `${clamped.left}px`;
+        desktopDrag.el.style.top = `${clamped.top}px`;
+
+        const trashEl = document.getElementById('desktop-trash-icon');
+        if (trashEl && desktopDrag.itemKey !== 'trash') {
+            const dragRect = desktopDrag.el.getBoundingClientRect();
+            const trashRect = trashEl.getBoundingClientRect();
+            const overTrash = !(
+                dragRect.right < trashRect.left ||
+                dragRect.left > trashRect.right ||
+                dragRect.bottom < trashRect.top ||
+                dragRect.top > trashRect.bottom
+            );
+            trashEl.classList.toggle('trash-drop-target', overTrash);
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (!desktopDrag) return;
+        const ctx = desktopDrag;
+        desktopDrag = null;
+        document.body.style.userSelect = '';
+        ctx.el.classList.remove('dragging');
+
+        const trashEl = document.getElementById('desktop-trash-icon');
+        let droppedOnTrash = false;
+        if (trashEl && ctx.itemKey !== 'trash') {
+            const dragRect = ctx.el.getBoundingClientRect();
+            const trashRect = trashEl.getBoundingClientRect();
+            droppedOnTrash = !(
+                dragRect.right < trashRect.left ||
+                dragRect.left > trashRect.right ||
+                dragRect.bottom < trashRect.top ||
+                dragRect.top > trashRect.bottom
+            );
+            trashEl.classList.remove('trash-drop-target');
+        }
+
+        if (droppedOnTrash && ctx.moved) {
+            const pos = loadDesktopPositions();
+            if (pos[ctx.itemKey]) {
+                pos[ctx.itemKey] = DEFAULT_POSITIONS[ctx.itemKey] || { left: 22, top: 22 };
+                saveDesktopPositions(pos);
+            }
+            uninstallDesktopItem(ctx.itemKey);
+            return;
+        }
+
+        if (ctx.moved) {
+            const pos = loadDesktopPositions();
+            pos[ctx.itemKey] = {
+                left: parseInt(ctx.el.style.left, 10) || 0,
+                top: parseInt(ctx.el.style.top, 10) || 0
+            };
+            saveDesktopPositions(pos);
+        } else if (typeof ctx.onClickAction === 'function') {
+            ctx.onClickAction();
+        }
+    });
+
     function renderDesktopIcons() {
-        const grid = document.getElementById('desktop-icons-grid');
-        if (!grid) return;
+        const container = document.getElementById('desktop-icons-container');
+        if (!container) return;
         const items = loadDesktopItems();
+        container.innerHTML = '';
 
-        grid.innerHTML = `
-            <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
-                <span class="desktop-icon-glyph">🌐</span>
-                <span class="desktop-icon-label">MEYER.net</span>
-            </button>
+        // 1. MEYER.net (nelze vyhodit do koše - výhrůžka od šéfa Meyera)
+        const netBtn = document.createElement('button');
+        netBtn.type = 'button';
+        netBtn.className = 'desktop-icon featured';
+        const netPos = getIconPosition('net');
+        netBtn.style.left = `${netPos.left}px`;
+        netBtn.style.top = `${netPos.top}px`;
+        netBtn.innerHTML = `
+            <span class="desktop-icon-glyph">🌐</span>
+            <span class="desktop-icon-label">MEYER.net</span>
         `;
+        attachDesktopDrag(netBtn, 'net', () => openIntranetWindow());
+        container.appendChild(netBtn);
 
+        // 2. Nainstalovaná Tréninková bomba
         if (items.includes('bomb')) {
             const bombBtn = document.createElement('button');
             bombBtn.type = 'button';
             bombBtn.className = 'desktop-icon installed-bomb';
-            bombBtn.onclick = () => openAppWindow('hra');
+            const bombPos = getIconPosition('bomb');
+            bombBtn.style.left = `${bombPos.left}px`;
+            bombBtn.style.top = `${bombPos.top}px`;
             bombBtn.innerHTML = `
                 <span class="desktop-icon-glyph">💣</span>
                 <span class="desktop-icon-label">Tréninková bomba</span>
             `;
-            grid.appendChild(bombBtn);
+            attachDesktopDrag(bombBtn, 'bomb', () => openAppWindow('hra'));
+            container.appendChild(bombBtn);
         }
 
+        // 3. Stažený dokument Manuál
         if (items.includes('manual')) {
             const manualBtn = document.createElement('button');
             manualBtn.type = 'button';
             manualBtn.className = 'desktop-icon installed-manual';
-            manualBtn.onclick = () => openAppWindow('manualy');
+            const manualPos = getIconPosition('manual');
+            manualBtn.style.left = `${manualPos.left}px`;
+            manualBtn.style.top = `${manualPos.top}px`;
             manualBtn.innerHTML = `
                 <span class="desktop-icon-glyph">📄</span>
                 <span class="desktop-icon-label">Manuál</span>
             `;
-            grid.appendChild(manualBtn);
+            attachDesktopDrag(manualBtn, 'manual', () => openAppWindow('manualy'));
+            container.appendChild(manualBtn);
         }
+
+        // 4. Koš na ploše
+        const trashBtn = document.createElement('button');
+        trashBtn.type = 'button';
+        trashBtn.id = 'desktop-trash-icon';
+        trashBtn.className = 'desktop-icon trash-icon';
+        const trashPos = getIconPosition('trash');
+        trashBtn.style.left = `${trashPos.left}px`;
+        trashBtn.style.top = `${trashPos.top}px`;
+        trashBtn.innerHTML = `
+            <span class="desktop-icon-glyph">🗑</span>
+            <span class="desktop-icon-label">Koš</span>
+        `;
+        attachDesktopDrag(trashBtn, 'trash', null);
+        container.appendChild(trashBtn);
 
         const btnBomb = document.getElementById('btn-install-bomb');
         if (btnBomb) {
@@ -1467,9 +1731,9 @@
         const el = document.getElementById('intranet-main-window');
         if (!el) return;
         if (!intranetState.positioned) {
-            const w = Math.min(1020, window.innerWidth - 150);
-            const h = Math.min(660, window.innerHeight - 110);
-            const l = Math.max(120, Math.min(136, window.innerWidth - w - 12));
+            const w = Math.min(1000, window.innerWidth - 170);
+            const h = Math.min(650, window.innerHeight - 110);
+            const l = Math.max(142, Math.min(156, window.innerWidth - w - 12));
             const t = Math.max(46, Math.min(52, window.innerHeight - h - 54));
             el.style.width = `${w}px`;
             el.style.height = `${h}px`;
@@ -1684,7 +1948,7 @@
             cascadeCount++;
             const initW = Math.min(900, window.innerWidth - 32);
             const initH = Math.min(580, window.innerHeight - 130);
-            const initL = Math.max(12, Math.min(54 + offset, window.innerWidth - initW - 12));
+            const initL = Math.max(12, Math.min(148 + offset, window.innerWidth - initW - 12));
             const initT = Math.max(52, Math.min(68 + offset, window.innerHeight - initH - 56));
             el.style.width = `${initW}px`;
             el.style.height = `${initH}px`;
