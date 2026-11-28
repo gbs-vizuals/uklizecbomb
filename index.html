@@ -278,13 +278,13 @@
 
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 18px;
         }
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 16px;
         }
 
@@ -361,18 +361,19 @@
             color: var(--text-dim);
         }
 
-        /* ================= OKNA PROHLÍŽEČE PRO KAŽDÉ TLAČÍTKO ================= */
+        /* ================= PŘETAHOVATELNÁ A ZVĚTŠOVACÍ OKNA ================= */
         .app-window {
             display: none;
             position: fixed;
-            top: 64px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(1020px, 94vw);
-            max-height: calc(100vh - 116px);
+            top: 70px;
+            left: 60px;
+            width: min(920px, calc(100vw - 32px));
+            height: min(600px, calc(100vh - 130px));
+            min-width: 340px;
+            min-height: 240px;
             background: var(--bg-panel);
             border: 2px solid var(--accent-blue);
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.92);
             z-index: 9950;
             flex-direction: column;
         }
@@ -386,12 +387,10 @@
         }
 
         .app-window.maximized {
-            top: 8px;
-            left: 8px;
-            transform: none;
-            width: calc(100vw - 16px);
-            max-height: calc(100vh - 58px);
-            height: calc(100vh - 58px);
+            top: 6px !important;
+            left: 6px !important;
+            width: calc(100vw - 12px) !important;
+            height: calc(100vh - 56px) !important;
         }
 
         .win-chrome {
@@ -401,8 +400,17 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
             font-family: var(--font-mono);
+            cursor: grab;
+            user-select: none;
+        }
+
+        .win-chrome:active {
+            cursor: grabbing;
+        }
+
+        .app-window.maximized .win-chrome {
+            cursor: default;
         }
 
         .win-arrows {
@@ -448,7 +456,7 @@
 
         .win-url {
             flex: 1;
-            min-width: 170px;
+            min-width: 120px;
             background: #060a0d;
             border: 1px solid var(--border-color);
             color: var(--accent-green);
@@ -470,8 +478,74 @@
             flex: 1;
         }
 
+        /* Úchyty pro ruční změnu velikosti okna */
+        .resize-handle {
+            position: absolute;
+            z-index: 20;
+        }
+        .app-window.maximized .resize-handle {
+            display: none;
+        }
+        .resize-e {
+            top: 0;
+            right: -4px;
+            width: 8px;
+            height: 100%;
+            cursor: ew-resize;
+        }
+        .resize-w {
+            top: 0;
+            left: -4px;
+            width: 8px;
+            height: 100%;
+            cursor: ew-resize;
+        }
+        .resize-s {
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 8px;
+            cursor: ns-resize;
+        }
+        .resize-n {
+            left: 0;
+            top: -4px;
+            width: 100%;
+            height: 8px;
+            cursor: ns-resize;
+        }
+        .resize-se {
+            right: -4px;
+            bottom: -4px;
+            width: 16px;
+            height: 16px;
+            cursor: nwse-resize;
+            background: linear-gradient(135deg, transparent 50%, var(--accent-blue) 50%);
+        }
+        .resize-sw {
+            left: -4px;
+            bottom: -4px;
+            width: 14px;
+            height: 14px;
+            cursor: nesw-resize;
+        }
+        .resize-ne {
+            right: -4px;
+            top: -4px;
+            width: 14px;
+            height: 14px;
+            cursor: nesw-resize;
+        }
+        .resize-nw {
+            left: -4px;
+            top: -4px;
+            width: 14px;
+            height: 14px;
+            cursor: nwse-resize;
+        }
+
         /* ================= KOMPONENTY BOMBY ================= */
-        .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+        .levels-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
         .level-btn-card { background: #0b131a; border: 2px solid var(--border-color); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
         .level-btn-card.unlocked { border-color: var(--accent-blue); }
         .level-btn-card.completed { border-color: var(--accent-green); background: #0b1812; }
@@ -639,9 +713,9 @@
             <h2>Pracovní plocha stanice KOPIS</h2>
             <span class="tag tag-green">Multi-window režim</span>
         </div>
-        <p>Každé tlačítko v horním menu otevírá samostatné prohlížečové okno s tlačítky <code>←</code>, <code>→</code>, <code>-</code> (na dolní lištu), <code>□</code> (celá obrazovka) a <code>✕</code> (zavření okna). Můžeš mít otevřeno více oken najednou a přepínat je dole na liště.</p>
+        <p>Každé tlačítko v horním menu otevírá samostatné okno. Můžeš je <strong>chytit za horní lištu a přesouvat</strong> po obrazovce, <strong>tahat za okraje nebo pravý dolní roh</strong> pro změnu velikosti, minimalizovat na dolní lištu (<code>-</code>), roztáhnout (<code>□</code>) nebo zavřít (<code>✕</code>).</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-retro" onclick="openAppWindow('videa')">🎬 Otevřít Fotky a Videa v okně</button>
+            <button type="button" class="btn-retro" onclick="openAppWindow('manualy')">📖 Otevřít Manuály</button>
             <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít Tréninkovou bombu</button>
         </div>
     </div>
@@ -649,13 +723,13 @@
 
 <!-- ================= OKNO 1: POLICEJNÍ ZPRAVODAJ ================= -->
 <div class="app-window" id="win-zpravodaj" onmousedown="focusAppWindow('zpravodaj')">
-    <div class="win-chrome">
-        <div class="win-arrows">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'zpravodaj')" ondblclick="maximizeAppWindow('zpravodaj')">
+        <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-zpravodaj" onclick="winBack('zpravodaj')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-zpravodaj" onclick="winForward('zpravodaj')" disabled>→</button>
         </div>
         <div class="win-url" id="url-zpravodaj">kopis://intranet/zpravodaj</div>
-        <div class="win-controls">
+        <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('zpravodaj')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('zpravodaj')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('zpravodaj')">✕</button>
@@ -667,7 +741,6 @@
             <span class="tag tag-amber">Vydání #01 / 2026</span>
         </div>
         <p>Oficiální interní oběžník a výstřižky z regionálního tisku mapující události kolem série výbuchů a nasazení speciálního úklidového personálu.</p>
-
         <div class="grid-2" style="margin-top: 18px;">
             <div class="dossier-card">
                 <div class="meta-line">DATUM: 14. 10. 2026 • ZDROJ: TISKOVÉ ODDĚLENÍ</div>
@@ -678,7 +751,6 @@
                 </div>
                 <p>Stanice vydala první prohlášení k podivným nálezům. Vedení ujišťuje veřejnost, že situaci má pod kontrolou tým operátorů i externí výpomoc.</p>
             </div>
-
             <div class="dossier-card">
                 <div class="meta-line">DATUM: 22. 10. 2026 • ZDROJ: INTERNÍ HLÁŠENÍ</div>
                 <h3>Noviny #02 – Nová posila na KOPIS</h3>
@@ -694,13 +766,13 @@
 
 <!-- ================= OKNO 2: STANICE & PODEZŘELÍ ================= -->
 <div class="app-window" id="win-stanice" onmousedown="focusAppWindow('stanice')">
-    <div class="win-chrome">
-        <div class="win-arrows">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'stanice')" ondblclick="maximizeAppWindow('stanice')">
+        <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-stanice" onclick="winBack('stanice')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-stanice" onclick="winForward('stanice')" disabled>→</button>
         </div>
         <div class="win-url" id="url-stanice">kopis://intranet/stanice</div>
-        <div class="win-controls">
+        <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('stanice')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('stanice')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('stanice')">✕</button>
@@ -762,13 +834,13 @@
 
 <!-- ================= OKNO 3: FOTKY A VIDEA ================= -->
 <div class="app-window" id="win-videa" onmousedown="focusAppWindow('videa')">
-    <div class="win-chrome">
-        <div class="win-arrows">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'videa')" ondblclick="maximizeAppWindow('videa')">
+        <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-videa" onclick="winBack('videa')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-videa" onclick="winForward('videa')" disabled>→</button>
         </div>
         <div class="win-url" id="url-videa">kopis://intranet/fotky-a-videa</div>
-        <div class="win-controls">
+        <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('videa')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('videa')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('videa')">✕</button>
@@ -780,7 +852,6 @@
             <span class="tag tag-amber">Interní videoarchiv</span>
         </div>
         <p>Vedení stanice povolilo štábu pořídit dokumentární záznam o náročné práci našich zaměstnanců a asistenta operátora. Níže jsou uloženy dosud odtajněné záznamy z terénu (BTS z natáčení filmu <em>Uklízeč bomb</em>).</p>
-
         <div class="grid-2" style="margin-top: 18px;">
             <div class="dossier-card">
                 <div class="meta-line">ZÁZNAM #01 • DOKUMENT STANICE</div>
@@ -791,7 +862,6 @@
                 </div>
                 <p>Pohled do zákulisí vzniku prvních scén na stanici KOPIS.</p>
             </div>
-
             <div class="dossier-card">
                 <div class="meta-line">ZÁZNAM #02 • FOTODOKUMENTACE</div>
                 <h3>Fotografie z terénu a štábu</h3>
@@ -806,13 +876,13 @@
 
 <!-- ================= OKNO 4: MANUÁLY ================= -->
 <div class="app-window" id="win-manualy" onmousedown="focusAppWindow('manualy')">
-    <div class="win-chrome">
-        <div class="win-arrows">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'manualy')" ondblclick="maximizeAppWindow('manualy')">
+        <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-manualy" onclick="winBack('manualy')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-manualy" onclick="winForward('manualy')" disabled>→</button>
         </div>
         <div class="win-url" id="url-manualy">kopis://intranet/manualy</div>
-        <div class="win-controls">
+        <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('manualy')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('manualy')">□</button>
             <button type="button" class="win-btn close-btn" title="Zavřít okno" onclick="closeAppWindow('manualy')">✕</button>
@@ -824,11 +894,9 @@
             <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
         </div>
         <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte moduly dřív, než vyprší čas.</p>
-
         <div style="margin: 16px 0;">
             <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
         </div>
-
         <div id="manual-text" class="grid-3" style="margin-top: 20px;">
             <div class="dossier-card">
                 <h3>MODUL A: DRÁTY (4 vodiče)</h3>
@@ -907,13 +975,13 @@
 
 <!-- ================= OKNO 5: TRÉNINKOVÁ BOMBA ================= -->
 <div class="app-window" id="win-hra" onmousedown="focusAppWindow('hra')">
-    <div class="win-chrome">
-        <div class="win-arrows">
+    <div class="win-chrome" onmousedown="startDragWindow(event, 'hra')" ondblclick="maximizeAppWindow('hra')">
+        <div class="win-arrows" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" id="back-hra" onclick="winBack('hra')" disabled>←</button>
             <button type="button" class="win-btn" id="fwd-hra" onclick="winForward('hra')" disabled>→</button>
         </div>
         <div class="win-url" id="url-hra">kopis://treninkova-bomba/menu</div>
-        <div class="win-controls">
+        <div class="win-controls" onmousedown="event.stopPropagation()">
             <button type="button" class="win-btn" title="Minimalizovat na lištu" onclick="minimizeAppWindow('hra')">-</button>
             <button type="button" class="win-btn" title="Zvětšit" onclick="maximizeAppWindow('hra')">□</button>
             <button type="button" class="win-btn close-btn" title="Vypnout hru" onclick="closeAppWindow('hra')">✕</button>
@@ -926,7 +994,7 @@
         </div>
 
         <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <span style="font-size: 13px; color: var(--text-dim);">Časovač běží nepřetržitě i po minimalizaci na lištu.</span>
+            <span style="font-size: 13px; color: var(--text-dim);">Okno můžeš přetahovat, zmenšovat nebo shodit na lištu — čas běží dál.</span>
             <a href="hra.html" target="_blank" class="btn-retro">↗ Samostatná záložka (hra.html)</a>
         </div>
 
@@ -1033,17 +1101,128 @@
         }, 3400);
     }
 
-    /* ================= SPRÁVA OKEN (← → - □ ✕) ================= */
+    /* ================= SPRÁVA OKEN + DRAG & RESIZE ================= */
     const WIN_KEYS = ['zpravodaj', 'stanice', 'videa', 'manualy', 'hra'];
     let topZ = 9955;
+    let cascadeCount = 0;
     const winState = {};
     WIN_KEYS.forEach(k => {
         winState[k] = {
             open: false,
             minimized: false,
+            positioned: false,
             history: [k === 'hra' ? 'menu' : 'main'],
             idx: 0
         };
+    });
+
+    function attachResizeHandles() {
+        const dirs = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
+        WIN_KEYS.forEach(key => {
+            const win = document.getElementById(`win-${key}`);
+            if (!win) return;
+            dirs.forEach(dir => {
+                const h = document.createElement('div');
+                h.className = `resize-handle resize-${dir}`;
+                h.onmousedown = (e) => startResizeWindow(e, key, dir);
+                win.appendChild(h);
+            });
+        });
+    }
+
+    let dragCtx = null;
+    let resizeCtx = null;
+
+    function startDragWindow(e, key) {
+        if (e.button !== 0) return;
+        const win = document.getElementById(`win-${key}`);
+        if (!win || win.classList.contains('maximized')) return;
+        focusAppWindow(key);
+        const rect = win.getBoundingClientRect();
+        dragCtx = {
+            win,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top
+        };
+        document.body.style.userSelect = 'none';
+        e.preventDefault();
+    }
+
+    function startResizeWindow(e, key, dir) {
+        if (e.button !== 0) return;
+        const win = document.getElementById(`win-${key}`);
+        if (!win || win.classList.contains('maximized')) return;
+        focusAppWindow(key);
+        const rect = win.getBoundingClientRect();
+        resizeCtx = {
+            win,
+            dir,
+            startX: e.clientX,
+            startY: e.clientY,
+            startLeft: rect.left,
+            startTop: rect.top,
+            startWidth: rect.width,
+            startHeight: rect.height
+        };
+        document.body.style.userSelect = 'none';
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    window.addEventListener('mousemove', (e) => {
+        if (dragCtx) {
+            const maxLeft = Math.max(0, window.innerWidth - 120);
+            const maxTop = Math.max(0, window.innerHeight - 90);
+            const newLeft = Math.min(Math.max(-dragCtx.win.offsetWidth + 120, e.clientX - dragCtx.offsetX), maxLeft);
+            const newTop = Math.min(Math.max(0, e.clientY - dragCtx.offsetY), maxTop);
+            dragCtx.win.style.left = `${newLeft}px`;
+            dragCtx.win.style.top = `${newTop}px`;
+        } else if (resizeCtx) {
+            const dx = e.clientX - resizeCtx.startX;
+            const dy = e.clientY - resizeCtx.startY;
+            const minW = 340;
+            const minH = 240;
+            const maxH = window.innerHeight - 54;
+
+            let newW = resizeCtx.startWidth;
+            let newH = resizeCtx.startHeight;
+            let newL = resizeCtx.startLeft;
+            let newT = resizeCtx.startTop;
+
+            if (resizeCtx.dir.includes('e')) {
+                newW = Math.min(Math.max(minW, resizeCtx.startWidth + dx), window.innerWidth - resizeCtx.startLeft - 6);
+            }
+            if (resizeCtx.dir.includes('s')) {
+                newH = Math.min(Math.max(minH, resizeCtx.startHeight + dy), maxH - resizeCtx.startTop);
+            }
+            if (resizeCtx.dir.includes('w')) {
+                const candidateW = resizeCtx.startWidth - dx;
+                if (candidateW >= minW && resizeCtx.startLeft + dx >= 6) {
+                    newW = candidateW;
+                    newL = resizeCtx.startLeft + dx;
+                }
+            }
+            if (resizeCtx.dir.includes('n')) {
+                const candidateH = resizeCtx.startHeight - dy;
+                if (candidateH >= minH && resizeCtx.startTop + dy >= 6) {
+                    newH = candidateH;
+                    newT = resizeCtx.startTop + dy;
+                }
+            }
+
+            resizeCtx.win.style.width = `${newW}px`;
+            resizeCtx.win.style.height = `${newH}px`;
+            resizeCtx.win.style.left = `${newL}px`;
+            resizeCtx.win.style.top = `${newT}px`;
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (dragCtx || resizeCtx) {
+            dragCtx = null;
+            resizeCtx = null;
+            document.body.style.userSelect = '';
+        }
     });
 
     function syncTaskbarAndNav() {
@@ -1090,6 +1269,21 @@
         }
         const el = document.getElementById(`win-${key}`);
         if (!el) return;
+
+        if (!winState[key].positioned) {
+            const offset = (cascadeCount % 6) * 26;
+            cascadeCount++;
+            const initW = Math.min(900, window.innerWidth - 32);
+            const initH = Math.min(580, window.innerHeight - 130);
+            const initL = Math.max(12, Math.min(48 + offset, window.innerWidth - initW - 12));
+            const initT = Math.max(56, Math.min(68 + offset, window.innerHeight - initH - 56));
+            el.style.width = `${initW}px`;
+            el.style.height = `${initH}px`;
+            el.style.left = `${initL}px`;
+            el.style.top = `${initT}px`;
+            winState[key].positioned = true;
+        }
+
         winState[key].open = true;
         winState[key].minimized = false;
         el.classList.remove('minimized');
@@ -1236,6 +1430,7 @@
     let lockTargetWord = "BOMB", lockWheels = [];
 
     window.addEventListener('DOMContentLoaded', () => {
+        attachResizeHandles();
         playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
         renderLevelButtons();
         syncTaskbarAndNav();
