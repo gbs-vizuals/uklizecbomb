@@ -2293,16 +2293,13 @@
     const LOCK_WORDS = ["BOMB", "KOPI", "DRAT", "ZNAK", "KLID", "STOP", "ZONA", "TAJN"];
     let lockTargetWord = "BOMB", lockWheels = [];
 
-    window.addEventListener('DOMContentLoaded', () => {
+  window.addEventListener('DOMContentLoaded', () => {
         initSharedStaffCounter();
         attachResizeHandles();
         renderDesktopIcons();
         renderLevelButtons();
         syncTaskbarAndNav();
-        openIntranetWindow();
-        playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...', () => {
-            openIntranetWindow();
-        });
+        playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
     });
 
     function formatClock(sec) {
