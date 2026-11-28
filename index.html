@@ -3,116 +3,1093 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uklízeč bomb | Oficiální stránky filmu</title>
+    <title>INTRANET • REPUBLIKOVÁ POLICIE | KOPIS</title>
     <style>
+        :root {
+            --bg-dark: #070b0e;
+            --bg-panel: #0e161d;
+            --bg-card: #131f29;
+            --border-color: #2c475e;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --text-main: #d1e0ec;
+            --text-dim: #7f9bb3;
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-sans: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #0b1120;
-            color: #e2e8f0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 20px;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            background-image: linear-gradient(rgba(18, 28, 38, 0.3) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(18, 28, 38, 0.3) 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= LOADING INTRO SCREEN ================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
         }
-        .card {
-            background-color: #1e293b;
-            border: 2px solid #3b82f6;
-            border-radius: 12px;
-            max-width: 600px;
-            width: 100%;
-            padding: 32px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+        #intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
-        .badge {
-            display: inline-block;
-            background-color: #dc2626;
-            color: white;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 4px 10px;
-            border-radius: 4px;
+
+        .loader-spinner {
+            width: 54px;
+            height: 54px;
+            border: 4px solid #1e293b;
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 50%;
+            animation: spinLoader 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        .loader-text {
+            font-family: var(--font-mono);
+            color: var(--accent-blue);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        #intro-logo-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #intro-logo {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            /* Otočí se 3x (1080 deg) a plynule zpomalí přesně na 0 deg */
+            animation: spinAndSettle 1.9s cubic-bezier(0.12, 0.88, 0.22, 1) forwards;
+        }
+
+        .intro-caption {
+            margin-top: 18px;
+            font-family: var(--font-mono);
+            color: #94a3b8;
+            font-size: 13px;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeInText 0.6s ease 1.1s forwards;
+        }
+
+        @keyframes spinLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinAndSettle {
+            0% {
+                transform: scale(0.6) rotate(-1080deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        /* ================= TOP HEADER & NAV ================= */
+        header {
+            background-color: #0b1319;
+            border-bottom: 2px solid var(--border-color);
+            padding: 12px 20px;
+        }
+
+        .top-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            background: #000;
+            border: 1px solid var(--border-color);
+            padding: 2px;
+        }
+
+        .brand-title h1 {
+            margin: 0;
+            font-size: 20px;
             letter-spacing: 1px;
+            color: #ffffff;
             text-transform: uppercase;
+        }
+
+        .brand-title p {
+            margin: 2px 0 0 0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-green);
+        }
+
+        .sys-status {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: #060a0d;
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            color: var(--text-dim);
+            text-align: right;
+        }
+
+        .replay-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--accent-blue);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .replay-btn:hover {
+            background: var(--border-color);
+            color: #fff;
+        }
+
+        nav {
+            background-color: #101b24;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            border-right: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: bold;
+            padding: 13px 18px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.15s;
+        }
+
+        .nav-btn:hover {
+            background-color: #1a2c3b;
+            color: #fff;
+        }
+
+        .nav-btn.active {
+            background-color: #243e54;
+            color: var(--accent-blue);
+            box-shadow: inset 0 -3px 0 var(--accent-blue);
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main {
+            max-width: 1100px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .tab-section {
+            display: none;
+            animation: fadeSection 0.25s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSection {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel {
+            background-color: var(--bg-panel);
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 4px 4px 0px #030608;
+        }
+
+        .panel-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-family: var(--font-mono);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            border: 1px solid;
+            text-transform: uppercase;
+        }
+
+        .tag-red { color: var(--accent-red); border-color: var(--accent-red); background: rgba(239,68,68,0.1); }
+        .tag-amber { color: var(--accent-amber); border-color: var(--accent-amber); background: rgba(245,158,11,0.1); }
+        .tag-green { color: var(--accent-green); border-color: var(--accent-green); background: rgba(34,197,94,0.1); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .dossier-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+        }
+
+        .dossier-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .meta-line {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+
+        .newspaper-placeholder {
+            border: 2px dashed var(--border-color);
+            background: #0a1015;
+            padding: 24px;
+            text-align: center;
+            font-family: var(--font-mono);
+            color: var(--text-dim);
             margin-bottom: 12px;
         }
-        h1 {
-            margin: 0 0 8px 0;
-            font-size: 32px;
-            color: #ffffff;
-        }
-        .subtitle {
-            color: #94a3b8;
-            font-size: 16px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid #334155;
-            padding-bottom: 16px;
-        }
-        .info-box {
-            background-color: #0f172a;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            font-family: monospace;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .info-box span {
-            color: #38bdf8;
-        }
-        p {
-            line-height: 1.6;
-            color: #cbd5e1;
-        }
-        .btn {
+
+        .btn-retro {
             display: inline-block;
-            background-color: #2563eb;
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 6px;
+            background-color: #1c3244;
+            border: 2px solid var(--accent-blue);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 13px;
             font-weight: bold;
-            margin-top: 16px;
-            transition: background 0.2s;
+            padding: 10px 16px;
+            text-decoration: none;
+            cursor: pointer;
+            text-transform: uppercase;
         }
-        .btn:hover {
-            background-color: #1d4ed8;
+
+        .btn-retro:hover {
+            background-color: var(--accent-blue);
+            color: #000;
         }
-        .footer {
-            margin-top: 32px;
+
+        .btn-danger {
+            border-color: var(--accent-red);
+            background-color: #381414;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--accent-red);
+            color: #fff;
+        }
+
+        /* ================= BOMB DEFUSAL MINI-GAME ================= */
+        .bomb-casing {
+            background: #1b2228;
+            border: 4px solid #475569;
+            padding: 20px;
+            border-radius: 4px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .bomb-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #090d10;
+            border: 2px solid #334155;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .bomb-timer {
+            font-family: var(--font-mono);
+            font-size: 34px;
+            font-weight: bold;
+            color: var(--accent-red);
+            background: #1a0505;
+            padding: 6px 14px;
+            border: 2px solid #7f1d1d;
+            letter-spacing: 3px;
+        }
+
+        .bomb-serial {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-amber);
+        }
+
+        .strikes-box {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+        }
+
+        .strike-light {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #475569;
+            background: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: transparent;
+        }
+
+        .strike-light.active {
+            background: var(--accent-red);
+            border-color: #fca5a5;
+            color: #fff;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .module-box {
+            background: #0f171e;
+            border: 2px solid #334155;
+            padding: 14px;
+            position: relative;
+        }
+
+        .module-led {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #334155;
+            border: 1px solid #64748b;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+
+        .module-led.solved {
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .module-title {
+            font-family: var(--font-mono);
             font-size: 12px;
-            color: #64748b;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .wire-btn {
+            display: block;
+            width: 100%;
+            height: 18px;
+            margin: 10px 0;
+            border: none;
+            cursor: pointer;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .wire-btn.cut {
+            opacity: 0.25;
+            cursor: default;
+            background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 45%, transparent 45%, transparent 55%) !important;
+        }
+
+        .big-bomb-btn {
+            width: 100%;
+            padding: 22px 10px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .key-btn {
+            background: #1e293b;
+            border: 2px solid #475569;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 18px;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .key-btn.pressed {
+            background: #14532d;
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .game-msg {
+            margin-top: 16px;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 14px;
             text-align: center;
+            background: #090d10;
+            border: 1px solid var(--border-color);
+        }
+
+        footer {
+            background-color: #070b0e;
+            border-top: 1px solid var(--border-color);
+            padding: 16px 20px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-dim);
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="badge">Republiková policie • KOPIS</div>
-    <h1>UKLÍZEČ BOMB</h1>
-    <div class="subtitle">Komediální film • Připravujeme do kin a na festivaly</div>
-
-    <div class="info-box">
-        <div><span>ZÁZNAM Z DATABÁZE:</span> Ověřený průkaz zaměstnance</div>
-        <div><span>JMÉNO:</span> MEYER Adámek</div>
-        <div><span>ID:</span> 000404</div>
-        <div><span>ZAŘAZENÍ:</span> Asistent operátora (DPČ)</div>
-        <div><span>STAV:</span> Ve službě (snad nic nevybuchne)</div>
+<!-- ================= ÚVODNÍ LOADING ANIMACE ================= -->
+<div id="intro-overlay">
+    <div id="loader-step" style="display:flex; flex-direction:column; align-items:center;">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">PŘIPOJOVÁNÍ K INTRANETU KOPIS...</div>
     </div>
-
-    <p>
-        Vítejte v oficiální databázi k filmu <strong>Uklízeč bomb</strong>. Na stránce právě pracujeme – brzy zde najdete trailer, fotografie ze zákulisí a informace o premiéře.
-    </p>
-
-    <!-- Sem pak vložíš odkaz na váš Instagram nebo YouTube trailer -->
-    <a href="https://instagram.com" target="_blank" class="btn">Sledovat film na Instagramu</a>
-
-    <div class="footer">
-        © 2026 Filmový štáb Uklízeč bomb • Všechna práva vyhrazena
+    <div id="intro-logo-box">
+        <img id="intro-logo" src="logo_Meyer.jpg" alt="Republiková policie">
+        <div class="intro-caption">REPUBLIKOVÁ POLICIE • PŘÍSTUP POVOLEN</div>
     </div>
 </div>
+
+<!-- ================= HLAVIČKA A MENU ================= -->
+<header>
+    <div class="top-bar">
+        <div class="brand">
+            <img src="logo_Meyer.jpg" alt="Znak stanice">
+            <div class="brand-title">
+                <h1>INTRANET • REPUBLIKOVÁ POLICIE</h1>
+                <p>● TERMINÁL KOPIS-04 | PŘIHLÁŠEN: MEYER Adámek (ID 000404)</p>
+            </div>
+        </div>
+        <div class="sys-status">
+            <div>STAV SÍTĚ: ONLINE (VERZE 2.4)</div>
+            <div>FILM: UKLÍZEČ BOMB (2026)</div>
+            <button class="replay-btn" onclick="playIntro()">↻ PŘEHRÁT INTRO</button>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <button class="nav-btn active" onclick="openTab('zpravodaj', this)">Policejní zpravodaj</button>
+        <button class="nav-btn" onclick="openTab('stanice', this)">Stanice & Podezřelí</button>
+        <button class="nav-btn" onclick="openTab('videa', this)">Fotky a Videa (BTS)</button>
+        <button class="nav-btn" onclick="openTab('manualy', this)">Manuály</button>
+        <button class="nav-btn" onclick="openTab('hra', this)" style="color: #fca5a5;">[!] Simulátor bomby</button>
+    </div>
+</nav>
+
+<main>
+
+    <!-- ================= 1. POLICEJNÍ ZPRAVODAJ ================= -->
+    <section id="zpravodaj" class="tab-section active">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Interní zpravodaj a tiskové zprávy stanice</h2>
+                <span class="tag tag-amber">Vydání #01 / 2026</span>
+            </div>
+            <p>Oficiální interní oběžník a výstřižky z regionálního tisku mapující události kolem série výbuchů a nasazení speciálního úklidového personálu.</p>
+
+            <div class="grid-2" style="margin-top: 18px;">
+                <div class="dossier-card">
+                    <div class="meta-line">DATUM: 14. 10. 2026 • ZDROJ: TISKOVÉ ODDĚLENÍ</div>
+                    <h3>Noviny #01 – Záhadné balíčky ve městě</h3>
+                    <div class="newspaper-placeholder">
+                        [ ZDE VLOŽÍME OBRÁZEK VAŠICH NOVIN ]<br><br>
+                        (Stačí nahrát soubor např. <code>noviny1.jpg</code> na GitHub)
+                    </div>
+                    <p>Stanice vydala první prohlášení k podivným nálezům. Vedení ujišťuje veřejnost, že situaci má pod kontrolou tým operátorů i externí výpomoc.</p>
+                </div>
+
+                <div class="dossier-card">
+                    <div class="meta-line">DATUM: 22. 10. 2026 • ZDROJ: INTERNÍ HLÁŠENÍ</div>
+                    <h3>Noviny #02 – Nová posila na KOPIS</h3>
+                    <div class="newspaper-placeholder">
+                        [ ZDE VLOŽÍME DALŠÍ VYDÁNÍ NOVIN ]<br><br>
+                        (Připraveno pro další článek ze světa filmu)
+                    </div>
+                    <p>Vzhledem k přetížení pyrotechniků schválil náčelník přijetí asistenta operátora na dohodu o pracovní činnosti. První směna proběhla bez větších ztrát na majetku.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. STANICE & PODEZŘELÍ ================= -->
+    <section id="stanice" class="tab-section">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>O policejní stanici (Okrsek KOPIS)</h2>
+                <span class="tag tag-green">Status: V provozu</span>
+            </div>
+            <p>Krajské operační a informační středisko (KOPIS) zajišťuje příjem tísňových hlášení, koordinaci hlídek a – v poslední době nedobrovolně – i likvidaci podomácku vyrobených nástražných systémů. Rozpočet stanice je napjatý, kávovar funguje na třetí pokus a většina krizových situací stojí na improvizaci.</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Databáze pracovníků stanice</h2>
+                <span class="tag tag-amber">Personální spis</span>
+            </div>
+            <div class="grid-3">
+                <div class="dossier-card">
+                    <div class="meta-line">ID: 000404 • ÚSEK: KOPIS (DPČ)</div>
+                    <h3>Adámek Meyer</h3>
+                    <p><strong>Pozice:</strong> Asistent operátora / „Uklízeč“</p>
+                    <p>Původně nastoupil na brigádu s mopem a vysavačem. Shodou nešťastných okolností se stal hlavní osobou v první linii při zneškodňování bomb.</p>
+                </div>
+
+                <div class="dossier-card">
+                    <div class="meta-line">ID: 000102 • ÚSEK: VELENÍ</div>
+                    <h3>Náčelník stanice (Doplníme jméno)</h3>
+                    <p><strong>Pozice:</strong> Vedoucí oddělení</p>
+                    <p>Snaží se udržet stanici nad vodou před inspekcí z ministerstva. Věří, že když se o problému nemluví nahlas, tak neexistuje.</p>
+                </div>
+
+                <div class="dossier-card">
+                    <div class="meta-line">ID: 000215 • ÚSEK: OPERAČNÍ</div>
+                    <h3>Operátor / Kolega (Doplníme jméno)</h3>
+                    <p><strong>Pozice:</strong> Hlavní dispečer</p>
+                    <p>Drží v ruce manuál a přes vysílačku se snaží udržet Adámka naživu, zatímco sám luští nečitelný tisk návodu.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Vyšetřovací spis: Hledaný pachatel</h2>
+                <span class="tag tag-red">Stupeň ohrožení: Vysoký</span>
+            </div>
+            <div class="grid-2">
+                <div class="dossier-card" style="border-color: var(--accent-red);">
+                    <div class="meta-line" style="color: #fca5a5;">SPISOVÁ ZNAČKA: KRPA-2026-BOMB</div>
+                    <h3>Neznámý pachatel (Krycí jméno: „Architekt“)</h3>
+                    <p><strong>Popis:</strong> Muž neznámé totožnosti, zanechává na místech činu bizarní časované mechanismy s ještě bizarnějšími nápovědami.</p>
+                    <p><strong>Motiv:</strong> Pravděpodobně osobní msta vůči vedení města nebo čistý chaos. Vyšetřování pokračuje.</p>
+                </div>
+                <div class="dossier-card">
+                    <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
+                    <h3>Zajištěné stopy z místa činu</h3>
+                    <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
+                       • Útržek papíru se sériovým číslem modulu.<br>
+                       • Záznam z bezpečnostní kamery (poškozený).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. FOTKY A VIDEA (BTS / DOKUMENT) ================= -->
+    <section id="videa" class="tab-section">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Archiv záznamů stanice (Dokumentární materiál)</h2>
+                <span class="tag tag-amber">Interní videoarchiv</span>
+            </div>
+            <p>Vedení stanice povolilo štábu pořídit dokumentární záznam o náročné práci našich zaměstnanců a asistenta operátora. Níže jsou uloženy dosud odtajněné záznamy z terénu (BTS z natáčení filmu <em>Uklízeč bomb</em>).</p>
+
+            <div class="grid-2" style="margin-top: 18px;">
+                <div class="dossier-card">
+                    <div class="meta-line">ZÁZNAM #01 • DOKUMENT STANICE</div>
+                    <h3>Jak se natáčel výcvik uklízeče</h3>
+                    <div class="newspaper-placeholder">
+                        [ ZDE VLOŽÍME YOUTUBE VIDEO / BTS #1 ]<br><br>
+                        Jakmile nahrajete video na YouTube (třeba jako neveřejné), vložíme sem přehrávač.
+                    </div>
+                    <p>Pohled do zákulisí vzniku prvních scén na stanici KOPIS.</p>
+                </div>
+
+                <div class="dossier-card">
+                    <div class="meta-line">ZÁZNAM #02 • FOTODOKUMENTACE</div>
+                    <h3>Fotografie z terénu a štábu</h3>
+                    <div class="newspaper-placeholder">
+                        [ ZDE VLOŽÍME GALERII FOTEK Z NATÁČENÍ ]
+                    </div>
+                    <p>Výběr snímků z přípravy rekvizit, průkazů a samotného natáčení.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. MANUÁLY ================= -->
+    <section id="manualy" class="tab-section">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Oficiální pyrotechnický manuál (Verze pro KOPIS)</h2>
+                <span class="tag tag-red">Přísně tajné • Pro hru ve dvou</span>
+            </div>
+            <p>Tento manuál je určen pro <strong>druhého hráče (Operátora)</strong>. Hráč u bomby (Uklízeč) se do manuálu nesmí dívat! Popisujte si navzájem, co vidíte, a společně zneškodněte všechny 3 moduly dřív, než vyprší čas.</p>
+
+            <div style="margin: 16px 0;">
+                <!-- Až nahrajete PDF manuál z filmu, změníme odkaz href="manual_bomba.pdf" -->
+                <a href="#manual-text" class="btn-retro" onclick="alert('Tip: Až nahrajete vlastní PDF manuál z filmu na GitHub (např. manual.pdf), toto tlačítko ho rovnou stáhne!'); return false;">⬇ Stáhnout filmový manuál (PDF)</a>
+            </div>
+
+            <div id="manual-text" class="grid-3" style="margin-top: 20px;">
+                <div class="dossier-card">
+                    <h3>MODUL 1: DRÁTY (4 vodiče)</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
+                        • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
+                        • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
+                        • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL 2: TLAČÍTKO</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
+                        • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
+                        • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
+                        • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL 3: SYMBOLY (Klávesnice)</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
+                        <strong>1. ☢ (Radioaktivita)<br>
+                        2. ⚡ (Blesk)<br>
+                        3. ☣ (Biohazard)<br>
+                        4. ⚙ (Ozubené kolo)<br>
+                        5. ☠ (Lebka)<br>
+                        6. ★ (Hvězda)</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. SIMULÁTOR BOMBY (HRA) ================= -->
+    <section id="hra" class="tab-section">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Simulátor zneškodnění nástražného systému</h2>
+                <span class="tag tag-red">Hráč 1: Uklízeč u bomby</span>
+            </div>
+            <p><strong>Pravidla:</strong> Ty jsi u bomby a nevidíš manuál. Tvůj parťák má otevřenou záložku <strong>Manuály</strong> (na svém mobilu nebo v druhém okně) a nesmí vidět tvoji obrazovku. Máš <strong>3 minuty</strong> a maximálně <strong>2 chyby</strong>!</p>
+
+            <div class="bomb-casing">
+                <div class="bomb-top-bar">
+                    <div class="bomb-timer" id="timer-display">03:00</div>
+                    <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
+                    <div class="strikes-box">
+                        <span>CHYBY:</span>
+                        <div class="strike-light" id="strike-1">X</div>
+                        <div class="strike-light" id="strike-2">X</div>
+                    </div>
+                </div>
+
+                <div class="modules-grid">
+                    <!-- Modul 1: Dráty -->
+                    <div class="module-box">
+                        <div class="module-led" id="led-wires"></div>
+                        <div class="module-title">Modul A • Vodiče</div>
+                        <div id="wires-container"></div>
+                    </div>
+
+                    <!-- Modul 2: Tlačítko -->
+                    <div class="module-box">
+                        <div class="module-led" id="led-button"></div>
+                        <div class="module-title">Modul B • Spínač</div>
+                        <button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button>
+                        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 8px; text-align: center;">
+                            (Klikni nebo podrž a pusť ve správný čas)
+                        </div>
+                    </div>
+
+                    <!-- Modul 3: Symboly -->
+                    <div class="module-box">
+                        <div class="module-led" id="led-keypad"></div>
+                        <div class="module-title">Modul C • Kódové znaky</div>
+                        <div class="keypad-grid" id="keypad-container"></div>
+                    </div>
+                </div>
+
+                <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
+
+                <div style="text-align: center; margin-top: 16px;">
+                    <button class="btn-retro" onclick="initBombGame()">↻ Vygenerovat novou bombu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    REPUBLIKOVÁ POLICIE • INTRANET STANICE KOPIS • PROP PROJEKT K FILMU „UKLÍZEČ BOMB“ (2026)
+</footer>
+
+<script>
+    /* ================= INTRO ANIMACE LOGIKA ================= */
+    function playIntro() {
+        const overlay = document.getElementById('intro-overlay');
+        const loaderStep = document.getElementById('loader-step');
+        const logoBox = document.getElementById('intro-logo-box');
+        const logoImg = document.getElementById('intro-logo');
+
+        // Reset stavu
+        overlay.classList.remove('hidden');
+        loaderStep.style.display = 'flex';
+        logoBox.style.display = 'none';
+
+        // Restart CSS animace
+        logoImg.style.animation = 'none';
+        logoImg.offsetHeight; /* trigger reflow */
+        logoImg.style.animation = null;
+
+        // Po 1 vteřině skryj spinner a roztoč logo
+        setTimeout(() => {
+            loaderStep.style.display = 'none';
+            logoBox.style.display = 'flex';
+        }, 1000);
+
+        // Po dalších 2.4 vteřinách (celkem 3.4s) skryj intro a ukaž web
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+        }, 3400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        playIntro();
+        initBombGame();
+    });
+
+    /* ================= PŘEPÍNÁNÍ ZÁLOŽEK ================= */
+    function openTab(tabId, btnElement) {
+        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        btnElement.classList.add('active');
+    }
+
+    /* ================= SIMULÁTOR BOMBY LOGIKA ================= */
+    let timeLeft = 180;
+    let timerInterval = null;
+    let strikes = 0;
+    let gameOver = false;
+    let solvedModules = { wires: false, button: false, keypad: false };
+
+    let serialNumber = "";
+    let lastDigitOdd = false;
+
+    // Modul 1 data
+    let wires = [];
+    let correctWireIndex = 0;
+
+    // Modul 2 data
+    let btnConfig = {};
+    let btnHoldStart = 0;
+
+    // Modul 3 data
+    const masterSymbols = ['☢', '⚡', '☣', '⚙', '☠', '★'];
+    let currentSymbols = [];
+    let expectedSymbolOrder = [];
+    let keypadStep = 0;
+
+    function initBombGame() {
+        clearInterval(timerInterval);
+        timeLeft = 180;
+        strikes = 0;
+        gameOver = false;
+        solvedModules = { wires: false, button: false, keypad: false };
+
+        document.getElementById('strike-1').classList.remove('active');
+        document.getElementById('strike-2').classList.remove('active');
+        document.getElementById('led-wires').classList.remove('solved');
+        document.getElementById('led-button').classList.remove('solved');
+        document.getElementById('led-keypad').classList.remove('solved');
+        setGameMessage("Systém aktivní. Popiš moduly operátorovi!", "#d1e0ec");
+
+        // Generování sériového čísla
+        const randNum = Math.floor(100 + Math.random() * 900);
+        serialNumber = "KOPIS-" + randNum;
+        lastDigitOdd = (randNum % 2) === 1;
+        document.getElementById('serial-display').textContent = serialNumber;
+
+        setupWiresModule();
+        setupButtonModule();
+        setupKeypadModule();
+
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (gameOver) return;
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                endGame(false, "ČAS VYPRŠEL! DOŠLO K DETONACI NÁLOŽE.");
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    function addStrike(reason) {
+        if (gameOver) return;
+        strikes++;
+        if (strikes === 1) {
+            document.getElementById('strike-1').classList.add('active');
+            setGameMessage("CHYBA! " + reason + " (1/2 chyby)", "#f59e0b");
+        } else {
+            document.getElementById('strike-2').classList.add('active');
+            endGame(false, "PŘÍLIŠ MNOHO CHYB! BOMBA VYBUCHLA.");
+        }
+    }
+
+    function checkWin() {
+        if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
+            endGame(true, "VŠECHNY MODULY ZNEŠKODNĚNY! DOBRÁ PRÁCE, UKLÍZEČI.");
+        }
+    }
+
+    function endGame(won, msg) {
+        gameOver = true;
+        clearInterval(timerInterval);
+        setGameMessage(msg, won ? "#22c55e" : "#ef4444");
+    }
+
+    function setGameMessage(text, color) {
+        const el = document.getElementById('game-status-msg');
+        el.textContent = text;
+        el.style.color = color;
+    }
+
+    /* --- MODUL 1: DRÁTY --- */
+    function setupWiresModule() {
+        const colors = [
+            { name: 'red', hex: '#ef4444' },
+            { name: 'blue', hex: '#3b82f6' },
+            { name: 'yellow', hex: '#eab308' },
+            { name: 'white', hex: '#e2e8f0' }
+        ];
+        wires = [];
+        for (let i = 0; i < 4; i++) {
+            wires.push(colors[Math.floor(Math.random() * colors.length)]);
+        }
+
+        const redCount = wires.filter(w => w.name === 'red').length;
+        const blueCount = wires.filter(w => w.name === 'blue').length;
+
+        if (redCount > 2 && lastDigitOdd) {
+            correctWireIndex = wires.map(w => w.name).lastIndexOf('red');
+        } else if (wires[3].name === 'yellow' && redCount === 0) {
+            correctWireIndex = 0;
+        } else if (blueCount === 1) {
+            correctWireIndex = 0;
+        } else {
+            correctWireIndex = 1;
+        }
+
+        const container = document.getElementById('wires-container');
+        container.innerHTML = '';
+        wires.forEach((w, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'wire-btn';
+            btn.style.backgroundColor = w.hex;
+            btn.style.color = w.hex;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.wires || btn.classList.contains('cut')) return;
+                btn.classList.add('cut');
+                if (idx === correctWireIndex) {
+                    solvedModules.wires = true;
+                    document.getElementById('led-wires').classList.add('solved');
+                    setGameMessage("Modul A (Vodiče) úspěšně odpojen!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Přestřižen špatný vodič!");
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    /* --- MODUL 2: TLAČÍTKO --- */
+    function setupButtonModule() {
+        const variants = [
+            { color: 'blue', hex: '#2563eb', textColor: '#fff', label: 'ZRUŠIT', action: 'hold', digit: '4' },
+            { color: 'red', hex: '#dc2626', textColor: '#fff', label: 'ODPÁLIT', action: 'tap', digit: null },
+            { color: 'yellow', hex: '#eab308', textColor: '#000', label: 'POZOR', action: 'hold', digit: '5' },
+            { color: 'white', hex: '#e2e8f0', textColor: '#000', label: 'POTVRDIT', action: 'hold', digit: '1' }
+        ];
+        btnConfig = variants[Math.floor(Math.random() * variants.length)];
+
+        const btn = document.getElementById('bomb-big-btn');
+        btn.style.backgroundColor = btnConfig.hex;
+        btn.style.color = btnConfig.textColor;
+        btn.textContent = btnConfig.label;
+
+        btn.onmousedown = () => {
+            if (gameOver || solvedModules.button) return;
+            btnHoldStart = Date.now();
+            setGameMessage("Tlačítko stisknuto...", "#38bdf8");
+        };
+
+        btn.onmouseup = () => {
+            if (gameOver || solvedModules.button || !btnHoldStart) return;
+            const heldDuration = Date.now() - btnHoldStart;
+            btnHoldStart = 0;
+            const currentTimerText = document.getElementById('timer-display').textContent;
+
+            if (btnConfig.action === 'tap') {
+                if (heldDuration < 450) {
+                    solvedModules.button = true;
+                    document.getElementById('led-button').classList.add('solved');
+                    setGameMessage("Modul B (Spínač) zneškodněn!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Tlačítko mělo být jen krátce stisknuto, ne drženo!");
+                }
+            } else {
+                if (heldDuration >= 450 && currentTimerText.includes(btnConfig.digit)) {
+                    solvedModules.button = true;
+                    document.getElementById('led-button').classList.add('solved');
+                    setGameMessage("Modul B (Spínač) uvolněn ve správný čas!", "#22c55e");
+                    checkWin();
+                } else {
+                    addStrike("Špatné načasování uvolnění spínače!");
+                }
+            }
+        };
+    }
+
+    /* --- MODUL 3: SYMBOLY --- */
+    function setupKeypadModule() {
+        keypadStep = 0;
+        const shuffled = [...masterSymbols].sort(() => 0.5 - Math.random());
+        currentSymbols = shuffled.slice(0, 4);
+        expectedSymbolOrder = masterSymbols.filter(sym => currentSymbols.includes(sym));
+
+        const container = document.getElementById('keypad-container');
+        container.innerHTML = '';
+        currentSymbols.forEach(sym => {
+            const btn = document.createElement('button');
+            btn.className = 'key-btn';
+            btn.textContent = sym;
+            btn.onclick = () => {
+                if (gameOver || solvedModules.keypad || btn.classList.contains('pressed')) return;
+                if (sym === expectedSymbolOrder[keypadStep]) {
+                    btn.classList.add('pressed');
+                    keypadStep++;
+                    if (keypadStep === 4) {
+                        solvedModules.keypad = true;
+                        document.getElementById('led-keypad').classList.add('solved');
+                        setGameMessage("Modul C (Kódové znaky) odblokován!", "#22c55e");
+                        checkWin();
+                    }
+                } else {
+                    // Reset pořadí klávesnice při chybě
+                    keypadStep = 0;
+                    container.querySelectorAll('.key-btn').forEach(b => b.classList.remove('pressed'));
+                    addStrike("Špatné pořadí symbolů! Klávesnice se resetovala.");
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+</script>
 
 </body>
 </html>
