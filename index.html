@@ -536,7 +536,7 @@
             border: 4px solid #475569;
             padding: 20px;
             border-radius: 4px;
-            max-width: 800px;
+            max-width: 920px;
             margin: 16px auto 0 auto;
         }
 
@@ -597,7 +597,7 @@
 
         .modules-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
             gap: 16px;
         }
 
@@ -630,6 +630,7 @@
             color: var(--text-dim);
             margin-bottom: 12px;
             text-transform: uppercase;
+            padding-right: 22px;
         }
 
         .wire-btn {
@@ -647,6 +648,177 @@
             opacity: 0.25;
             cursor: default;
             background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 45%, transparent 45%, transparent 55%) !important;
+        }
+
+        /* Modul D: Složité dráty */
+        .complex-wires-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cwire-col {
+            background: #090e13;
+            border: 1px solid #243647;
+            padding: 6px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cwire-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 1px solid #475569;
+        }
+
+        .cwire-led.on {
+            background: #fde047;
+            box-shadow: 0 0 8px #facc15;
+        }
+
+        .cwire-cable {
+            width: 16px;
+            height: 54px;
+            border: none;
+            cursor: pointer;
+            border-radius: 2px;
+            padding: 0;
+        }
+
+        .cwire-cable.cut {
+            opacity: 0.25;
+            cursor: default;
+            border: 2px dashed #94a3b8;
+            background: #1e293b !important;
+        }
+
+        .cwire-sym {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            min-height: 18px;
+            color: #e2e8f0;
+        }
+
+        /* Modul E: Vysílačka KOPIS */
+        .radio-word {
+            background: #060a0d;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .radio-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .radio-freq {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent-amber);
+            text-align: center;
+            flex: 1;
+        }
+
+        .mini-btn {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        .mini-btn:hover {
+            background: #334155;
+        }
+
+        /* Modul F: Paměťový terminál */
+        .mem-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #060a0d;
+            border: 1px solid #334155;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+        }
+
+        .mem-target {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-amber);
+        }
+
+        .mem-stage {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .mem-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .mem-key-btn {
+            background: #1e293b;
+            border: 2px solid #475569;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 4px;
+            cursor: pointer;
+        }
+
+        .mem-key-btn:hover {
+            background: #2c3e55;
+        }
+
+        /* Modul G: Kódový zámek */
+        .lock-dials {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .lock-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lock-letter {
+            background: #060a0d;
+            border: 1px solid var(--accent-blue);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: bold;
+            width: 100%;
+            padding: 6px 0;
         }
 
         .big-bomb-btn {
@@ -902,7 +1074,7 @@
 
             <div id="manual-text" class="grid-3" style="margin-top: 20px;">
                 <div class="dossier-card">
-                    <h3>MODUL 1: DRÁTY (4 vodiče)</h3>
+                    <h3>MODUL A: DRÁTY (4 vodiče)</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
                     • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
                     • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
@@ -912,7 +1084,7 @@
                 </div>
 
                 <div class="dossier-card">
-                    <h3>MODUL 2: TLAČÍTKO</h3>
+                    <h3>MODUL B: TLAČÍTKO</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
                     • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
                     • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
@@ -922,7 +1094,7 @@
                 </div>
 
                 <div class="dossier-card">
-                    <h3>MODUL 3: SYMBOLY (Klávesnice)</h3>
+                    <h3>MODUL C: SYMBOLY (Klávesnice)</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
                         Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
                         <strong>1. ☢ (Radioaktivita)<br>
@@ -931,6 +1103,51 @@
                         4. ⚙ (Ozubené kolo)<br>
                         5. ☠ (Lebka)<br>
                         6. ★ (Hvězda)</strong>
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK)</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Přestřihni <strong>všechny</strong> dráty, u kterých platí:<br>
+                        • <strong>Červený</strong> drát + <strong>LED nesvítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
+                        • <strong>Červený</strong> drát + <strong>LED svítí</strong> + <strong>znak ★</strong> → <strong>STŘIHNOUT</strong>.<br>
+                        • <strong>Modrý</strong> drát + <strong>LED nesvítí</strong> + <strong>znak ⚡</strong> → <strong>STŘIHNOUT</strong>.<br>
+                        • <strong>Bílý</strong> drát + <strong>LED nesvítí</strong> → <strong>STŘIHNOUT</strong>.<br>
+                        • <strong>Pruhovaný</strong> drát + <strong>LED svítí</strong> + <strong>bez znaku</strong> → <strong>STŘIHNOUT</strong>.<br>
+                        • Ostatní kombinace <strong>NESTŘÍHAT</strong>.
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL E: VYSÍLAČKA KOPIS</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Nalaď frekvenci podle slova na displeji a stiskni <strong>VYSÍLAT</strong>:<br>
+                        • <strong>MEYER</strong> → <strong>3.520 MHz</strong><br>
+                        • <strong>KOPIS</strong> → <strong>3.535 MHz</strong><br>
+                        • <strong>POPLACH</strong> → <strong>3.550 MHz</strong><br>
+                        • <strong>ARCHITEKT</strong> → <strong>3.565 MHz</strong><br>
+                        • <strong>BUM</strong> → <strong>3.580 MHz</strong>
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL F: PAMĚŤOVÝ TERMINÁL</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Mačkej tlačítka podle velkého čísla nahoře (4 fáze):<br>
+                        • <strong>Fáze 1:</strong> Pokud nahoře svítí <strong>1</strong> → zmáčkni <strong>2. tlačítko</strong> zleva. Jinak zmáčkni <strong>1. tlačítko</strong> zleva.<br>
+                        • <strong>Fáze 2:</strong> Pokud nahoře svítí <strong>2</strong> → zmáčkni <strong>3. tlačítko</strong> zleva. Jinak zmáčkni tlačítko s číslem <strong>4</strong>.<br>
+                        • <strong>Fáze 3:</strong> Zmáčkni tlačítko se stejným <strong>číslem</strong>, jaké jsi mačkal ve <strong>Fázi 1</strong>.<br>
+                        • <strong>Fáze 4:</strong> Zmáčkni tlačítko na stejné <strong>pozici</strong> (1.–4.), jakou mělo ve <strong>Fázi 2</strong>.
+                    </p>
+                </div>
+
+                <div class="dossier-card">
+                    <h3>MODUL G: KÓDOVÝ ZÁMEK</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Najdi slovo, které lze složit z písmen na 4 válcích, nastav ho a stiskni <strong>ODEMČIT</strong>:<br>
+                        <strong>BOMB • KOPIS • DRAT • ZNAK • KLID • STOP • ZONA • TAJN</strong><br>
+                        <em>(Pozn.: u slova KOPIS nastav první 4 písmena K-O-P-I.)</em>
                     </p>
                 </div>
             </div>
@@ -973,14 +1190,14 @@
                     </div>
 
                     <div class="modules-grid">
-                        <!-- Modul 1: Dráty -->
+                        <!-- Modul A: Dráty -->
                         <div class="module-box" id="box-module-wires">
                             <div class="module-led" id="led-wires"></div>
                             <div class="module-title">Modul A • Vodiče</div>
                             <div id="wires-container"></div>
                         </div>
 
-                        <!-- Modul 2: Tlačítko -->
+                        <!-- Modul B: Tlačítko -->
                         <div class="module-box" id="box-module-button">
                             <div class="module-led" id="led-button"></div>
                             <div class="module-title">Modul B • Spínač</div>
@@ -990,11 +1207,50 @@
                             </div>
                         </div>
 
-                        <!-- Modul 3: Symboly -->
+                        <!-- Modul C: Symboly -->
                         <div class="module-box" id="box-module-keypad">
                             <div class="module-led" id="led-keypad"></div>
                             <div class="module-title">Modul C • Kódové znaky</div>
                             <div class="keypad-grid" id="keypad-container"></div>
+                        </div>
+
+                        <!-- Modul D: Složité dráty -->
+                        <div class="module-box" id="box-module-complex">
+                            <div class="module-led" id="led-complex"></div>
+                            <div class="module-title">Modul D • LED & Znaky</div>
+                            <div class="complex-wires-row" id="complex-wires-container"></div>
+                        </div>
+
+                        <!-- Modul E: Vysílačka KOPIS -->
+                        <div class="module-box" id="box-module-radio">
+                            <div class="module-led" id="led-radio"></div>
+                            <div class="module-title">Modul E • Vysílačka</div>
+                            <div class="radio-word" id="radio-word-display">KOPIS</div>
+                            <div class="radio-controls">
+                                <button class="mini-btn" onclick="changeRadioFreq(-0.015)">-</button>
+                                <div class="radio-freq" id="radio-freq-display">3.520 MHz</div>
+                                <button class="mini-btn" onclick="changeRadioFreq(0.015)">+</button>
+                            </div>
+                            <button class="btn-retro" style="width: 100%;" onclick="submitRadioFreq()">Vysílat</button>
+                        </div>
+
+                        <!-- Modul F: Paměťový terminál -->
+                        <div class="module-box" id="box-module-memory">
+                            <div class="module-led" id="led-memory"></div>
+                            <div class="module-title">Modul F • Paměť</div>
+                            <div class="mem-top">
+                                <span class="mem-target" id="mem-target-display">1</span>
+                                <span class="mem-stage" id="mem-stage-display">FÁZE 1/4</span>
+                            </div>
+                            <div class="mem-keys" id="mem-keys-container"></div>
+                        </div>
+
+                        <!-- Modul G: Kódový zámek -->
+                        <div class="module-box" id="box-module-lock">
+                            <div class="module-led" id="led-lock"></div>
+                            <div class="module-title">Modul G • Kódový zámek</div>
+                            <div class="lock-dials" id="lock-dials-container"></div>
+                            <button class="btn-retro" style="width: 100%;" onclick="submitLockWord()">Odemčít</button>
                         </div>
                     </div>
 
@@ -1138,17 +1394,19 @@
     }
 
     /* ================= 10 LEVELŮ + UKLÁDÁNÍ PROGRESU ================= */
+    const ALL_MODULE_KEYS = ['wires', 'button', 'keypad', 'complex', 'radio', 'memory', 'lock'];
+
     const LEVELS = [
-        { level: 1, name: "Level 1", seconds: 180, modules: ['wires', 'button'] },
-        { level: 2, name: "Level 2", seconds: 150, modules: ['wires', 'keypad'] },
-        { level: 3, name: "Level 3", seconds: 140, modules: ['wires', 'button', 'keypad'] },
-        { level: 4, name: "Level 4", seconds: 120, modules: ['wires', 'button', 'keypad'] },
-        { level: 5, name: "Level 5", seconds: 105, modules: ['wires', 'button', 'keypad'] },
-        { level: 6, name: "Level 6", seconds: 90,  modules: ['wires', 'button', 'keypad'] },
-        { level: 7, name: "Level 7", seconds: 75,  modules: ['wires', 'button', 'keypad'] },
-        { level: 8, name: "Level 8", seconds: 60,  modules: ['wires', 'button', 'keypad'] },
-        { level: 9, name: "Level 9", seconds: 50,  modules: ['wires', 'button', 'keypad'] },
-        { level: 10, name: "Level 10", seconds: 40, modules: ['wires', 'button', 'keypad'] }
+        { level: 1,  name: "Level 1",  seconds: 180, modules: ['wires', 'button'] },
+        { level: 2,  name: "Level 2",  seconds: 150, modules: ['wires', 'keypad'] },
+        { level: 3,  name: "Level 3",  seconds: 150, modules: ['complex', 'button', 'keypad'] },
+        { level: 4,  name: "Level 4",  seconds: 135, modules: ['wires', 'radio', 'keypad'] },
+        { level: 5,  name: "Level 5",  seconds: 125, modules: ['complex', 'radio', 'button'] },
+        { level: 6,  name: "Level 6",  seconds: 115, modules: ['lock', 'complex', 'keypad'] },
+        { level: 7,  name: "Level 7",  seconds: 105, modules: ['memory', 'radio', 'button'] },
+        { level: 8,  name: "Level 8",  seconds: 95,  modules: ['complex', 'lock', 'memory'] },
+        { level: 9,  name: "Level 9",  seconds: 85,  modules: ['wires', 'complex', 'radio', 'lock'] },
+        { level: 10, name: "Level 10", seconds: 75,  modules: ['complex', 'radio', 'memory', 'lock'] }
     ];
 
     const STORAGE_KEY = "meyer_kopis_unlocked_level";
@@ -1226,7 +1484,7 @@
     let timerInterval = null;
     let strikes = 0;
     let gameOver = false;
-    let solvedModules = { wires: false, button: false, keypad: false };
+    let solvedModules = {};
 
     let serialNumber = "";
     let lastDigitOdd = false;
@@ -1241,6 +1499,29 @@
     let currentSymbols = [];
     let expectedSymbolOrder = [];
     let keypadStep = 0;
+
+    let complexWires = [];
+    let complexCutIndices = [];
+
+    const RADIO_MAP = {
+        "MEYER": 3.520,
+        "KOPIS": 3.535,
+        "POPLACH": 3.550,
+        "ARCHITEKT": 3.565,
+        "BUM": 3.580
+    };
+    const RADIO_FREQS = [3.520, 3.535, 3.550, 3.565, 3.580];
+    let radioTargetWord = "KOPIS";
+    let radioFreqIdx = 0;
+
+    let memTarget = 1;
+    let memStage = 1;
+    let memDigits = [1, 2, 3, 4];
+    let memHistory = [];
+
+    const LOCK_WORDS = ["BOMB", "KOPI", "DRAT", "ZNAK", "KLID", "STOP", "ZONA", "TAJN"];
+    let lockTargetWord = "BOMB";
+    let lockWheels = [];
 
     function pauseBombTimer() {
         clearInterval(timerInterval);
@@ -1272,21 +1553,17 @@
         isBombActive = true;
 
         const mods = activeLevel.modules;
-        solvedModules = {
-            wires: !mods.includes('wires'),
-            button: !mods.includes('button'),
-            keypad: !mods.includes('keypad')
-        };
-
-        document.getElementById('box-module-wires').style.display = mods.includes('wires') ? 'block' : 'none';
-        document.getElementById('box-module-button').style.display = mods.includes('button') ? 'block' : 'none';
-        document.getElementById('box-module-keypad').style.display = mods.includes('keypad') ? 'block' : 'none';
+        solvedModules = {};
+        ALL_MODULE_KEYS.forEach(k => {
+            solvedModules[k] = !mods.includes(k);
+            const box = document.getElementById(`box-module-${k}`);
+            if (box) box.style.display = mods.includes(k) ? 'block' : 'none';
+            const led = document.getElementById(`led-${k}`);
+            if (led) led.classList.remove('solved');
+        });
 
         document.getElementById('strike-1').classList.remove('active');
         document.getElementById('strike-2').classList.remove('active');
-        document.getElementById('led-wires').classList.remove('solved');
-        document.getElementById('led-button').classList.remove('solved');
-        document.getElementById('led-keypad').classList.remove('solved');
 
         document.getElementById('current-level-label').textContent =
             `${activeLevel.name.toUpperCase()} • MODULY: ${mods.length}`;
@@ -1301,6 +1578,10 @@
         setupWiresModule();
         setupButtonModule();
         setupKeypadModule();
+        setupComplexWiresModule();
+        setupRadioModule();
+        setupMemoryModule();
+        setupLockModule();
 
         document.getElementById('level-menu-view').style.display = 'none';
         document.getElementById('bomb-game-view').style.display = 'block';
@@ -1327,7 +1608,8 @@
     }
 
     function checkWin() {
-        if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
+        const allDone = ALL_MODULE_KEYS.every(k => solvedModules[k]);
+        if (allDone) {
             gameOver = true;
             isBombActive = false;
             pauseBombTimer();
@@ -1352,7 +1634,7 @@
         el.style.color = color;
     }
 
-    /* --- MODUL 1: DRÁTY --- */
+    /* --- MODUL A: DRÁTY --- */
     function setupWiresModule() {
         const colors = [
             { name: 'red', hex: '#ef4444' },
@@ -1401,7 +1683,7 @@
         });
     }
 
-    /* --- MODUL 2: TLAČÍTKO --- */
+    /* --- MODUL B: TLAČÍTKO --- */
     function setupButtonModule() {
         const variants = [
             { color: 'blue', hex: '#2563eb', textColor: '#fff', label: 'ZRUŠIT', action: 'hold', digit: '4' },
@@ -1450,7 +1732,7 @@
         };
     }
 
-    /* --- MODUL 3: SYMBOLY --- */
+    /* --- MODUL C: SYMBOLY --- */
     function setupKeypadModule() {
         keypadStep = 0;
         const shuffled = [...masterSymbols].sort(() => 0.5 - Math.random());
@@ -1482,6 +1764,245 @@
             };
             container.appendChild(btn);
         });
+    }
+
+    /* --- MODUL D: SLOŽITÉ DRÁTY (LED + ZNAK) --- */
+    function shouldCutComplexWire(w) {
+        if (w.color === 'red' && !w.led && w.symbol === '') return true;
+        if (w.color === 'red' && w.led && w.symbol === '★') return true;
+        if (w.color === 'blue' && !w.led && w.symbol === '⚡') return true;
+        if (w.color === 'white' && !w.led) return true;
+        if (w.color === 'striped' && w.led && w.symbol === '') return true;
+        return false;
+    }
+
+    function getComplexCableStyle(colorName) {
+        if (colorName === 'red') return '#ef4444';
+        if (colorName === 'blue') return '#3b82f6';
+        if (colorName === 'white') return '#e2e8f0';
+        return 'repeating-linear-gradient(45deg, #ef4444 0px, #ef4444 6px, #e2e8f0 6px, #e2e8f0 12px)';
+    }
+
+    function setupComplexWiresModule() {
+        const colors = ['red', 'blue', 'white', 'striped'];
+        const symbols = ['', '★', '⚡'];
+        complexWires = [];
+        complexCutIndices = [];
+
+        for (let i = 0; i < 4; i++) {
+            complexWires.push({
+                led: Math.random() < 0.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                symbol: symbols[Math.floor(Math.random() * symbols.length)]
+            });
+        }
+
+        // Zajistíme alespoň jeden kabel ke střihnutí
+        if (!complexWires.some(shouldCutComplexWire)) {
+            complexWires[0] = { led: false, color: 'white', symbol: '' };
+        }
+
+        const container = document.getElementById('complex-wires-container');
+        container.innerHTML = '';
+
+        complexWires.forEach((w, idx) => {
+            const col = document.createElement('div');
+            col.className = 'cwire-col';
+
+            const led = document.createElement('div');
+            led.className = 'cwire-led' + (w.led ? ' on' : '');
+
+            const cableBtn = document.createElement('button');
+            cableBtn.className = 'cwire-cable';
+            cableBtn.style.background = getComplexCableStyle(w.color);
+
+            const symLabel = document.createElement('div');
+            symLabel.className = 'cwire-sym';
+            symLabel.textContent = w.symbol || '—';
+
+            cableBtn.onclick = () => {
+                if (gameOver || solvedModules.complex || cableBtn.classList.contains('cut')) return;
+                if (shouldCutComplexWire(w)) {
+                    cableBtn.classList.add('cut');
+                    complexCutIndices.push(idx);
+                    const targetIndices = complexWires
+                        .map((item, i) => (shouldCutComplexWire(item) ? i : -1))
+                        .filter(i => i !== -1);
+                    if (targetIndices.every(i => complexCutIndices.includes(i))) {
+                        solvedModules.complex = true;
+                        document.getElementById('led-complex').classList.add('solved');
+                        setGameMessage("Modul D (Složité dráty) zneškodněn!", "#22c55e");
+                        checkWin();
+                    }
+                } else {
+                    addStrike("Přestřižen drát, který neměl být střižen!");
+                }
+            };
+
+            col.appendChild(led);
+            col.appendChild(cableBtn);
+            col.appendChild(symLabel);
+            container.appendChild(col);
+        });
+    }
+
+    /* --- MODUL E: VYSÍLAČKA KOPIS --- */
+    function setupRadioModule() {
+        const words = Object.keys(RADIO_MAP);
+        radioTargetWord = words[Math.floor(Math.random() * words.length)];
+        radioFreqIdx = 0;
+        document.getElementById('radio-word-display').textContent = radioTargetWord;
+        updateRadioFreqDisplay();
+    }
+
+    function changeRadioFreq(delta) {
+        if (gameOver || solvedModules.radio) return;
+        const step = delta > 0 ? 1 : -1;
+        radioFreqIdx = (radioFreqIdx + step + RADIO_FREQS.length) % RADIO_FREQS.length;
+        updateRadioFreqDisplay();
+    }
+
+    function updateRadioFreqDisplay() {
+        document.getElementById('radio-freq-display').textContent = RADIO_FREQS[radioFreqIdx].toFixed(3) + " MHz";
+    }
+
+    function submitRadioFreq() {
+        if (gameOver || solvedModules.radio) return;
+        const expected = RADIO_MAP[radioTargetWord];
+        if (RADIO_FREQS[radioFreqIdx] === expected) {
+            solvedModules.radio = true;
+            document.getElementById('led-radio').classList.add('solved');
+            setGameMessage("Modul E (Vysílačka KOPIS) správně naladěn!", "#22c55e");
+            checkWin();
+        } else {
+            addStrike("Špatná frekvence vysílačky!");
+        }
+    }
+
+    /* --- MODUL F: PAMĚŤOVÝ TERMINÁL --- */
+    function setupMemoryModule() {
+        memStage = 1;
+        memHistory = [];
+        memDigits = [1, 2, 3, 4].sort(() => 0.5 - Math.random());
+        memTarget = Math.floor(1 + Math.random() * 4);
+        renderMemoryStage();
+    }
+
+    function renderMemoryStage() {
+        document.getElementById('mem-target-display').textContent = String(memTarget);
+        document.getElementById('mem-stage-display').textContent = `FÁZE ${memStage}/4`;
+        const container = document.getElementById('mem-keys-container');
+        container.innerHTML = '';
+
+        memDigits.forEach((digit, posIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'mem-key-btn';
+            btn.textContent = String(digit);
+            btn.onclick = () => {
+                if (gameOver || solvedModules.memory) return;
+
+                let expectedPos = 0;
+                if (memStage === 1) {
+                    expectedPos = (memTarget === 1) ? 1 : 0;
+                } else if (memStage === 2) {
+                    expectedPos = (memTarget === 2) ? 2 : memDigits.indexOf(4);
+                } else if (memStage === 3) {
+                    const prevDigit = memHistory[0].digit;
+                    expectedPos = memDigits.indexOf(prevDigit);
+                } else if (memStage === 4) {
+                    expectedPos = memHistory[1].pos;
+                }
+
+                if (posIdx === expectedPos) {
+                    memHistory.push({ pos: posIdx, digit });
+                    if (memStage === 4) {
+                        solvedModules.memory = true;
+                        document.getElementById('led-memory').classList.add('solved');
+                        setGameMessage("Modul F (Paměťový terminál) odblokován!", "#22c55e");
+                        checkWin();
+                    } else {
+                        memStage++;
+                        memDigits = [1, 2, 3, 4].sort(() => 0.5 - Math.random());
+                        memTarget = Math.floor(1 + Math.random() * 4);
+                        renderMemoryStage();
+                    }
+                } else {
+                    addStrike("Chyba v paměťové sekvenci! Terminál se vrací na fázi 1.");
+                    setupMemoryModule();
+                }
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    /* --- MODUL G: KÓDOVÝ ZÁMEK --- */
+    function setupLockModule() {
+        lockTargetWord = LOCK_WORDS[Math.floor(Math.random() * LOCK_WORDS.length)];
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        lockWheels = [];
+
+        for (let i = 0; i < 4; i++) {
+            const targetChar = lockTargetWord[i];
+            const options = [targetChar];
+            while (options.length < 4) {
+                const randChar = alphabet[Math.floor(Math.random() * alphabet.length)];
+                if (!options.includes(randChar)) options.push(randChar);
+            }
+            options.sort(() => 0.5 - Math.random());
+            lockWheels.push({ options, idx: 0 });
+        }
+
+        renderLockDials();
+    }
+
+    function renderLockDials() {
+        const container = document.getElementById('lock-dials-container');
+        container.innerHTML = '';
+
+        lockWheels.forEach((wheel, wIdx) => {
+            const col = document.createElement('div');
+            col.className = 'lock-col';
+
+            const upBtn = document.createElement('button');
+            upBtn.className = 'mini-btn';
+            upBtn.textContent = '▲';
+            upBtn.onclick = () => {
+                if (gameOver || solvedModules.lock) return;
+                wheel.idx = (wheel.idx + 1) % wheel.options.length;
+                renderLockDials();
+            };
+
+            const box = document.createElement('div');
+            box.className = 'lock-letter';
+            box.textContent = wheel.options[wheel.idx];
+
+            const downBtn = document.createElement('button');
+            downBtn.className = 'mini-btn';
+            downBtn.textContent = '▼';
+            downBtn.onclick = () => {
+                if (gameOver || solvedModules.lock) return;
+                wheel.idx = (wheel.idx - 1 + wheel.options.length) % wheel.options.length;
+                renderLockDials();
+            };
+
+            col.appendChild(upBtn);
+            col.appendChild(box);
+            col.appendChild(downBtn);
+            container.appendChild(col);
+        });
+    }
+
+    function submitLockWord() {
+        if (gameOver || solvedModules.lock) return;
+        const entered = lockWheels.map(w => w.options[w.idx]).join('');
+        if (entered === lockTargetWord) {
+            solvedModules.lock = true;
+            document.getElementById('led-lock').classList.add('solved');
+            setGameMessage("Modul G (Kódový zámek) odemčen!", "#22c55e");
+            checkWin();
+        } else {
+            addStrike(`Špatný kód zámku (${entered})!`);
+        }
     }
 </script>
 
