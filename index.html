@@ -95,6 +95,58 @@
             100% { background-color: #000000; }
         }
 
+        /* ================= DEFUSAL SUCCESS ANIMATION OVERLAY ================= */
+        #defuse-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(5, 22, 14, 0.92);
+            pointer-events: none;
+        }
+
+        #defuse-overlay.active {
+            display: flex;
+            animation: defuseFade 1.8s ease forwards;
+        }
+
+        .defuse-box {
+            border: 3px solid var(--accent-green);
+            background: #0b1f15;
+            padding: 28px 36px;
+            text-align: center;
+            font-family: var(--font-mono);
+            box-shadow: 0 0 35px rgba(34, 197, 94, 0.45);
+            animation: defusePop 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+
+        .defuse-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-green);
+            letter-spacing: 2px;
+        }
+
+        .defuse-sub {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #dcfce7;
+        }
+
+        @keyframes defusePop {
+            0% { transform: scale(0.75); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes defuseFade {
+            0% { opacity: 0; }
+            15% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
         /* ================= LOADING INTRO SCREEN ================= */
         #intro-overlay {
             position: fixed;
@@ -428,58 +480,55 @@
             color: #fff;
         }
 
-        /* ================= LEVEL SELECTOR & BOMB DEFUSAL MINI-GAME ================= */
-        .levels-grid {
+        /* ================= 10 LEVEL BUTTONS & BOMB DEFUSAL ================= */
+        .levels-buttons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 12px;
             margin-top: 16px;
         }
 
-        .level-card {
-            background: #0c141b;
+        .level-btn-card {
+            background: #0b131a;
             border: 2px solid var(--border-color);
             padding: 14px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .level-card.unlocked {
+        .level-btn-card.unlocked {
             border-color: var(--accent-blue);
         }
 
-        .level-card.completed {
+        .level-btn-card.completed {
             border-color: var(--accent-green);
-            background: #0b1913;
+            background: #0b1812;
         }
 
-        .level-card.locked {
-            opacity: 0.55;
+        .level-btn-card.locked {
+            opacity: 0.5;
             border-style: dashed;
         }
 
-        .level-top {
+        .level-btn-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             font-family: var(--font-mono);
             font-size: 12px;
         }
 
-        .level-name {
+        .level-btn-title {
             font-family: var(--font-mono);
             font-size: 14px;
             font-weight: bold;
             color: #fff;
         }
 
-        .level-specs {
+        .level-btn-meta {
             font-family: var(--font-mono);
             font-size: 11px;
             color: var(--text-dim);
-            line-height: 1.5;
         }
 
         .bomb-casing {
@@ -487,15 +536,8 @@
             border: 4px solid #475569;
             padding: 20px;
             border-radius: 4px;
-            max-width: 820px;
-            margin: 18px auto 0 auto;
-            box-shadow: 0 0 25px rgba(245, 158, 11, 0.14);
-            animation: bombAppear 0.35s ease;
-        }
-
-        @keyframes bombAppear {
-            from { opacity: 0; transform: scale(0.97); }
-            to { opacity: 1; transform: scale(1); }
+            max-width: 800px;
+            margin: 16px auto 0 auto;
         }
 
         .bomb-top-bar {
@@ -508,23 +550,6 @@
             margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 12px;
-        }
-
-        .light-indicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-mono);
-            font-size: 12px;
-            color: #fde047;
-        }
-
-        .lamp-bulb {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #facc15;
-            box-shadow: 0 0 12px #facc15, 0 0 22px #f59e0b;
         }
 
         .bomb-timer {
@@ -685,6 +710,14 @@
     <div class="shockwave"></div>
 </div>
 
+<!-- ================= ANIMACE ZNEŠKODNĚNÍ BOMBY ================= -->
+<div id="defuse-overlay">
+    <div class="defuse-box">
+        <div class="defuse-title">✓ BOMBA ZNEŠKODNĚNA</div>
+        <div class="defuse-sub" id="defuse-sub-text">ODEMYKÁM DALŠÍ LEVEL...</div>
+    </div>
+</div>
+
 <!-- ================= ÚVODNÍ LOADING ANIMACE ================= -->
 <div id="intro-overlay">
     <div id="loader-step" style="display:flex; flex-direction:column; align-items:center;">
@@ -815,8 +848,8 @@
                     <div class="meta-line">DŮKAZNÍ MATERIÁL #01</div>
                     <h3>Zajištěné stopy z místa činu</h3>
                     <p>• Zbytky izolační pásky a kuchyňského budíku.<br>
-                    • Útržek papíru se sériovým číslem modulu.<br>
-                    • Záznam z bezpečnostní kamery (poškozený).</p>
+- Útržek papíru se sériovým číslem modulu.<br>
+- Záznam z bezpečnostní kamery (poškozený).</p>
                 </div>
             </div>
         </div>
@@ -871,20 +904,20 @@
                 <div class="dossier-card">
                     <h3>MODUL 1: DRÁTY (4 vodiče)</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-                    • Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
-                    • Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
-                    • Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
-                    • Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
+- Pokud jsou na bombě <strong>více než 2 červené dráty</strong> a poslední číslice sériového čísla je <strong>lichá</strong>, přestřihni <strong>poslední červený drát</strong>.<br>
+- Jinak, pokud je <strong>poslední drát žlutý</strong> a nejsou tam žádné červené dráty, přestřihni <strong>první drát</strong>.<br>
+- Jinak, pokud je tam <strong>přesně jeden modrý drát</strong>, přestřihni <strong>první drát</strong>.<br>
+- Ve všech ostatních případech přestřihni <strong>druhý drát</strong>.
                     </p>
                 </div>
 
                 <div class="dossier-card">
                     <h3>MODUL 2: TLAČÍTKO</h3>
                     <p style="font-size: 14px; line-height: 1.5;">
-                    • Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
-                    • Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
-                    • Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
-                    • V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
+- Pokud je tlačítko <strong>modré</strong> a je na něm nápis <strong>„ZRUŠIT“</strong>, tlačítko <strong>podrž</strong> a pusť ho, až bude na časovači v jakékoliv pozici číslice <strong>4</strong>.<br>
+- Pokud je tlačítko <strong>červené</strong> a je na něm nápis <strong>„ODPÁLIT“</strong>, pouze na něj <strong>jednou klikni</strong> (nedržet!).<br>
+- Pokud je tlačítko <strong>žluté</strong>, <strong>podrž</strong> ho a pusť, až bude na časovači číslice <strong>5</strong>.<br>
+- V ostatních případech tlačítko <strong>podrž</strong> a pusť, až bude na časovači číslice <strong>1</strong>.
                     </p>
                 </div>
 
@@ -893,47 +926,40 @@
                     <p style="font-size: 14px; line-height: 1.5;">
                         Stiskni 4 zobrazené symboly přesně v tom pořadí, v jakém jdou za sebou v tomto seznamu (shora dolů):<br><br>
                         <strong>1. ☢ (Radioaktivita)<br>
-                        2. ⚡ (Blesk)<br>
-                        3. ☣ (Biohazard)<br>
-                        4. ⚙ (Ozubené kolo)<br>
-                        5. ☠ (Lebka)<br>
-                        6. ★ (Hvězda)</strong>
+2. ⚡ (Blesk)<br>
+3. ☣ (Biohazard)<br>
+4. ⚙ (Ozubené kolo)<br>
+5. ☠ (Lebka)<br>
+6. ★ (Hvězda)</strong>
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= 5. SIMULÁTOR BOMBY (10 LEVELŮ) ================= -->
+    <!-- ================= 5. SIMULÁTOR BOMBY (HRA) ================= -->
     <section id="hra" class="tab-section">
         <div class="panel">
             <div class="panel-header">
-                <h2>Výcvikový polygon • 10 úrovní zneškodnění</h2>
-                <span class="tag tag-red" id="unlocked-counter-tag">ODEMČENO: LEVEL 1 / 10</span>
+                <h2>Simulátor zneškodnění nástražného systému</h2>
+                <span class="tag tag-red" id="level-progress-tag">LEVEL 1 / 10</span>
             </div>
-            <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile level zapneš, rozsvítí se světlo na stanovišti, objeví se bomba a začne běžet čas. Splněním levelu odemkneš další — při výbuchu se vrátíš zpět k výběru levelů a musíš to zkusit znovu.</p>
+            <p><strong>Pravidla:</strong> Vyber si odemčený level. Jakmile ho zapneš, objeví se bomba a hned začne tikat čas. Když bombu zneškodníš, proběhne animace a otevře se další level. Když vybuchneš, dojde k výbuchu a načtení do intranetu.</p>
 
-            <!-- Výběr levelů -->
-            <div id="level-select-screen">
-                <div class="levels-grid" id="levels-grid"></div>
-                <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-                    <button class="btn-retro btn-danger" onclick="resetLevelProgress()">↺ Resetovat postup levelů</button>
-                </div>
+            <!-- 10 tlačítek levelů -->
+            <div id="level-menu-view">
+                <div class="levels-buttons-grid" id="levels-buttons-grid"></div>
             </div>
 
-            <!-- Aktivní bomba po zapnutí levelu -->
-            <div id="active-bomb-screen" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                    <button class="btn-retro" onclick="abortToLevelSelect()">← Zpět na výběr levelů</button>
-                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="active-level-banner"></div>
+            <!-- Aktivní bomba -->
+            <div id="bomb-game-view" style="display: none;">
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn-retro" onclick="backToLevelMenu()">← Výběr levelů</button>
+                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);" id="current-level-label"></div>
                 </div>
 
                 <div class="bomb-casing">
                     <div class="bomb-top-bar">
-                        <div class="light-indicator">
-                            <span class="lamp-bulb"></span>
-                            <span>SVĚTLO ZAPNUTO</span>
-                        </div>
                         <div class="bomb-timer" id="timer-display">03:00</div>
                         <div class="bomb-serial">SÉRIOVÉ ČÍSLO: <strong id="serial-display">KOPIS-847</strong></div>
                         <div class="strikes-box">
@@ -943,16 +969,16 @@
                         </div>
                     </div>
 
-                    <div class="modules-grid" id="modules-grid">
+                    <div class="modules-grid">
                         <!-- Modul 1: Dráty -->
-                        <div class="module-box" id="mod-wires-box">
+                        <div class="module-box" id="box-module-wires">
                             <div class="module-led" id="led-wires"></div>
                             <div class="module-title">Modul A • Vodiče</div>
                             <div id="wires-container"></div>
                         </div>
 
                         <!-- Modul 2: Tlačítko -->
-                        <div class="module-box" id="mod-button-box">
+                        <div class="module-box" id="box-module-button">
                             <div class="module-led" id="led-button"></div>
                             <div class="module-title">Modul B • Spínač</div>
                             <button id="bomb-big-btn" class="big-bomb-btn">NAČÍTÁNÍ...</button>
@@ -962,14 +988,14 @@
                         </div>
 
                         <!-- Modul 3: Symboly -->
-                        <div class="module-box" id="mod-keypad-box">
+                        <div class="module-box" id="box-module-keypad">
                             <div class="module-led" id="led-keypad"></div>
                             <div class="module-title">Modul C • Kódové znaky</div>
                             <div class="keypad-grid" id="keypad-container"></div>
                         </div>
                     </div>
 
-                    <div class="game-msg" id="game-status-msg">Bomba aktivována. Popiš moduly operátorovi!</div>
+                    <div class="game-msg" id="game-status-msg">Systém aktivní. Komunikuj s operátorem!</div>
                 </div>
             </div>
         </div>
@@ -1014,7 +1040,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         playIntro('PŘIPOJOVÁNÍ K INTRANETU KOPIS...');
-        renderLevelSelect();
+        renderLevelButtons();
     });
 
     /* ================= ZVUKOVÝ EFEKT VÝBUCHU ================= */
@@ -1049,9 +1075,10 @@
         } catch (e) {}
     }
 
-    /* ================= VÝBUCH -> ČERNO -> LOADING -> VÝBĚR LEVELŮ ================= */
+    /* ================= VÝBUCH -> ČERNO -> LOADING ================= */
     function triggerExplosionSequence() {
         gameOver = true;
+        isBombActive = false;
         pauseBombTimer();
 
         const explosionOverlay = document.getElementById('explosion-overlay');
@@ -1062,13 +1089,32 @@
         explosionOverlay.classList.add('active');
 
         setTimeout(() => {
-            returnToLevelSelectAfterRound();
+            backToLevelMenu();
             playIntro('OBNOVOVÁNÍ SPOJENÍ S INTRANETEM...');
         }, 3100);
 
         setTimeout(() => {
             explosionOverlay.classList.remove('active');
         }, 3450);
+    }
+
+    /* ================= ANIMACE ZNEŠKODNĚNÍ ================= */
+    function playDefuseAnimation(nextLevelNum) {
+        const defuseOverlay = document.getElementById('defuse-overlay');
+        const subText = document.getElementById('defuse-sub-text');
+
+        subText.textContent = nextLevelNum <= LEVELS.length
+            ? `OTEVÍRÁ SE LEVEL ${nextLevelNum}...`
+            : "VŠECHNY LEVELY SPLNĚNY!";
+
+        defuseOverlay.classList.remove('active');
+        void defuseOverlay.offsetWidth;
+        defuseOverlay.classList.add('active');
+
+        setTimeout(() => {
+            defuseOverlay.classList.remove('active');
+            backToLevelMenu();
+        }, 1800);
     }
 
     /* ================= PŘEPÍNÁNÍ ZÁLOŽEK ================= */
@@ -1080,7 +1126,7 @@
         btnElement.classList.add('active');
 
         if (tabId === 'hra') {
-            if (isLevelRoundActive && !gameOver) {
+            if (isBombActive && !gameOver) {
                 startBombTimer();
             }
         } else {
@@ -1088,100 +1134,72 @@
         }
     }
 
-    /* ================= 10 LEVELŮ KONFIGURACE & POSTUP ================= */
+    /* ================= 10 LEVELŮ ================= */
     const LEVELS = [
-        { level: 1, title: "Brigádník", seconds: 180, modules: ['wires', 'button'] },
-        { level: 2, title: "Zácvik na KOPIS", seconds: 150, modules: ['wires', 'keypad'] },
-        { level: 3, title: "Noční směna", seconds: 150, modules: ['wires', 'button', 'keypad'] },
-        { level: 4, title: "Horký drát", seconds: 125, modules: ['wires', 'button', 'keypad'] },
-        { level: 5, title: "Sériový poplach", seconds: 110, modules: ['wires', 'button', 'keypad'] },
-        { level: 6, title: "Rychlá ruka", seconds: 95, modules: ['wires', 'button', 'keypad'] },
-        { level: 7, title: "Pod tlakem", seconds: 80, modules: ['wires', 'button', 'keypad'] },
-        { level: 8, title: "Krizový režim", seconds: 65, modules: ['wires', 'button', 'keypad'] },
-        { level: 9, title: "Poslední šance", seconds: 50, modules: ['wires', 'button', 'keypad'] },
-        { level: 10, title: "Mistr demolice", seconds: 40, modules: ['wires', 'button', 'keypad'] }
+        { level: 1, name: "Level 1", seconds: 180, modules: ['wires', 'button'] },
+        { level: 2, name: "Level 2", seconds: 150, modules: ['wires', 'keypad'] },
+        { level: 3, name: "Level 3", seconds: 140, modules: ['wires', 'button', 'keypad'] },
+        { level: 4, name: "Level 4", seconds: 120, modules: ['wires', 'button', 'keypad'] },
+        { level: 5, name: "Level 5", seconds: 105, modules: ['wires', 'button', 'keypad'] },
+        { level: 6, name: "Level 6", seconds: 90,  modules: ['wires', 'button', 'keypad'] },
+        { level: 7, name: "Level 7", seconds: 75,  modules: ['wires', 'button', 'keypad'] },
+        { level: 8, name: "Level 8", seconds: 60,  modules: ['wires', 'button', 'keypad'] },
+        { level: 9, name: "Level 9", seconds: 50,  modules: ['wires', 'button', 'keypad'] },
+        { level: 10, name: "Level 10", seconds: 40, modules: ['wires', 'button', 'keypad'] }
     ];
 
-    const STORAGE_KEY = "meyer_bomb_unlocked_level_v1";
+    let unlockedLevel = 1;
+    let activeLevel = LEVELS[0];
+    let isBombActive = false;
 
-    function getUnlockedLevel() {
-        const saved = parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10);
-        return isNaN(saved) ? 1 : Math.min(Math.max(saved, 1), LEVELS.length);
-    }
-
-    function setUnlockedLevel(lvl) {
-        const clamped = Math.min(Math.max(lvl, 1), LEVELS.length);
-        localStorage.setItem(STORAGE_KEY, String(clamped));
-    }
-
-    function resetLevelProgress() {
-        localStorage.removeItem(STORAGE_KEY);
-        returnToLevelSelectAfterRound();
-        renderLevelSelect();
-    }
-
-    function formatSecondsToClock(totalSecs) {
-        const safe = Math.max(0, totalSecs);
-        const mins = String(Math.floor(safe / 60)).padStart(2, '0');
-        const secs = String(safe % 60).padStart(2, '0');
+    function formatClock(sec) {
+        const s = Math.max(0, sec);
+        const mins = String(Math.floor(s / 60)).padStart(2, '0');
+        const secs = String(s % 60).padStart(2, '0');
         return `${mins}:${secs}`;
     }
 
-    function renderLevelSelect() {
-        const unlocked = getUnlockedLevel();
-        document.getElementById('unlocked-counter-tag').textContent = `ODEMČENO: LEVEL ${unlocked} / ${LEVELS.length}`;
-
-        const grid = document.getElementById('levels-grid');
+    function renderLevelButtons() {
+        document.getElementById('level-progress-tag').textContent = `ODEMČENO: LEVEL ${unlockedLevel} / 10`;
+        const grid = document.getElementById('levels-buttons-grid');
         grid.innerHTML = '';
 
-        LEVELS.forEach(cfg => {
-            const isUnlocked = cfg.level <= unlocked;
-            const isCompleted = cfg.level < unlocked;
+        LEVELS.forEach(lvl => {
+            const isUnlocked = lvl.level <= unlockedLevel;
+            const isCompleted = lvl.level < unlockedLevel;
 
             const card = document.createElement('div');
-            card.className = `level-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
+            card.className = `level-btn-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
 
-            const statusLabel = isCompleted
-                ? '<span style="color: var(--accent-green);">✓ SPLNĚNO</span>'
-                : (isUnlocked ? '<span style="color: var(--accent-blue);">● ODEMČENO</span>' : '<span style="color: var(--text-dim);">🔒 ZAMČENO</span>');
+            const badge = isCompleted
+                ? '<span style="color: var(--accent-green);">SPLNĚNO</span>'
+                : (isUnlocked ? '<span style="color: var(--accent-blue);">ODEMČENO</span>' : '<span style="color: var(--text-dim);">ZAMČENO</span>');
 
             card.innerHTML = `
-                <div>
-                    <div class="level-top">
-                        <span>LEVEL ${cfg.level}</span>
-                        ${statusLabel}
-                    </div>
-                    <div class="level-name" style="margin-top: 6px;">${cfg.title}</div>
-                    <div class="level-specs" style="margin-top: 6px;">
-                        Čas: <strong>${formatSecondsToClock(cfg.seconds)}</strong><br>
-                        Moduly: <strong>${cfg.modules.length}</strong>
-                    </div>
+                <div class="level-btn-header">
+                    <span>#${lvl.level}</span>
+                    ${badge}
                 </div>
-                <button class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="startLevel(${cfg.level})">
-                    ${isUnlocked ? 'Zapnout level' : 'Zamčeno'}
+                <div class="level-btn-title">${lvl.name}</div>
+                <div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Modulů: ${lvl.modules.length}</div>
+                <button class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">
+                    ${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}
                 </button>
             `;
-
             grid.appendChild(card);
         });
     }
 
-    function returnToLevelSelectAfterRound() {
+    function backToLevelMenu() {
         pauseBombTimer();
-        isLevelRoundActive = false;
+        isBombActive = false;
         gameOver = true;
-        document.getElementById('active-bomb-screen').style.display = 'none';
-        document.getElementById('level-select-screen').style.display = 'block';
-        renderLevelSelect();
-    }
-
-    function abortToLevelSelect() {
-        returnToLevelSelectAfterRound();
+        document.getElementById('bomb-game-view').style.display = 'none';
+        document.getElementById('level-menu-view').style.display = 'block';
+        renderLevelButtons();
     }
 
     /* ================= SIMULÁTOR BOMBY LOGIKA ================= */
-    let currentLevelCfg = LEVELS[0];
-    let isLevelRoundActive = false;
     let timeLeft = 180;
     let timerInterval = null;
     let strikes = 0;
@@ -1208,7 +1226,7 @@
     }
 
     function startBombTimer() {
-        if (gameOver || timerInterval || !isLevelRoundActive) return;
+        if (gameOver || timerInterval || !isBombActive) return;
         updateTimerDisplay();
         timerInterval = setInterval(() => {
             if (gameOver) return;
@@ -1221,28 +1239,26 @@
         }, 1000);
     }
 
-    function startLevel(levelNumber) {
-        const unlocked = getUnlockedLevel();
-        if (levelNumber > unlocked) return;
+    function launchLevel(levelNum) {
+        if (levelNum > unlockedLevel) return;
+        activeLevel = LEVELS.find(l => l.level === levelNum) || LEVELS[0];
 
-        currentLevelCfg = LEVELS.find(l => l.level === levelNumber) || LEVELS[0];
         pauseBombTimer();
-
-        timeLeft = currentLevelCfg.seconds;
+        timeLeft = activeLevel.seconds;
         strikes = 0;
         gameOver = false;
-        isLevelRoundActive = true;
+        isBombActive = true;
 
-        const activeMods = currentLevelCfg.modules;
+        const mods = activeLevel.modules;
         solvedModules = {
-            wires: !activeMods.includes('wires'),
-            button: !activeMods.includes('button'),
-            keypad: !activeMods.includes('keypad')
+            wires: !mods.includes('wires'),
+            button: !mods.includes('button'),
+            keypad: !mods.includes('keypad')
         };
 
-        document.getElementById('mod-wires-box').style.display = activeMods.includes('wires') ? 'block' : 'none';
-        document.getElementById('mod-button-box').style.display = activeMods.includes('button') ? 'block' : 'none';
-        document.getElementById('mod-keypad-box').style.display = activeMods.includes('keypad') ? 'block' : 'none';
+        document.getElementById('box-module-wires').style.display = mods.includes('wires') ? 'block' : 'none';
+        document.getElementById('box-module-button').style.display = mods.includes('button') ? 'block' : 'none';
+        document.getElementById('box-module-keypad').style.display = mods.includes('keypad') ? 'block' : 'none';
 
         document.getElementById('strike-1').classList.remove('active');
         document.getElementById('strike-2').classList.remove('active');
@@ -1250,10 +1266,10 @@
         document.getElementById('led-button').classList.remove('solved');
         document.getElementById('led-keypad').classList.remove('solved');
 
-        document.getElementById('active-level-banner').textContent =
-            `LEVEL ${currentLevelCfg.level}: ${currentLevelCfg.title.toUpperCase()} (${activeMods.length} MODULY)`;
+        document.getElementById('current-level-label').textContent =
+            `${activeLevel.name.toUpperCase()} • MODULY: ${mods.length}`;
 
-        setGameMessage("Světlo zapnuto! Bomba je aktivní — komunikuj s operátorem!", "#fde047");
+        setGameMessage("Bomba aktivována! Čas běží — komunikuj s operátorem!", "#d1e0ec");
 
         const randNum = Math.floor(100 + Math.random() * 900);
         serialNumber = "KOPIS-" + randNum;
@@ -1264,15 +1280,15 @@
         setupButtonModule();
         setupKeypadModule();
 
-        document.getElementById('level-select-screen').style.display = 'none';
-        document.getElementById('active-bomb-screen').style.display = 'block';
+        document.getElementById('level-menu-view').style.display = 'none';
+        document.getElementById('bomb-game-view').style.display = 'block';
 
         updateTimerDisplay();
         startBombTimer();
     }
 
     function updateTimerDisplay() {
-        document.getElementById('timer-display').textContent = formatSecondsToClock(timeLeft);
+        document.getElementById('timer-display').textContent = formatClock(timeLeft);
     }
 
     function addStrike(reason) {
@@ -1291,23 +1307,19 @@
     function checkWin() {
         if (solvedModules.wires && solvedModules.button && solvedModules.keypad) {
             gameOver = true;
-            isLevelRoundActive = false;
+            isBombActive = false;
             pauseBombTimer();
 
-            const unlocked = getUnlockedLevel();
-            let extraInfo = "";
-            if (currentLevelCfg.level === unlocked && currentLevelCfg.level < LEVELS.length) {
-                setUnlockedLevel(unlocked + 1);
-                extraInfo = ` Odemčen LEVEL ${unlocked + 1}!`;
-            } else if (currentLevelCfg.level === LEVELS.length) {
-                extraInfo = " Dohrál jsi všech 10 levelů!";
+            let nextLvl = unlockedLevel;
+            if (activeLevel.level === unlockedLevel && unlockedLevel < LEVELS.length) {
+                unlockedLevel++;
+                nextLvl = unlockedLevel;
+            } else if (activeLevel.level < LEVELS.length) {
+                nextLvl = activeLevel.level + 1;
             }
 
-            setGameMessage(`LEVEL ${currentLevelCfg.level} SPLNĚN!${extraInfo} Vracím do výběru levelů...`, "#22c55e");
-
-            setTimeout(() => {
-                returnToLevelSelectAfterRound();
-            }, 1800);
+            setGameMessage("BOMBA ZNEŠKODNĚNA! Probíhá ověření...", "#22c55e");
+            playDefuseAnimation(nextLvl);
         }
     }
 
