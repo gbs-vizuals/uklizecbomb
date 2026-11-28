@@ -120,7 +120,71 @@
             to { opacity: 1; }
         }
 
-        /* ================= POČÍTAČOVÁ PLOCHA ================= */
+        /* ================= ANIMACE STAHOVÁNÍ NA PLOCHU WEBU ================= */
+        #web-download-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 9, 13, 0.82);
+            z-index: 10090;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #web-download-overlay.active {
+            display: flex;
+        }
+
+        .dl-modal {
+            width: min(440px, 100%);
+            background: var(--bg-panel);
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            font-family: var(--font-mono);
+        }
+
+        .dl-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .dl-sub {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 14px;
+        }
+
+        .dl-bar-track {
+            width: 100%;
+            height: 18px;
+            background: #060a0d;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .dl-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            transition: width 0.08s linear;
+        }
+
+        .dl-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--accent-green);
+        }
+
+        /* ================= POČÍTAČOVÁ PLOCHA WEBU ================= */
         .desktop-bar {
             background: rgba(11, 19, 25, 0.9);
             border-bottom: 1px solid var(--border-color);
@@ -164,6 +228,12 @@
             align-items: center;
             gap: 6px;
             user-select: none;
+            animation: iconPopIn 0.35s ease;
+        }
+
+        @keyframes iconPopIn {
+            0% { transform: scale(0.75); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         .desktop-icon:hover {
@@ -174,6 +244,16 @@
         .desktop-icon.featured {
             border-color: rgba(34, 197, 94, 0.45);
             background: rgba(34, 197, 94, 0.08);
+        }
+
+        .desktop-icon.installed-bomb {
+            border-color: rgba(239, 68, 68, 0.5);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .desktop-icon.installed-manual {
+            border-color: rgba(245, 158, 11, 0.5);
+            background: rgba(245, 158, 11, 0.08);
         }
 
         .desktop-icon-glyph {
@@ -734,6 +814,24 @@
     </div>
 </div>
 
+<!-- ================= ANIMACE STAHOVÁNÍ NA PLOCHU WEBU ================= -->
+<div id="web-download-overlay">
+    <div class="dl-modal">
+        <div class="dl-header">
+            <span id="dl-glyph">⬇</span>
+            <span id="dl-title">STAHOVÁNÍ NA PLOCHU...</span>
+        </div>
+        <div class="dl-sub" id="dl-sub">Připravuji ikonu pro plochu KOPIS OS...</div>
+        <div class="dl-bar-track">
+            <div class="dl-bar-fill" id="dl-bar-fill"></div>
+        </div>
+        <div class="dl-footer">
+            <span id="dl-status">STAHUJI...</span>
+            <span id="dl-percent">0%</span>
+        </div>
+    </div>
+</div>
+
 <!-- ================= ÚVODNÍ LOADING ANIMACE ================= -->
 <div id="intro-overlay">
     <div id="loader-step" style="display:flex; flex-direction:column; align-items:center;">
@@ -746,14 +844,14 @@
     </div>
 </div>
 
-<!-- ================= POČÍTAČOVÁ PLOCHA (JEN MEYER.net) ================= -->
+<!-- ================= POČÍTAČOVÁ PLOCHA WEBU ================= -->
 <div class="desktop-bar">
     <span><strong>KOPIS OS v2.4</strong> • PLOCHA STANICE (MEYER Adámek • ID 000404)</span>
-    <span style="color: var(--text-dim);">Kliknutím otevřeš MEYER.net</span>
+    <span style="color: var(--text-dim);">Kliknutím otevřeš aplikaci na ploše</span>
 </div>
 
 <div class="desktop-workspace">
-    <div class="desktop-icons-grid">
+    <div class="desktop-icons-grid" id="desktop-icons-grid">
         <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
             <span class="desktop-icon-glyph">🌐</span>
             <span class="desktop-icon-label">MEYER.net</span>
@@ -801,13 +899,12 @@
         </nav>
 
         <main>
-            <!-- PŘEHLED INTRANETU -->
             <div class="panel">
                 <div class="panel-header">
                     <h2>Vítejte v síti MEYER.net</h2>
                     <span class="tag tag-green">Status: Připojeno</span>
                 </div>
-                <p>Zvol záložku v horním menu nebo využij rychlé akce níže pro instalaci aplikace <strong>Tréninková bomba</strong> a stažení <strong>Manuálu</strong>.</p>
+                <p>Zvol záložku v horním menu nebo nainstaluj aplikace na plochu tohoto webu.</p>
             </div>
 
             <!-- ZÁLOŽKA / SEKCE: TRÉNINKOVÁ BOMBA -->
@@ -817,12 +914,11 @@
                     <span class="tag tag-red">Aplikace • Levely a hra</span>
                 </div>
                 <p>
-                    Nainstalujte si aplikaci <strong>Tréninková bomba</strong> na plochu. Po spuštění se vám rovnou zobrazí jednotlivé levely a samotná hra s bombou.
+                    Nainstalujte si aplikaci <strong>Tréninková bomba</strong> přímo na plochu tohoto webu. Po spuštění se vám hned otevřou jednotlivé levely a samotná hra s bombou.
                 </p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
-                    <button type="button" class="btn-retro btn-success" onclick="installBombShortcutToDesktop()">⬇ Nainstalovat na plochu</button>
+                    <button type="button" class="btn-retro btn-success" id="btn-install-bomb" onclick="startDesktopDownload('bomb')">⬇ Nainstalovat na plochu</button>
                     <button type="button" class="btn-retro" onclick="openAppWindow('hra')">💣 Otevřít levely a hru</button>
-                    <a href="hra.html" target="_blank" class="btn-retro">↗ Spustit samostatně (hra.html)</a>
                 </div>
             </div>
 
@@ -834,7 +930,7 @@
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                     <a href="manual.pdf" download="manual.pdf" class="btn-retro">⬇ Stáhnout manuál</a>
-                    <button type="button" class="btn-retro" onclick="installManualShortcutToDesktop()">📌 Ikona manuálu na plochu</button>
+                    <button type="button" class="btn-retro" id="btn-install-manual" onclick="startDesktopDownload('manual')">📌 Ikona manuálu na plochu</button>
                 </div>
             </div>
         </main>
@@ -1017,10 +1113,9 @@
             <h2>Manuál</h2>
             <span class="tag tag-amber">Dokumentace</span>
         </div>
-        <p>Stáhněte si aktuální manuál nebo si vytvořte ikonu manuálu na plochu.</p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
             <a href="manual.pdf" download="manual.pdf" class="btn-retro">⬇ Stáhnout manuál</a>
-            <button type="button" class="btn-retro" onclick="installManualShortcutToDesktop()">📌 Ikona manuálu na plochu</button>
+            <button type="button" class="btn-retro" onclick="startDesktopDownload('manual')">📌 Ikona manuálu na plochu</button>
         </div>
     </div>
 </div>
@@ -1047,10 +1142,7 @@
 
         <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <span style="font-size: 13px; color: var(--text-dim);">Okno můžeš přetahovat, zmenšovat nebo shodit na lištu — čas běží dál.</span>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="button" class="btn-retro btn-success" onclick="installBombShortcutToDesktop()">⬇ Nainstalovat na plochu</button>
-                <a href="hra.html" target="_blank" class="btn-retro">↗ Samostatná záložka (hra.html)</a>
-            </div>
+            <button type="button" class="btn-retro btn-success" onclick="startDesktopDownload('bomb')">⬇ Nainstalovat na plochu</button>
         </div>
 
         <div id="level-menu-view">
@@ -1125,44 +1217,124 @@
 </div>
 
 <script>
-    /* ================= ZÁSTUPCI NA PLOCHU ================= */
-    function downloadTextFile(filename, content) {
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
+    /* ================= IKONY NA PLOŠE WEBU + ANIMACE STAHOVÁNÍ ================= */
+    const DESKTOP_ITEMS_KEY = "meyer_kopis_desktop_items";
+    let isDownloadingToDesktop = false;
 
-    function getBasePageUrl() {
-        const u = new URL(window.location.href);
-        u.hash = '';
-        return u.toString();
-    }
-
-    function installBombShortcutToDesktop() {
-        const targetUrl = `${getBasePageUrl()}#treninkova-bomba`;
-        const shortcutContent = `[InternetShortcut]\r\nURL=${targetUrl}\r\n`;
-        downloadTextFile('Treninkova-bomba.url', shortcutContent);
-        openAppWindow('hra');
-    }
-
-    function installManualShortcutToDesktop() {
-        const base = new URL('.', window.location.href).toString();
-        const manualUrl = `${base}manual.pdf`;
-        const shortcutContent = `[InternetShortcut]\r\nURL=${manualUrl}\r\n`;
-        downloadTextFile('Manual.url', shortcutContent);
-    }
-
-    function handleHashTarget() {
-        if (window.location.hash === '#treninkova-bomba') {
-            openIntranetWindow();
-            openAppWindow('hra');
+    function loadDesktopItems() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(DESKTOP_ITEMS_KEY) || "[]");
+            return Array.isArray(raw) ? raw.filter(x => x === 'bomb' || x === 'manual') : [];
+        } catch (e) {
+            return [];
         }
+    }
+
+    function saveDesktopItems(items) {
+        localStorage.setItem(DESKTOP_ITEMS_KEY, JSON.stringify(items));
+    }
+
+    function renderDesktopIcons() {
+        const grid = document.getElementById('desktop-icons-grid');
+        if (!grid) return;
+        const items = loadDesktopItems();
+
+        grid.innerHTML = `
+            <button type="button" class="desktop-icon featured" onclick="openIntranetWindow()">
+                <span class="desktop-icon-glyph">🌐</span>
+                <span class="desktop-icon-label">MEYER.net</span>
+            </button>
+        `;
+
+        if (items.includes('bomb')) {
+            const bombBtn = document.createElement('button');
+            bombBtn.type = 'button';
+            bombBtn.className = 'desktop-icon installed-bomb';
+            bombBtn.onclick = () => openAppWindow('hra');
+            bombBtn.innerHTML = `
+                <span class="desktop-icon-glyph">💣</span>
+                <span class="desktop-icon-label">Tréninková bomba</span>
+            `;
+            grid.appendChild(bombBtn);
+        }
+
+        if (items.includes('manual')) {
+            const manualBtn = document.createElement('button');
+            manualBtn.type = 'button';
+            manualBtn.className = 'desktop-icon installed-manual';
+            manualBtn.onclick = () => openAppWindow('manualy');
+            manualBtn.innerHTML = `
+                <span class="desktop-icon-glyph">📄</span>
+                <span class="desktop-icon-label">Manuál</span>
+            `;
+            grid.appendChild(manualBtn);
+        }
+
+        const btnBomb = document.getElementById('btn-install-bomb');
+        if (btnBomb) {
+            btnBomb.textContent = items.includes('bomb') ? '✓ Nainstalováno na ploše' : '⬇ Nainstalovat na plochu';
+        }
+
+        const btnManual = document.getElementById('btn-install-manual');
+        if (btnManual) {
+            btnManual.textContent = items.includes('manual') ? '✓ Ikona je na ploše' : '📌 Ikona manuálu na plochu';
+        }
+    }
+
+    function startDesktopDownload(type) {
+        if (isDownloadingToDesktop) return;
+        const items = loadDesktopItems();
+
+        if (items.includes(type)) {
+            if (type === 'bomb') openAppWindow('hra');
+            if (type === 'manual') openAppWindow('manualy');
+            return;
+        }
+
+        isDownloadingToDesktop = true;
+        const overlay = document.getElementById('web-download-overlay');
+        const glyph = document.getElementById('dl-glyph');
+        const title = document.getElementById('dl-title');
+        const sub = document.getElementById('dl-sub');
+        const fill = document.getElementById('dl-bar-fill');
+        const status = document.getElementById('dl-status');
+        const percent = document.getElementById('dl-percent');
+
+        const isBomb = type === 'bomb';
+        glyph.textContent = isBomb ? '💣' : '📄';
+        title.textContent = isBomb ? 'STAHUJI TRÉNINKOVOU BOMBU...' : 'STAHUJI MANUÁL...';
+        sub.textContent = isBomb
+            ? 'Instalace modulu levelů a hry na plochu KOPIS OS...'
+            : 'Vytváření ikony Manuál na ploše KOPIS OS...';
+
+        fill.style.width = '0%';
+        percent.textContent = '0%';
+        status.textContent = 'STAHUJI...';
+        overlay.classList.add('active');
+
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.floor(8 + Math.random() * 14);
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                fill.style.width = '100%';
+                percent.textContent = '100%';
+                status.textContent = 'PŘIDÁNO NA PLOCHU WEBU';
+
+                items.push(type);
+                saveDesktopItems(items);
+                renderDesktopIcons();
+
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                    isDownloadingToDesktop = false;
+                }, 550);
+            } else {
+                fill.style.width = `${progress}%`;
+                percent.textContent = `${progress}%`;
+            }
+        }, 110);
     }
 
     /* ================= INTRO ================= */
@@ -1594,13 +1766,11 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         attachResizeHandles();
+        renderDesktopIcons();
         playIntro('PŘIPOJOVÁNÍ K TERMINÁLU KOPIS-04...');
         renderLevelButtons();
         syncTaskbarAndNav();
-        handleHashTarget();
     });
-
-    window.addEventListener('hashchange', handleHashTarget);
 
     function formatClock(sec) {
         const s = Math.max(0, sec);
