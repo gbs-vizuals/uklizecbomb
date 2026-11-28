@@ -1351,7 +1351,7 @@
             <span class="tag tag-red">Pouze pro hráče s návodem</span>
         </div>
         <p style="line-height: 1.6; margin-top: 0;">
-            Hráč u bomby ti popíše, jak jednotlivá pole vypadají. Podle popisu najdi správnou část níže a řekni mu, co má udělat.
+            Hráč u bomby ti popíše, jak jednotlivá moduly vypadají. Podle popisu najdi správnou část níže a řekni mu, co má udělat.
         </p>
 
         <div class="manual-grid">
@@ -2564,7 +2564,7 @@
             const card = document.createElement('div');
             card.className = `level-btn-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
             const badge = isCompleted ? '<span style="color:#22c55e;">SPLNĚNO</span>' : (isUnlocked ? '<span style="color:#38bdf8;">ODEMČENO</span>' : '<span>ZAMČENO</span>');
-            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Pole: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
+            card.innerHTML = `<div class="level-btn-header"><span>#${lvl.level}</span>${badge}</div><div class="level-btn-title">${lvl.name}</div><div class="level-btn-meta">Čas: ${formatClock(lvl.seconds)} • Moduly: ${lvl.modules.length}</div><button type="button" class="btn-retro" ${isUnlocked ? '' : 'disabled'} onclick="launchLevel(${lvl.level})">${isUnlocked ? `Zapnout ${lvl.name}` : 'Zamčeno'}</button>`;
             grid.appendChild(card);
         });
     }
