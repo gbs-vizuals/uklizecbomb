@@ -350,38 +350,9 @@
         .replay-btn { background: transparent; border: 1px solid var(--border-color); color: var(--accent-blue); font-family: var(--font-mono); font-size: 11px; padding: 5px 8px; cursor: pointer; margin-top: 4px; }
         .replay-btn:hover { background: var(--border-color); color: #fff; }
 
-        nav {
-            background-color: #101b24;
-            border-bottom: 2px solid var(--border-color);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-        }
-
-        .nav-btn {
-            background: none;
-            border: none;
-            border-right: 1px solid var(--border-color);
-            border-bottom: 1px solid rgba(44, 71, 94, 0.45);
-            color: var(--text-main);
-            font-family: var(--font-mono);
-            font-size: 12px;
-            font-weight: bold;
-            padding: 11px 13px;
-            cursor: pointer;
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: background 0.15s;
-            flex: 1 1 auto;
-            text-align: center;
-        }
-
+        nav { background-color: #101b24; border-bottom: 2px solid var(--border-color); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: nowrap; min-width: max-content; }
+        .nav-btn { background: none; border: none; border-right: 1px solid var(--border-color); color: var(--text-main); font-family: var(--font-mono); font-size: 12px; font-weight: bold; padding: 12px 14px; cursor: pointer; text-transform: uppercase; white-space: nowrap; transition: background 0.15s; }
         .nav-btn:hover { background-color: #1a2c3b; color: #fff; }
         .nav-btn.active { background-color: #243e54; color: var(--accent-blue); box-shadow: inset 0 -3px 0 var(--accent-blue); }
 
@@ -777,52 +748,16 @@
 
             #intranet-main-window,
             .app-window {
-                top: 6px !important;
-                left: 6px !important;
-                width: calc(100vw - 12px) !important;
-                height: calc(100dvh - 58px) !important;
+                top: 8px !important;
+                left: 8px !important;
+                width: calc(100vw - 16px) !important;
+                height: calc(100dvh - 60px) !important;
                 min-width: 0;
             }
 
             .resize-handle { display: none !important; }
-
-            header {
-                padding: 8px 10px;
-            }
-
-            .brand img {
-                width: 36px;
-                height: 36px;
-            }
-
-            .brand-title p {
-                display: none;
-            }
-
-            .sys-status {
-                width: 100%;
-                text-align: left;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 6px;
-                padding: 6px 8px;
-                font-size: 10px;
-            }
-
-            .replay-btn { margin-top: 0; padding: 4px 6px; font-size: 10px; }
-
-            .nav-btn {
-                font-size: 11px;
-                padding: 9px 8px;
-                flex: 1 1 31%;
-            }
-
-            main {
-                margin: 10px auto;
-                padding: 0 10px;
-            }
+            .sys-status { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+            .replay-btn { margin-top: 0; }
         }
 
         #explosion-overlay { position: fixed; inset: 0; z-index: 10080; pointer-events: none; display: none; justify-content: center; align-items: center; background: #000; }
@@ -2025,10 +1960,10 @@
         if (!el) return;
         if (!intranetState.positioned) {
             if (window.innerWidth <= 768) {
-                el.style.width = `${window.innerWidth - 12}px`;
-                el.style.height = `${window.innerHeight - 58}px`;
-                el.style.left = `6px`;
-                el.style.top = `6px`;
+                el.style.width = `${window.innerWidth - 16}px`;
+                el.style.height = `${window.innerHeight - 60}px`;
+                el.style.left = `8px`;
+                el.style.top = `8px`;
             } else {
                 const w = Math.min(1000, window.innerWidth - 170);
                 const h = Math.min(650, window.innerHeight - 110);
@@ -2243,10 +2178,10 @@
 
         if (!winState[key].positioned) {
             if (window.innerWidth <= 768) {
-                el.style.width = `${window.innerWidth - 12}px`;
-                el.style.height = `${window.innerHeight - 58}px`;
-                el.style.left = `6px`;
-                el.style.top = `6px`;
+                el.style.width = `${window.innerWidth - 16}px`;
+                el.style.height = `${window.innerHeight - 60}px`;
+                el.style.left = `8px`;
+                el.style.top = `8px`;
             } else {
                 const offset = (cascadeCount % 6) * 26;
                 cascadeCount++;
